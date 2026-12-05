@@ -216,3 +216,693 @@ body.gray-sides .lesson-nav .btn-outline-primary.show {
     overflow-y: auto;
   }
 }
+
+/* ==========================================================================
+   Workbook cover (lesson index pages)
+   ========================================================================== */
+.wb-cover {
+  position: relative;
+  display: flex;
+  margin: 0.25rem 0 1.5rem;
+  background: #fffdf8;
+  border: 2px solid #1f3a44;
+  border-radius: 6px 14px 14px 6px;
+  box-shadow: 5px 5px 0 #006C93, 0 8px 20px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+/* spiral-binding strip down the left edge */
+.wb-binding {
+  flex: 0 0 28px;
+  background:
+    radial-gradient(circle at 50% 50%, #ececec 0 4px, #1f3a44 4px 5.5px, transparent 6px) 0 4px / 100% 22px repeat-y,
+    #006C93;
+  border-right: 2px solid #1f3a44;
+}
+.wb-inner {
+  flex: 1;
+  min-width: 0;
+  padding: 1rem 1.25rem 1.1rem;
+}
+.wb-topline {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 2px dashed #c9d6da;
+}
+.wb-kicker {
+  font-family: 'Montserrat', Helvetica, Arial, sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #5a6a72;
+}
+.wb-badge {
+  font-family: 'Press Start 2P', ui-monospace, monospace;
+  font-size: 0.65rem;
+  color: #FFFFFF;
+  background: #e8542e;
+  padding: 0.45rem 0.65rem 0.35rem;
+  box-shadow: 3px 3px 0 #1f3a44;
+}
+/* title on the left, pixel art on the right */
+.wb-cover-body {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 230px);
+  gap: 1.25rem;
+  align-items: center;
+  margin-top: 0.9rem;
+}
+.wb-title {
+  font-family: 'Montserrat', Helvetica, Arial, sans-serif;
+  font-weight: 700;
+  margin: 0 0 0.25rem;
+  font-size: clamp(1.6rem, 3.6vw, 2.3rem);
+  line-height: 1.1;
+  color: #1f3a44;
+  text-wrap: balance;
+}
+.wb-sub {
+  font-family: 'Press Start 2P', ui-monospace, monospace;
+  font-size: 0.7rem;
+  color: #006C93;
+  margin: 0.6rem 0 0;
+}
+.wb-art {
+  margin: 0;
+  border: 2px solid #1f3a44;
+  background: #bfe3ee;
+  line-height: 0;
+}
+.wb-art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 48 / 28;
+  image-rendering: pixelated;
+}
+.wb-sparkle { animation: wb-twinkle 2.4s steps(1, end) infinite; }
+@keyframes wb-twinkle {
+  0%, 100% { fill: #5cc0e6; }
+  50%      { fill: #006C93; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wb-sparkle { animation: none; }
+}
+@media (max-width: 600px) {
+  .wb-binding { flex-basis: 18px; }
+  .wb-inner { padding: 0.9rem 0.9rem 1rem; }
+  .wb-cover-body { grid-template-columns: 1fr; gap: 0.9rem; }
+}
+
+/* Getting Started + What's Inside, side by side */
+.wb-panels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+@media (max-width: 760px) {
+  .wb-panels { grid-template-columns: 1fr; }
+}
+.wb-panel {
+  background: #f5f5f5;
+  border-radius: 5px;
+  padding: 0.9rem 1rem 0.75rem;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+.wb-panel p { margin-bottom: 0.6rem; }
+.wb-panel-heading {
+  font-size: 1.05rem;
+  margin: 0 0 0.6rem;
+  padding: 0;
+  border: 0;
+  color: #1f3a44;
+}
+.wb-howto {
+  background: #f1f9f9;
+  border: 1px solid #dcdcdc;
+  border-radius: 5px;
+  padding: 0.5rem 0.65rem;
+}
+
+/* contents list */
+.wb-toc {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.wb-toc li.wb-toc-break { margin-bottom: 0.35rem; padding-bottom: 0.35rem; border-bottom: 1px solid #e2e2e2; }
+.wb-toc a {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 0.15rem 0.25rem;
+  color: #1f3a44;
+  text-decoration: none;
+  border-radius: 4px;
+}
+.wb-toc a:hover { background: #F0EDE3; color: #e65933; }
+.wb-toc-num {
+  flex: 0 0 1.6rem;
+  font-family: 'Press Start 2P', ui-monospace, monospace;
+  font-size: 0.6rem;
+  color: #006C93;
+}
+.wb-toc-name { font-weight: 600; }
+.wb-toc-dots {
+  flex: 1;
+  border-bottom: 2px dotted #c9d6da;
+  transform: translateY(-0.2rem);
+}
+.wb-toc a.wb-toc-soon { opacity: 0.55; pointer-events: none; }
+.wb-toc a.wb-toc-soon .wb-toc-name::after { content: " (coming soon)"; font-weight: 400; font-style: italic; }
+
+/* Start button */
+.wb-start { text-align: center; margin: 0.9rem 0 0.4rem !important; }
+.wb-start-btn {
+  font-family: 'Press Start 2P', ui-monospace, monospace;
+  font-size: 0.72rem;
+  color: #FFFFFF !important;
+  background: #e8542e;
+  border: 2px solid #1f3a44;
+  border-radius: 0;
+  padding: 0.75rem 1.1rem 0.65rem;
+  box-shadow: 4px 4px 0 #1f3a44;
+  transition: transform 0.08s, box-shadow 0.08s;
+}
+.wb-start-btn:hover { background: #d84a25; transform: translate(-1px, -1px); box-shadow: 5px 5px 0 #1f3a44; }
+.wb-start-btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 #1f3a44; }
+
+/* Notebook header strip on workbook section pages (body-classes: wb-page).
+   Restyles Quarto's title block; matches the cover's binding + border. */
+body.wb-page #title-block-header {
+  position: relative;
+  margin: 0.25rem 0 1.5rem;
+  padding: 0.9rem 1.25rem 0.9rem calc(28px + 1.25rem);
+  background: #fffdf8;
+  border: 2px solid #1f3a44;
+  border-radius: 6px 14px 14px 6px;
+  box-shadow: 5px 5px 0 #006C93, 0 8px 20px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+body.wb-page #title-block-header::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 28px;
+  background:
+    radial-gradient(circle at 50% 50%, #ececec 0 4px, #1f3a44 4px 5.5px, transparent 7px) 0 4px / 100% 22px repeat-y,
+    #006C93;
+  border-right: 2px solid #1f3a44;
+}
+body.wb-page #title-block-header .quarto-title { margin: 0; }
+body.wb-page #title-block-header h1.title {
+  margin: 0;
+  font-size: clamp(1.5rem, 3.4vw, 2.1rem);
+  line-height: 1.15;
+  color: #1f3a44;
+  text-wrap: balance;
+}
+@media (max-width: 600px) {
+  body.wb-page #title-block-header { padding-left: calc(18px + 0.9rem); }
+  body.wb-page #title-block-header::before { width: 18px; }
+}
+
+/* Checkpoint cards on workbook section pages.
+   Each Quarto listing (#lst-…) becomes a shaded card; the caption is split
+   into a letter badge + label + title by the script in _lesson-nav.qmd. */
+body.wb-page div.listing.quarto-float {
+  margin: 2.25rem 0;
+  padding: 1rem 1.15rem 0.6rem;
+  background: #f1f7f8;
+  border: 1.5px solid #b9cfd5;
+  border-left: 7px solid #006C93;
+  border-radius: 6px 12px 12px 6px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+}
+body.wb-page div.listing.quarto-float > figure {
+  width: 100%;
+  margin: 0;
+}
+body.wb-page div.listing.quarto-float figcaption.quarto-float-lst {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin: 0 0 0.9rem;
+  padding: 0 0 0.75rem;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px dashed #c9d6da;
+  border-radius: 0;
+  font-family: 'Montserrat', Helvetica, Arial, sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #1f3a44;
+}
+.wb-cp-badge {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  font-family: 'Press Start 2P', ui-monospace, monospace;
+  font-size: 1.05rem;
+  line-height: 1;
+  padding-top: 0.15rem;
+  color: #FFFFFF;
+  background: #e8542e;
+  border: 2px solid #1f3a44;
+  box-shadow: 3px 3px 0 #1f3a44;
+}
+.wb-cp-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+  min-width: 0;
+}
+.wb-cp-kicker {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #5a6a72;
+}
+.wb-cp-title { font-size: 1.15rem; }
+
+/* Link styled as a button, for links students must click
+   (markdown: [Text](url){.wb-link-btn}) */
+a.wb-link-btn {
+  display: flex;              /* own line, centered */
+  width: fit-content;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.25rem auto 0.75rem;
+  padding: 0.6rem 1.1rem;
+  font-family: 'Montserrat', Helvetica, Arial, sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #FFFFFF !important;
+  background: #006C93;
+  border: 2px solid #1f3a44;
+  border-radius: 4px;
+  box-shadow: 3px 3px 0 #1f3a44;
+  text-decoration: none;
+  transition: transform 0.08s, box-shadow 0.08s, background 0.08s;
+}
+a.wb-link-btn:hover,
+a.wb-link-btn:focus-visible {
+  background: #00597a;   /* color change only; no movement on hover */
+}
+a.wb-link-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #1f3a44; }
+/* white version of Quarto's external-link icon */
+a.wb-link-btn.external::after {
+  width: 0.85em;
+  height: 0.85em;
+  margin: 0 0 0 0.15em;
+  padding: 0;
+  filter: brightness(0) invert(1);
+}
+
+/* Warning card with big number tiles (e.g., EPA limits)
+   ::: {.wb-alert} → [Heading]{.wb-alert-head}, :::: {.wb-stats} of ::: {.wb-stat} */
+.wb-alert {
+  margin: 1.75rem 0;
+  background: #fff6f3;
+  border: 2px solid #1f3a44;
+  border-radius: 8px;
+  box-shadow: 4px 4px 0 #b8321a;
+  overflow: hidden;
+}
+.wb-alert > p { margin: 0; }
+.wb-alert-head {
+  display: block;
+  padding: 0.6rem 1rem;
+  background: #c8371d;
+  color: #FFFFFF;
+  font-family: 'Montserrat', Helvetica, Arial, sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+  border-bottom: 2px solid #1f3a44;
+}
+.wb-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 1rem;
+  padding: 1rem 1rem 0.5rem;
+}
+.wb-stat {
+  background: #FFFFFF;
+  border: 2px solid #e8542e;
+  border-radius: 6px;
+  padding: 0.6rem 0.9rem 0.7rem;
+  text-align: center;
+}
+.wb-stat p { margin: 0; }
+.wb-stat-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #5a6a72;
+}
+.wb-stat-num {
+  display: block;
+  font-family: 'Montserrat', Helvetica, Arial, sans-serif;
+  font-weight: 700;
+  font-size: 2.4rem;
+  line-height: 1.1;
+  color: #c8371d;
+}
+.wb-stat-num small {
+  font-size: 0.45em;
+  font-weight: 600;
+  color: #1f3a44;
+}
+.wb-alert-foot {
+  display: block;
+  padding: 0.4rem 1rem 0.9rem;
+  font-size: 0.9rem;
+  color: #1f3a44;
+  text-align: center;
+}
+
+/* ==========================================================================
+   Lab page building blocks (Nitrates Lab and similar activity pages)
+   ========================================================================== */
+/* Role colors: reuse on roles, steps, anything tied to a role */
+.role-1 { --role: #006C93; --role-bg: #e8f3f7; }   /* Lab Report  – blue   */
+.role-2 { --role: #6b4fa0; --role-bg: #f1edf8; }   /* Computer    – purple */
+.role-3 { --role: #9a6400; --role-bg: #fdf4e1; }   /* Sticky notes – amber */
+.role-4 { --role: #2f7a62; --role-bg: #e9f4ef; }   /* Lab tech    – green  */
+
+/* Intro sentence */
+.wb-lead {
+  font-size: 1.1rem;
+  line-height: 1.5;
+  padding: 0.9rem 1.1rem;
+  margin-bottom: 1.5rem;
+  background: #F0EDE3;
+  border-radius: 8px;
+}
+.wb-lead p { margin: 0; }
+
+/* Materials: grid of small item cards */
+.wb-materials ul {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 1.5rem;
+  columns: 2;              /* each column flows on its own, so no uneven gaps */
+  column-gap: 1.5rem;
+}
+.wb-materials li {
+  margin: 0 0 0.45rem;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  break-inside: avoid;
+}
+@media (max-width: 560px) {
+  .wb-materials ul { columns: 1; }
+}
+
+/* Role cards */
+.wb-roles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));   /* even 2×2 */
+  gap: 0.9rem;
+  margin: 0.75rem 0 1rem;
+}
+.wb-role {
+  position: relative;
+  background: var(--role-bg);
+  border: 2px solid var(--role);
+  border-top-width: 8px;
+  border-radius: 8px;
+  padding: 0.8rem 0.9rem 0.6rem;
+  font-size: 0.9rem;
+}
+.wb-role p { margin-bottom: 0.4rem; }
+.wb-role-num {
+  float: right;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  padding-top: 0.15rem;
+  font-family: 'Press Start 2P', ui-monospace, monospace;
+  font-size: 0.75rem;
+  color: #FFFFFF;
+  background: var(--role);
+  border: 2px solid #1f3a44;
+  box-shadow: 2px 2px 0 #1f3a44;
+}
+.wb-role-name {
+  display: block;
+  font-family: 'Montserrat', Helvetica, Arial, sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: #1f3a44;
+}
+.wb-role-sub {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--role);
+  margin-bottom: 0.2rem;
+}
+
+@media (max-width: 560px) {
+  .wb-roles { grid-template-columns: 1fr; }
+}
+
+/* Small tip strip */
+.wb-tip {
+  margin: 0.5rem 0 2rem;
+  padding: 0.55rem 0.9rem;
+  background: #FFFFFF;
+  border: 1.5px dashed #8fa7ae;
+  border-radius: 6px;
+  font-size: 0.92rem;
+}
+.wb-tip p { margin: 0; }
+
+/* Steps: numbered circles joined by a line; who-does-it label in role color
+   ::: {.wb-steps}  1. [Role name]{.wb-who .role-N}  …  ::: */
+.wb-steps > ol {
+  list-style: none;
+  counter-reset: wb-step;
+  padding: 0;
+  margin: 1rem 0 0.5rem;
+}
+.wb-steps > ol > li {
+  counter-increment: wb-step;
+  position: relative;
+  padding: 0 0 1.25rem 3.25rem;
+  margin: 0;
+}
+.wb-steps > ol > li::before {
+  content: counter(wb-step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2.2rem;
+  height: 2.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #1f3a44;
+  color: #FFFFFF;
+  font-family: 'Montserrat', Helvetica, Arial, sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+.wb-steps > ol > li:not(:last-child)::after {   /* connecting line */
+  content: "";
+  position: absolute;
+  left: calc(1.1rem - 1px);
+  top: 2.6rem;
+  bottom: 0.4rem;
+  width: 2px;
+  background: #d5dee1;
+}
+.wb-who {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.2rem;                /* lines up with the number circle */
+  font-family: 'Montserrat', Helvetica, Arial, sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--role, #1f3a44);
+}
+.wb-who::before {                    /* role color dot */
+  content: "";
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: var(--role, #1f3a44);
+}
+.wb-steps > ol > li > p:first-child { margin-bottom: 0.25rem; }
+.wb-steps ol ol { margin-bottom: 0.75rem; }
+.wb-steps ol ol > li { margin-bottom: 0.2rem; }
+.wb-steps img { display: block; max-width: 100%; margin: 0.25rem 0 0.75rem; }
+
+/* Big repeat banner */
+.wb-repeat {
+  margin: 1.5rem 0 2rem;
+  padding: 0.85rem 1rem;
+  text-align: center;
+  font-size: 1.1rem;
+  color: #FFFFFF;
+  background: #1f3a44;
+  border-radius: 8px;
+  box-shadow: 4px 4px 0 #e8542e;
+}
+.wb-repeat p { margin: 0; }
+
+/* Closing card */
+.wb-finish {
+  padding: 0.9rem 1.1rem 0.3rem;
+  background: #F0EDE3;
+  border-radius: 8px;
+}
+
+/* ==========================================================================
+   Concept pages (Intro to Statistics and similar)
+   ========================================================================== */
+/* Number tiles: [5]{.wb-num}; highlight one with .is-mid */
+.wb-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin: 0 0.15rem;
+  font-family: 'Montserrat', Helvetica, Arial, sans-serif;
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: #1f3a44;
+  background: #FFFFFF;
+  border: 2px solid #1f3a44;
+  border-radius: 6px;
+}
+.wb-num.is-mid {
+  color: #FFFFFF;
+  background: #e8542e;
+  box-shadow: 2px 2px 0 #1f3a44;
+}
+.wb-num.is-mid::after {                    /* "middle" label under the tile */
+  content: "↑ middle";
+  position: absolute;
+  top: 100%;
+  margin-top: 0.2rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #e8542e;
+  white-space: nowrap;
+}
+
+/* Sample dataset strip */
+.wb-dataset {
+  margin: 1rem 0 1.25rem;
+  padding: 0.75rem 1rem 0.9rem;
+  text-align: center;
+  background: #F0EDE3;
+  border-radius: 8px;
+}
+.wb-dataset p { margin: 0; }
+.wb-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #5a6a72;
+}
+
+/* Side-by-side concept cards */
+.wb-concepts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+@media (max-width: 640px) {
+  .wb-concepts { grid-template-columns: 1fr; }
+}
+.wb-concept {
+  display: flex;
+  flex-direction: column;
+  padding: 0.9rem 1.1rem 1rem;
+  background: #FFFFFF;
+  border: 1.5px solid #c9d6da;
+}
+.wb-concept h4 { margin: 0 0 0.4rem; color: #1f3a44; }
+.wb-concept > p { margin-bottom: 0.75rem; }
+.wb-concept > p:has(> .wb-num) {            /* tile row */
+  text-align: center;
+  padding-bottom: 1.1rem;                   /* room for the "middle" label */
+}
+.wb-result {
+  display: block;
+  margin-top: auto;
+  padding: 0.45rem 0.75rem;
+  text-align: center;
+  font-size: 1.1rem;
+  background: #f1f7f8;
+}
+.wb-concept > p:last-child { margin: auto 0 0; }
+
+/* Mean/median × nitrate/nitrite grid inside a checkpoint */
+table.wb-calc-grid {
+  width: auto;
+  min-width: 18rem;
+  margin: 0.5rem auto 1rem;
+  border-collapse: separate;
+  border-spacing: 0.4rem;
+}
+table.wb-calc-grid,
+table.wb-calc-grid > thead,
+table.wb-calc-grid > tbody,
+table.wb-calc-grid tr { border: 0 !important; }
+table.wb-calc-grid th,
+table.wb-calc-grid td {
+  padding: 0.5rem 1rem;
+  border: 0 !important;
+}
+table.wb-calc-grid thead th {
+  font-family: 'Montserrat', Helvetica, Arial, sans-serif;
+  color: #006C93;
+}
+table.wb-calc-grid tbody td:not(:first-child) {
+  background: #FFFFFF;
+  border: 2px dashed #8fa7ae !important;
+  border-radius: 6px;
+  font-size: 1.1rem;
+}
+
+/* Calculator icon (no calculator emoji exists): []{.wb-calc-icon} */
+.wb-calc-icon {
+  display: inline-block;
+  width: 1.05em;
+  height: 1.3em;
+  vertical-align: -0.25em;
+  margin-right: 0.15em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 26'%3E%3Crect x='1' y='1' width='18' height='24' rx='2.5' fill='%231f3a44'/%3E%3Crect x='3.5' y='3.5' width='13' height='5.5' rx='1' fill='%23cfe8d8'/%3E%3Cg fill='%23ffffff'%3E%3Crect x='3.5' y='11' width='3.4' height='3' rx='.6'/%3E%3Crect x='8.3' y='11' width='3.4' height='3' rx='.6'/%3E%3Crect x='3.5' y='15.5' width='3.4' height='3' rx='.6'/%3E%3Crect x='8.3' y='15.5' width='3.4' height='3' rx='.6'/%3E%3Crect x='3.5' y='20' width='3.4' height='3' rx='.6'/%3E%3Crect x='8.3' y='20' width='3.4' height='3' rx='.6'/%3E%3C/g%3E%3Cg fill='%23e8542e'%3E%3Crect x='13.1' y='11' width='3.4' height='3' rx='.6'/%3E%3Crect x='13.1' y='15.5' width='3.4' height='7.5' rx='.6'/%3E%3C/g%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+/* Show an image in grayscale: ![](img.png){.wb-grayscale} */
+img.wb-grayscale { filter: grayscale(1); }

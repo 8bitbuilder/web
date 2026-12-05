@@ -4,60 +4,46 @@ crossref:
   lst-title: "🎯 Checkpoint 2."
   lst-labels: alpha a
 format: live-html
-body-classes: gray-sides
+body-classes: gray-sides wb-page
 ---
 
 {{< include _lesson-nav.qmd >}}
 :::{.ltblue-container}
 **Checkpoints on this Page:**
 
-- [**Checkpoint 2.a:** Role of Nitrogen](#lst-nitrogensrole)
-- [**Checkpoint 2.b:** Nitrogen in Your Water](#lst-nitrogen_ewg)
-- [**Checkpoint 2.c:** Nitrogen Summary](#lst-nitrogen_summary)
-
+- [**Checkpoint 2.a:** Nitrogen in Your Water](#lst-nitrogen_ewg)
 :::
-<br>
-<br>
-
-## Water Quality Video Clips
-After watching the selected water quality video clips included in the slides, consider the following questions:
-
-::: {#lst-nitrogensrole .checkpoint-box}
-
-Summarize. What is the role of nitrogen in our water? Do we want nitrates in our streams? Our drinking water? How about water with lots of nitrogen?
-
-```{pyodide}
-#| include: false
-
-# Fake block to make checkpoint work
-```
-
-Role of Nitrogen
-:::
-
-<br>
-<br>
-
 ## Monitoring Nitrogen in the Water
 
 Too much nitrogen in water can make both people and animals sick 🐟🐟🐟. The United States Environmental Protection Agency (EPA) sets limits on what are [allowable concentrations of nitrates and nitrites in drinking water](https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations). These limits are legally enforceable.
 
-:::{.callout-important}
-### Nitrate and Nitrite EPA Limits
+::: {.wb-alert}
+[⚠️ EPA Drinking Water Limits]{.wb-alert-head}
 
-**Nitrates:** 10 mg/L  
-**Nitrites:** 1 mg/L
+:::: {.wb-stats}
+::: {.wb-stat}
+[Nitrates]{.wb-stat-label}
+[10 <small>mg/L</small>]{.wb-stat-num}
+:::
+::: {.wb-stat}
+[Nitrites]{.wb-stat-label}
+[1 <small>mg/L</small>]{.wb-stat-num}
+:::
+::::
 
+[Water above these levels is not legally allowed to be served as drinking water.]{.wb-alert-foot}
 :::
 
 
 #### Monitoring Nitrogen: Your Local Utility
 
-Local water utilities must survey and monitor the concentration of nitrogen in water to ensure that their water supply meets the EPA limits. They regularly conduct testing and report results to the appropriate regulatory agencies. You can [look up the reported nitrate concentration for water from your utility](https://www.ewg.org/tapwater/) by using your zipcode.
+Local water utilities must survey and monitor the concentration of nitrogen in water to ensure that their water supply meets the EPA limits. They regularly conduct testing and report results to the appropriate regulatory agencies. You can look up the reported nitrate concentration for water from your utility by using your zipcode.
 
 ::: {#lst-nitrogen_ewg .checkpoint-box}
 
-Using [data from EWG](https://www.ewg.org/tapwater/), what is the most recently reported nitrate concentration by your water utility?
+Using data from the Environmental Working Group (EWG), what is the most recently reported nitrate concentration by your water utility?
+
+[🔎 Look Up Your Water Utility on EWG](https://www.ewg.org/tapwater/){.wb-link-btn}
 
 ```{pyodide}
 #| include: false
@@ -68,34 +54,5 @@ Using [data from EWG](https://www.ewg.org/tapwater/), what is the most recently 
 Nitrogen In Your Water
 :::
 
-![The most recently reported nitrate concentration for water from a selected utility.](images/example-nitrate-reading-ewg.png){width="50%"}
+![Example: The most recently reported nitrate concentration for water from a selected utility.](images/example-nitrate-reading-ewg.png){width="50%"}
 
-<br>
-<br>
-<br>
-
-#### Monitoring Nitrogen: You and Other Citizen Scientists!
-
-There are a variety of ways we, as private citizens, can monitor the concentration of nitrogen in our water, too. One way is to use test strips.
-
-:::{.columns}
-:::{.column width = "33%"}
-![](images/nitrate-nitrite-test-strips.png)
-:::
-:::{.column width = "67%"}
-![Note that 10 mg/L is the EPA limit for nitrate and 1 mg/L is the EPA limit for nitrite.](images/nitrate-test-strip-scale-epalimits.png)
-:::
-:::
-
-::: {#lst-nitrogen_summary .checkpoint-box}
-
-Remember! What are the EPA drinking water limits for nitrate and nitrite??
-
-```{pyodide}
-#| include: false
-
-# Fake block to make checkpoint work
-```
-
-Nitrogen Summary
-:::

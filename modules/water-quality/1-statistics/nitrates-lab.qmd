@@ -4,86 +4,103 @@ crossref:
   lst-title: "🎯 Checkpoint"
   lst-labels: alpha a
 format: live-html
-body-classes: gray-sides
+body-classes: gray-sides wb-page
 ---
 
 {{< include _lesson-nav.qmd >}}
 
-## 🥽 Get Ready, Scientists!
-We are going to conduct a brief water quality lab to practice gathering data about nitrates and nitrates in water samples.
-
-:::{.ltblue-container}
-**Materials Needed:**  
-- at least four water quality samples per group  
-- at least four nitrate/nitrate test strips per group  
-- 1 lab notesheet per person  
-- 1 computer with the submission form open for data entry  
-    - link to form will be provided by your teacher  
-- pencils  
-- at least four sets of multicolor sticky notes (one set per water sample)  
-- 1 Sharpie markers 
-- timing device (watch, clock, etc.)  
+::: {.wb-lead}
+🥽 **Get ready, scientists!** We're going to run a quick water quality lab to gather data about **nitrates and nitrites** in water samples.
 :::
 
-## 🧑‍🔬 Preparing to Experiment!
+## 🧰 Materials
 
-Assign roles to each person in your group:
-
-- **Role 1:** Data Recorder (Lab Report)  
-    - *Needs:*  
-        - 1 lab handout  
-        - pencil  
-- **Role 2:** Data Recorder (Computer)  
-    - *Needs:*  
-        - device (everyone else can put theirs away temporarily)  
-        - submission form pulled up in browser
-- **Role 3:** Data Recorder (Sticky Notes)  
-    - *Needs:*  
-        - sets of small sticky notes (at least four sets, one set per water sample)
-        - Sharpies
-- **Role 4:** Lab Technician  
-    - *Needs:*  
-        - water samples 
-        - test strips
-
-:::{.callout-note}
-## Modifications for Three-Member Team
-- If your team has ***three members***, one person should serve as both the *Data Recorder (Lab Report)* and the *Data Recorder (Computer)*.
+::: {.wb-materials}
+- 💧 **4+ water samples** per group
+- 🧪 **4+ nitrate/nitrite test strips** per group
+- 📄 **1 lab notesheet** per person
+- 💻 **1 computer** with the submission form open (your teacher will share the link)
+- ✏️ **Pencils**
+- 🗒️ **4+ sets of multicolor sticky notes** (one set per water sample)
+- 🖊️ **1 Sharpie marker**
+- ⏱️ **Timer** (watch, clock, etc.)
 :::
 
-<br>
-<br>
+## 🧑‍🔬 Pick Your Roles
+
+Give each person in your group one role. Each role has its own color, so you can find **your** steps below.
+
+:::: {.wb-roles}
+
+::: {.wb-role .role-1}
+[1]{.wb-role-num} [📝 Data Recorder]{.wb-role-name} [Lab Report]{.wb-role-sub}
+
+**Needs:** lab handout, pencil
+:::
+
+::: {.wb-role .role-2}
+[2]{.wb-role-num} [💻 Data Recorder]{.wb-role-name} [Computer]{.wb-role-sub}
+
+**Needs:** a device with the submission form open (everyone else puts theirs away for now)
+:::
+
+::: {.wb-role .role-3}
+[3]{.wb-role-num} [🗒️ Data Recorder]{.wb-role-name} [Sticky Notes]{.wb-role-sub}
+
+**Needs:** sticky notes (4+ sets, one per sample), Sharpie
+:::
+
+::: {.wb-role .role-4}
+[4]{.wb-role-num} [🧪 Lab Technician]{.wb-role-name} [Testing]{.wb-role-sub}
+
+**Needs:** water samples, test strips
+:::
+
+::::
+
+::: {.wb-tip}
+👥 **Only three people?** One person does both **Role 1** (Lab Report) and **Role 2** (Computer).
+:::
 
 ## 🚀 Let's Do It!
-1. **Lab Technician:** Take the first water sample, share the sample letter with your team. Then, take one new test strip and do the following:
-    - Dip strip into sample for 2 seconds. *DO NOT* move the test strip while submerged.
-    - Remove test strip from water.
-    - Hold test strip flat for 1 minute. (Group should time this for 1 minute.)
-    - Compare the colors on the test strip to those provided below. The pad on the end of the test strip indicates *nitrate* values (top row below) the second pad indicates *nitrite* values (bottom row below).
-    ![](images/nitrate-test-strip-scale.png)  
-    - If the color is between two values, estimate the concentation the best you can. Often finding the midpoint between two colors is a good estimate.
-    - Share the result with your team.  
 
-2. **Data Recorder (Lab Report):** In the data table, record the following in one row per sample:
-    - Sample letter
-    - Nitrate value
-    - Nitrite value  
+::: {.wb-steps}
+1.  [Lab Technician]{.wb-who .role-4}
 
-3. **Data Recorder (Computer):** On the data collection form, report:
-    - Group number
-    - Sample letter
-    - Nitrate value
-    - Nitrite value  
+    Take the first water sample and tell your team its **sample letter**. Then, with a **new** test strip:
 
-Submit the form and click the link to submit a new form for the next water sample.   
+    a.  **Dip** it in the sample for **2 seconds**. Don't move it while it's underwater.
+    b.  **Remove** it from the water.
+    c.  **Hold it flat for 1 minute.** Time this!
+    d.  **Compare** the chart on your test strip bottle:
+        -   The pad on the **end** shows **nitrate** (top row).
+        -   The **second** pad shows **nitrite** (bottom row).
 
-4. **Data Recorder (Sticky Notes):**  
-    - Usie the Sharpie to write the nitrate value for the sample on one full set of sticky notes. You will write the same number on multiple sticky notes. Put the full set to the side.
+    ![Example: This is a duplicated image from the test strip bottle key. Use the key ON the bottle for better accuracy!](images/nitrate-test-strip-scale.png){.wb-grayscale width="60%" fig-alt="Grayscale copy of the test strip chart. Top row: total nitrate from 0 to 50 ppm. Bottom row: nitrite from 0 to 3.0 ppm."}
 
-***REPEAT THIS PROCESS FOR ALL REMAINING SAMPLES***
+    If a color falls between two values, estimate. The midpoint is usually a good guess. **Share both the nitrate and nitrite results with your team.**
+
+2.  [Data Recorder (Lab Report)]{.wb-who .role-1}
+
+    In the data table on your handout, add **one row** for this sample: sample letter, nitrate value, and nitrite value.
+
+3.  [Data Recorder (Computer)]{.wb-who .role-2}
+
+    On the form, enter your group number, sample letter, nitrate value, and nitrite value. **Submit**, then click the link to open a **new form** for the next sample.
+
+4.  [Data Recorder (Sticky Notes)]{.wb-who .role-3}
+
+    Write the **nitrate value (ONLY)** on every note in **one set** of sticky notes. Put the set aside.
+:::
+
+::: {.wb-repeat}
+🔁 **Repeat Steps 1–4 for every remaining sample.**
+:::
 
 ## 👀 Looking Forward
 
-When finished, with the help of the *Data Recorder (Lab Report)*, make sure everyone in your group has a copy of the data table on their own sheet. 
+::: {.wb-finish}
+When you're finished, the **Data Recorder (Lab Report)** helps make sure everyone has a copy of the data table on their own sheet.
 
-Good job, scientists! In the next portion of the workshop, we will analyze the data you've collected.
+🎉 **Good job, scientists!** Next, we'll analyze the data you collected.
+:::

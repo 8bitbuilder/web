@@ -4,7 +4,7 @@ crossref:
   lst-title: "🎯 Checkpoint 5."
   lst-labels: alpha a
 format: live-html
-body-classes: gray-sides
+body-classes: gray-sides wb-page
 ---
 
 {{< include _lesson-nav.qmd >}}
@@ -21,6 +21,8 @@ body-classes: gray-sides
 
 ### Lists
 
+A **list** is a way to store many values together under one name, kind of like a data table column on your handout. You write a list by putting the values inside square brackets `[ ]` and separating them with commas, so all of your group's nitrate readings can live in one place, ready for Python to analyze.
+
 #### Try It: Make Your Own Lists
 
 :::{#lst-groupreadings}
@@ -33,7 +35,7 @@ Click the ▶️ Run Code button to run the block.
 ```{pyodide}
 #| persist: true
 # Create a list of your group's nitrate and nitrite readings!
-# Change the ??, ??, ??, ?? to your group's real values
+# Change the ??, ??, ??, ?? below to your group's real values
 
 group_nitrate = [??, ??, ??, ??]
 group_nitrite = [??, ??, ??, ??]
@@ -45,9 +47,6 @@ print("My group's nitrite readings:", group_nitrite)
 
 Storing Data as Lists
 :::
-<br>
-<br>
-<br>
 
 ### Basic Operations with Lists
 <hr>
@@ -90,9 +89,6 @@ Basic Functions with Lists!
 - `max()` = maximum (biggest number)  
 
 These are called **functions** - they're like tools that do specific jobs!
-<br>
-<br>
-<br>
 
 ## Checking If Water Is Safe
 
@@ -120,19 +116,3 @@ else:
 
 Making Comparisons—EPA Limits
 :::
-<br>
-<br>
-<br>
-
-## Key Python Terms We Learned
-
-| Word | What It Does | Example |
-|------|-------------|---------|
-| `list` | Stores multiple numbers | `[7.2, 7.1, 7.3]` |
-| `len()` | Counts items | `len([1,2,3])` = 3 |
-| `min()` | Finds smallest | `min([5,2,8])` = 2 |
-| `max()` | Finds biggest | `max([5,2,8])` = 8 |
-| `print()` | Shows results | `print("Hi!")` |
-| `if` | Makes decisions | `if pH > 7:` |
-
-**Remember:** The best way to learn is by trying things! Change numbers, experiment, and see what happens. You can't break anything! 😊
