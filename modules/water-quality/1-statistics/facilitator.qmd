@@ -254,7 +254,7 @@ The slides you'll present during the lesson.
 
 [Open web slides](https://appalachianaicorps.org/modules/water-quality/1-statistics/slides.html#/title-slide){.fg-btn}
 
-[Open PPTx](https://https://appalachianaicorps.org/modules/water-quality/1-statistics/slides.pptx){.fg-btn}
+[Open PPTx](https://appalachianaicorps.org/modules/water-quality/1-statistics/slides.pptx){.fg-btn}
 :::
 
 ::: {.fg-card #student-handout}

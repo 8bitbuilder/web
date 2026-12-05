@@ -249,7 +249,9 @@ By the end of the lesson, students will be able to:
 
 The slides you'll present during the lesson.
 
-[Open slides](https://appalachianaicorps.org/modules/water-quality/2-classification/slides.html#/title-slide){.fg-btn}
+[Open web slides](https://appalachianaicorps.org/modules/water-quality/2-classification/slides.html#/title-slide){.fg-btn}
+
+[Open PPTx](https://appalachianaicorps.org/modules/water-quality/2-classification/slides.pptx){.fg-btn}
 :::
 
 <!-- #student-handout lets other parts of the page link here: [text](#student-handout) -->

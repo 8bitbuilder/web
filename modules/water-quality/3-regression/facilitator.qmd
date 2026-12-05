@@ -284,7 +284,9 @@ By the end of the lesson, students will be able to:
 
 The slides you'll present during the lesson.
 
-[Open slides](https://appalachianaicorps.org/modules/water-quality/3-regression/slides.html){.fg-btn}
+[Open web slides](https://appalachianaicorps.org/modules/water-quality/3-regression/slides.html){.fg-btn}
+
+[Open PPTx](https://appalachianaicorps.org/modules/water-quality/3-regression/slides.pptx){.fg-btn}
 :::
 <!-- ======== COPY END: one resource card ========== -->
 
