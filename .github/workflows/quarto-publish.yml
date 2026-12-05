@@ -21,7 +21,7 @@ jobs:
     env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} 
     steps:
-      - uses: actions/checkout@v4.2.2
+      - uses: actions/checkout@v7
       
       - uses: quarto-dev/quarto-actions/setup@v2
         with:
@@ -43,7 +43,7 @@ jobs:
           "$TLMGR" install luatexbase
 
       - name: Set up Python
-        uses: actions/setup-python@v5.6.0
+        uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       
@@ -75,7 +75,7 @@ jobs:
           cd ../..
       
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: ./_site
 
@@ -91,4 +91,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
