@@ -5,6 +5,8 @@ author: "Appalachian A. I. Corps @ UTK"
 crossref:
   lst-title: "🎯 Checkpoint"
 format:
+  pptx:
+    reference-doc: ../templates/aaic-slides-template.pptx
   revealjs:
     theme: [simple, aaic_slides_style.scss]
     mainfont: Montserrat
