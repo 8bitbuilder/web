@@ -1248,6 +1248,7 @@ show_prediction_plot(color_data, nitrate_ppm, slope, intercept)
 Compare with the other groups — what do you notice?
 <br><br>
 **How might we improve our model and, therefore, our predictions?**
+
 :::
 
 ## 🗣️ Discuss: In Your Group
@@ -1259,7 +1260,7 @@ Compare with the other groups — what do you notice?
 
 :::{.ltblue-container .thirtyfourpt-font}
 🎯 Checkpoint 6. e: Stop and Jot: An agriculture scenario
-<br><br>
+
 **Scenario:** A local strawberry farm sells berries at small stands around town. They want to sell out every day! Some days are slower than others, so they're thinking about offering discounts to sell more. What makes a day slow or busy? What clues could help them predict when to offer a discount?
 :::
 

@@ -253,7 +253,8 @@ By the end of the lesson, students will be able to:
 The slides you'll present during the lesson.
 
 [Open web slides](https://appalachianaicorps.org/modules/water-quality/1-statistics/slides.html#/title-slide){.fg-btn}
-[Open PPTx](https://appalachianaicorps.org/modules/water-quality/1-statistics/slides.html#/title-slide){.fg-btn}
+
+[Open PPTx](https://https://appalachianaicorps.org/modules/water-quality/1-statistics/slides.pptx){.fg-btn}
 :::
 
 ::: {.fg-card #student-handout}
@@ -290,11 +291,11 @@ Share what you learned from Lesson 1: Water Quality and Summary Statistics
 :::
 
 ::: {.fg-card}
-[🛒 Amazon Cart]{.fg-card-title}
+[🛒 Walmart Cart]{.fg-card-title}
 
-{{RESOURCE_DESCRIPTION}}
+Share-A-Cart link for the consumable supplies needed for this lesson.
 
-[Share-A-Cart](){.fg-btn-outline}
+[Share-A-Cart](https://share-a-cart.com/get/4OAKK){.fg-btn-outline}
 :::
 
 :::
@@ -331,7 +332,7 @@ For an in-depth walkthrough, see the [slides with visible facilitator notes](htt
 
 ### 🔀 Differentiation
 
-**Extra support:** Students who are familiar with coding or interested in exploring it further can use [Python](https://www.python.org/) to experiment with the code, make modifications, and explore additional ways to analyze and visualize data.
+**Extra support:** Pair programming is a typical configuration in introductory programming classes. Consider pairing up students to complete the student code-based exercises together to provide more support.
 
 **Extension:** Have students design their own investigation focused on specific contaminants found in drinking water. Using the [EWG Tap Water Database](https://www.ewg.org/tapwater/), students can compare water-quality data across multiple ZIP codes, identify patterns and differences in contaminant levels, and explore possible factors influencing water quality. Students can also use statistical methods and data visualizations to analyze their findings and develop evidence-based conclusions.
 
@@ -429,7 +430,7 @@ Fill each cup with 1 cup (8 oz) water, then add liquid fertilizer drops with dro
 ::: {.fg-step}
 #### Make Copies: 1 Handout Per Student {.unnumbered}
 
-- You will need to make 1 copy per student of the [workshop handout](https://docs.google.com/document/d/1Oc6QdS_XJ--WyFC83-kmh5iWaKRTFvEh3kUxyyw8ylA/copy). If color-copying is not possible, make sure to have a reference of the color key for the nitrate/nitrite test strips available for each group. Note that the keys vary depending on the brand of test strips you purchase, so you may need to modify the handout to match the specific test strips you are using. Also, the colors are sensitive to lighting and printer setup, so if may be preferrable to have several bottles available for comparison to the orginal key on the bottle itself.
+- You will need to make 1 copy per student of the [workshop handout](#student-handout). Make sure to have a reference of the color key for the nitrate/nitrite test strips available for each group. Keys provided on packaging are the most reliable; colors are sensitive to lighting and printer setup, so it may be preferrable to have several bottles available for comparison to the orginal key on the bottle itself. Note that the keys vary depending on the brand of test strips you purchase, so the sample on the handout/slides may be unlike the test strips you are using.
 
 :::
 
@@ -470,14 +471,14 @@ Hand-Folded Paper Name Tent
 ::: {.fg-step}
 #### Create copy of exit ticket for end-of-lesson implementation. {.unnumbered}
 
-- We have drafted a three-question exit ticket that aligns with the three major content areas of this lesson (Water Quality, Python, and Statistics). We are providing the [Google Form here](https://docs.google.com/forms/d/1ElNPJxW6w3OTOAUHia8L1RF_q2yqebzvwnI18XVjj5Y/copy) if you would like to use it or modify it for your own needs. 
+- We have drafted a three-question exit ticket that aligns with the three major content areas of this lesson (Water Quality, Python, and Statistics). We are providing the [Google Form here](#exit-ticket) if you would like to use it or modify it for your own needs. 
 
 :::
 
 ::: {.fg-step}
 #### Create copy of the exercise for after-lesson practice. {.unnumbered}
 
-- We have also created a Google Colab exercise that you can use with students to practice the concepts covered in this lesson. It is available [here](https://colab.research.google.com/drive/1xm5qwxA6ZCm3BxuTKFL6n1ItlWgR84jM?usp=sharing).
+- We have also created a Google Colab exercise that you can use with students to practice the concepts covered in this lesson. It is available [here](#practice-exercise).
 
 :::
 
@@ -778,7 +779,6 @@ document.addEventListener("DOMContentLoaded", () => {
 [Additional Resources on Background Topics]{.fg-card-header}
 
 - [Nitrogen Cycle](https://www.britannica.com/science/nitrogen-cycle)
-- [Limiting Factors](https://education.nationalgeographic.org/resource/limiting-factors-collection/)
 - [Limiting Factors](https://education.nationalgeographic.org/resource/limiting-factors-collection/)
 :::
 
