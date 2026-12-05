@@ -72,8 +72,7 @@ execute:
 ## Lesson Objective
 <hr>
 In this lesson, you will learn how to use the Python programming language to calculate summary statistics and investigate nitrates and nitrates in water samples.
-<br>
-<br>
+
 
 :::notes
 This lesson briefly touches on mean, median, range, and standard deviation. It assumes that students have seen these basic statistical concepts in the past and focuses on recalling them and using them in Python.
@@ -91,13 +90,12 @@ This lesson briefly touches on mean, median, range, and standard deviation. It a
 ## Workshop Structure
 <hr>
 
-<br>
-<br>
+
 
 :::{.fourtyeightpt-font}
 💻 **Navigate to:** [https://appalachianaicorps.org/](https://appalachianaicorps.org/) > Modules > Water Quality Monitoring > Lesson 1
 
-<br>
+
 
 **Note:** If you see a 💻 laptop 💻  icon in the slides, that means there is a corresponding activity in the module to complete!
 
@@ -124,8 +122,7 @@ This is the left-hand sidebar and how students will access different pages in th
 <hr>
 - Each page contains **checkpoints**. The checkpoints are linked at the top of the page and include code blocks to run and questions to answer.  
 - They are numbered by the page they are on (number) and the order they are within each page (letter).
-<br>
-<br>
+
 
 :::{.columns}
 :::{.column}
@@ -189,7 +186,7 @@ Click the ▶️ Run Code button to run the block.
 
 print("Hello, Water Scientist!")
 ```
-<br>
+
 
 **What happens?**
 :::
@@ -327,7 +324,7 @@ print("2 + 3 =", 2 + 3)
 ```
 
 :::{.fragment}
-<br>
+
 **Make a prediction.** What will Python print?
 :::
 
@@ -509,7 +506,7 @@ We can also monitor our own water for nitrogen!
 Next Page 👉  
 ![](images/sidebar_nitrates_lab.png){width="40%"} -->
 
-# Nitrate Lab <br>🧑🏽‍🔬👨🏻‍🔬👩🏼‍🔬
+# Nitrate Lab 🧑🏽‍🔬👨🏻‍🔬👩🏼‍🔬
 
 
 ## Nitrate Lab: Roles
@@ -525,7 +522,7 @@ Assign roles to each person in your group:
 - pencil
 :::
 
-<br>
+
 
 **Role 2:** *Data Recorder (Computer)*  
 
@@ -548,14 +545,13 @@ Assign roles to each person in your group:
 ## Nitrate Lab: Procedure
 <hr>
 Read the procedure on your lab sheet. Make sure everyone in your group understands the procedure and has the materials needed for their role.
-<br>
-<br>
-<br>
+
+&nbsp;
+
 
 [🚀 **LET'S BEGIN** 🚀]{.sixtypt-font}
 
-<br>
-<br>
+
 **When finished:** With the help of the *Data Recorder (Lab Report)*, make sure everyone in your group has a copy of the data table on their own sheet.
 
 <!-- ##  💻 Intro to Statistics
@@ -578,7 +574,7 @@ Next Page 👉
 ## Measures of Center
 <hr>
 We use **measures of center** to find the central value of a group of numbers.
-<br>
+
 
 :::{.ltorange-container .center}
 **Sample Dataset:**
@@ -591,13 +587,13 @@ The *mean* is often called the "average".
 :::{.ltorange-container .center}    
 $\Large \frac{1 + 2 + 6 + 5 + 1}{5} = 3$
 ::: 
-<br>
+
 The mean value of this sample dataset is **3**.
 
 ## Measures of Center
 <hr>
 We use **measures of center** to find the central value of a group of numbers.
-<br>
+
 
 :::{.ltorange-container .center}
 **Sample Dataset:**
@@ -621,7 +617,7 @@ $\large 1, 1, 2, 5, 6$
 :::
 
 Find the mean and median of your team's lab data:  
-<br> 
+
 
 [✏️]{.sixtypt-font} **Record your results on your lab sheet.**
 
@@ -1191,7 +1187,7 @@ plt.title('Boxplot of Class Nitrate', fontsize=13)
 plt.grid(True, alpha=0.3, axis='y')
 plt.show()
 ```
-<br>
+
 
 **This uses example data.**
 :::
@@ -1262,7 +1258,7 @@ plt.title('Boxplot of Class Nitrite', fontsize=13)
 plt.grid(True, alpha=0.3, axis='y')
 plt.show()
 ```
-<br>
+
 
 **This uses example data.**
 :::
@@ -1287,9 +1283,9 @@ plt.show()
 **Outliers** are data points that are very different from the rest of your data.  
 - Can really change your statistics—like mean and standard deviation.  
 - On boxplots, outliers are represented by a circle (or sometimes a star) beyond the whiskers.  
-<br>
-<br>
-<br>
+
+&nbsp;
+
 🧠 **Do either the class nitrate or nitrite boxplot have outliers? How do you know?**
 
 ## Why Do Outliers Happen?
@@ -1312,24 +1308,26 @@ Outliers can happen for different reasons:
 **Your job as a scientist:** Figure out which reason it is!
 :::
 
-# 🎟️<br>Exit Ticket
+# 🎟️ Exit Ticket
 
 ## 🎟️ Exit Ticket
 <hr>
-<br>
-<br>
-<br>
+
+&nbsp;
+
 <center>
-[🎉 Great job! You've learned so much!<br>Share what you've learned on the [**Exit Ticket**](https://forms.gle/k4P6FK6BpnusNMyZ9).]{.thirtyfourpt-font}
+[🎉 Great job! You've learned so much!\
+Share what you've learned on the [**Exit Ticket**](https://forms.gle/k4P6FK6BpnusNMyZ9).]{.thirtyfourpt-font}
 </center>
 
-# 🧠<br>Exercises
+# 🧠 Exercises
 
 ## 🧠  Exercises
 <hr>
-<br>
-<br>
-<br>
+
+&nbsp;
+
 <center>
-[Want to practice what we've learned?<br>Try the [**Exercises**](https://colab.research.google.com/drive/1xm5qwxA6ZCm3BxuTKFL6n1ItlWgR84jM?usp=sharing).]{.thirtyfourpt-font}
+[Want to practice what we've learned?\
+Try the [**Exercises**](https://colab.research.google.com/drive/1xm5qwxA6ZCm3BxuTKFL6n1ItlWgR84jM?usp=sharing).]{.thirtyfourpt-font}
 </center>

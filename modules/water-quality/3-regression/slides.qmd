@@ -68,8 +68,7 @@ execute:
 ## Lesson Objective
 <hr>
 In this lesson, you will learn how to use scatterplots and regression lines in Python to predict nitrate levels from RGB color values on test strips.
-<br>
-<br>
+
 
 :::{.gray-container}
 **Materials Needed:**
@@ -83,8 +82,10 @@ In this lesson, you will learn how to use scatterplots and regression lines in P
 <hr>
 
 ::: {.activity-text}
-💻 **Navigate to:**<br><br><center> [**https://tinyurl.com/aaic-wq-3**](https://tinyurl.com/aaic-wq-3){target="_blank"}
-</center><br>
+💻 **Navigate to:**
+
+<center> [**https://tinyurl.com/aaic-wq-3**](https://tinyurl.com/aaic-wq-3){target="_blank"}
+</center>
 
 :::
 
@@ -223,9 +224,9 @@ In this lesson, you will learn how to use scatterplots and regression lines in P
 :::{.ltblue-container .thirtyfourpt-font}
 
 🎯 **Checkpoint 7. b:** Use the slider tool!  
-<br>
+
 What color does this RGB value represent? (110, 164, 212)  
-<br>
+
 Just like the computer last workshop, try to classify/make a prediction about what fruit this could be!
 :::
 
@@ -476,9 +477,9 @@ Smokey Buoy's camera has two jobs:
 
 :::{.ltblue-container .thirtyfourpt-font}
 🎯 **Checkpoint 2. a:**
-<br><br>
+
 [**Q1:** How tall will our tower be if we use **100 cubes**?]{.fragment}  
-<br>
+
 [**Q2:** Your friend argues that the tower will be 99 inches tall. What would you tell him? Why?]{.fragment}
 :::
 
@@ -502,7 +503,7 @@ Oh no! Uncle Bob's cubes are all slightly different heights!
 
 :::{.ltblue-container .thirtyfourpt-font}
 🎯 **Checkpoint 2. b:**
-<br><br>
+
 How will Uncle Bob's new cubes affect our tower height predictions?
 :::
 
@@ -528,7 +529,9 @@ How will Uncle Bob's new cubes affect our tower height predictions?
 ![Reality with Uncle Bob's cubes](images/cube-plot-unclebob.png){width=90%}
 :::
 ::: {.activity-text .column}
-Bob's cubes saved us money, but now tower heights are all over the place.  <br><br>
+Bob's cubes saved us money, but now tower heights are all over the place.
+
+
 We need a better way to predict.
 :::
 ::::
@@ -553,7 +556,7 @@ We need a better way to predict.
 - Let's learn a bit more about this!
 :::
 
-# 🔬<br>Regression Activity — Pt. I:<br>RGB and Scatterplots
+# 🔬 Regression Activity — Pt. I: RGB and Scatterplots
 
 ## Averaging RGB
 <hr>
@@ -676,7 +679,7 @@ In our applet (for the next activity), we split the pixels into a grid and meane
 :::
 ::::
 
-# 👨🏽‍🤝‍👨🏿👩🏼‍🤝‍👨🏾👩🏼‍🤝‍👩🏻<br>Groupwork!
+# 👨🏽‍🤝‍👨🏿👩🏼‍🤝‍👨🏾👩🏼‍🤝‍👩🏻 Groupwork!
 
 ## RGB Activity (Pt. I)
 <hr>
@@ -722,7 +725,7 @@ In our applet (for the next activity), we split the pixels into a grid and meane
 5. When finished, make sure all group members have the data values recorded on their handouts.
 :::
 
-# Activity Pt. II <br> Scatterplots!
+# Activity Pt. II: Scatterplots!
 
 ## Activity (Pt. II) - Scatterplots
 <hr>
@@ -746,7 +749,7 @@ In our applet (for the next activity), we split the pixels into a grid and meane
 :::{.ltorange-container .fourtyeightpt-font}
 For this portion, each group is assigned either **red**, **green**, or **blue**, based on the color of your stickers!
 :::
-<br>
+
 
 ## Activity (Pt. II) — Instructions
 <hr>
@@ -761,7 +764,7 @@ For this portion, each group is assigned either **red**, **green**, or **blue**,
 3. Nitrate concentrations go on the **y-axis**.
 :::
 
-# 💻 Activity — Pt. III:<br>Regression Modeling
+# 💻 Activity — Pt. III: Regression Modeling
 
 ## Regression Modeling
 <hr>
@@ -1046,7 +1049,7 @@ print("intercept (b):", intercept)
 :::
 
 :::{.activity-text}
-The linear regression produces the equation for the **line of best fit**.  <br>
+The linear regression produces the equation for the **line of best fit**.
 :::
 
 :::{.fourtyeightpt-font}
@@ -1065,7 +1068,7 @@ print(f"y = {slope:.2f}x + {intercept:.2f}")
 <hr>
 
 :::{.activity-text}
-The linear regression produces the equation for the **line of best fit**.  <br>
+The linear regression produces the equation for the **line of best fit**.
 :::
 
 :::{.fourtyeightpt-font}
@@ -1246,7 +1249,7 @@ show_prediction_plot(color_data, nitrate_ppm, slope, intercept)
 | Sample 3 |  |  |  |
 
 Compare with the other groups — what do you notice?
-<br><br>
+
 **How might we improve our model and, therefore, our predictions?**
 
 :::
@@ -1264,13 +1267,13 @@ Compare with the other groups — what do you notice?
 **Scenario:** A local strawberry farm sells berries at small stands around town. They want to sell out every day! Some days are slower than others, so they're thinking about offering discounts to sell more. What makes a day slow or busy? What clues could help them predict when to offer a discount?
 :::
 
-# 🎟️<br>Exit Ticket
+# 🎟️ Exit Ticket
 
 ## 🎟️ Exit Ticket
 <hr>
-<br>
-<br>
-<br>
+
+&nbsp;
+
 
 :::{.thirtyfourpt-font .activity-text style="text-align: center;"}
 🎉 Great job! You've learned so much!
@@ -1278,13 +1281,13 @@ Compare with the other groups — what do you notice?
 Share what you've learned on the [**Exit Ticket**](https://forms.gle/3FKgkkyLxZrqoFnf7).
 :::
 
-# 🧠<br>Exercises
+# 🧠 Exercises
 
 ## 🧠  Exercises
 <hr>
-<br>
-<br>
-<br>
+
+&nbsp;
+
 
 :::{.thirtyfourpt-font .activity-text style="text-align: center;"}
 Want to practice what we've learned?
