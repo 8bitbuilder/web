@@ -490,43 +490,72 @@ Hand-Folded Paper Name Tent
 
 <!-- ======== COPY START: one timeline segment ======== -->
 ::: {.fg-segment time="5 min" group="Direct instruction, Whole class"}
-**Introduction to Regression**
-Deliver Initial Slides/Lead up to Regression Activity Pt. I.
+**Introduction to Lesson & Logistics**
+Deliver Initial Slides/Lead up to Intro to Python activity.
+:::
+<!-- ======== COPY END: one timeline segment ========== -->
+
+<!-- ======== COPY START: one timeline segment ======== -->
+::: {.fg-segment time="10 min" group="Whole class, Individual, Coding"}
+**Introduction to Python**
+Introduce strings, math, and their combination in Python; students complete
+exercises for each.
+:::
+<!-- ======== COPY END: one timeline segment ========== -->
+
+<!-- ======== COPY START: one timeline segment ======== -->
+::: {.fg-segment time="10 min" group="Direct instruction, Whole class"}
+**Introduction to Water Quality**
+Students watch short videos and discussion questions about water quality and nitrates/nitrites.
+:::
+<!-- ======== COPY END: one timeline segment ========== -->
+
+<!-- ======== COPY START: one timeline segment ======== -->
+::: {.fg-segment time="5 min" group="Direct instruction, Individual Instruction"}
+**Water Quality Utility Nitrate Lookup**
+Students use computers and EWG website to look up nitrate value for their local water utility. If you anticipate timing to be tight, this can be demonstrated instead. 
 :::
 <!-- ======== COPY END: one timeline segment ========== -->
 
 <!-- ======== COPY START: one timeline segment ======== -->
 ::: {.fg-segment time="15 min" group="Groups"}
-**Regression Activity Pt. I**
-Groups will use applet to record RGB values of purple swatches in deck.
+**Nitrate Lab**
+Students test the total nitrate and nitrate concentration in multiple water samples, recording their results on paper and on the computer.
+:::
+<!-- ======== COPY END: one timeline segment ========== -->
+
+<!-- ======== COPY START: one timeline segment ======== -->
+::: {.fg-segment time="10 min" group="Whole class, Individual, Coding"}
+**Introduction to Statistics: Measures of Center**
+Review measures of center (mean, median); students use their lab data to calculate the mean and median of their lab data by hand. The hand calculation can be skipped in the interest of time.
+:::
+<!-- ======== COPY END: one timeline segment ========== -->
+
+<!-- ======== COPY START: one timeline segment ======== -->
+::: {.fg-segment time="10 min" group="Whole class, Individual, Coding"}
+**Introduction to Lists**
+Introduce the data structure of lists. Students use python blocks to calculate `len()`,`min()`,`max()` of their lab data.
+:::
+<!-- ======== COPY END: one timeline segment ========== -->
+
+<!-- ======== COPY START: one timeline segment ======== -->
+::: {.fg-segment time="15 min" group="Whole class, Individual, Coding"}
+**Introduction to Statistics: Measures of Spread**
+Review measures of spread (range, std. deviation); students use python to calculate centers and spreads of the full class data.
+:::
+<!-- ======== COPY END: one timeline segment ========== -->
+
+<!-- ======== COPY START: one timeline segment ======== -->
+::: {.fg-segment time="20 min" group="Groups"}
+**Boxplot Activity (Optional Component)**
+Students use sticky notes to manually construct boxplots using the class data set.
 :::
 <!-- ======== COPY END: one timeline segment ========== -->
 
 <!-- ======== COPY START: one timeline segment ======== -->
 ::: {.fg-segment time="10 min" group="Groups"}
-**Regression Activity Pt. II**
-Students watch short scatterplot video and plot their assign color stickers on grid.
-:::
-<!-- ======== COPY END: one timeline segment ========== -->
-
-<!-- ======== COPY START: one timeline segment ======== -->
-::: {.fg-segment time="20 min" group="Coding, Groups"}
-**Regression Activity Pt. III**
-Students input values from Pt. II into Python code block to generate digital scatterplot (should match) and linear regression model. 
-:::
-<!-- ======== COPY END: one timeline segment ========== -->
-
-<!-- ======== COPY START: one timeline segment ======== -->
-::: {.fg-segment time="10 min" group="Groups"}
-**Regression Activity Pt. IV**
-Students use the yardstick and marker to approximate the regression line on the gridpaper, making it match the computer version as much as possible.
-:::
-<!-- ======== COPY END: one timeline segment ========== -->
-
-<!-- ======== COPY START: one timeline segment ======== -->
-::: {.fg-segment time="10 min" group="Groups"}
-**Regression Activity Pt. V**
-Students use linear regression model to predict nitrate concentrations for their three "prediction cards."
+**Boxplots with Python**
+Students use Python to construct and discuss boxplots using the class data set.
 :::
 <!-- ======== COPY END: one timeline segment ========== -->
 
