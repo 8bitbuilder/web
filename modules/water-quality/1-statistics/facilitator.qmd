@@ -20,7 +20,7 @@
 # link-external-newwindow (external links open in a new tab).
 # =====================================================================
 title: "Facilitator's Guide:<br>Water Quality and Summary"
-subtitle: "{{MODULE_NAME}} · 1"
+subtitle: "AAIC Water Quality Modules · Lesson 1"
 format:
   live-html:
     toc: true
@@ -57,8 +57,6 @@ format:
 
 [Essential Question]{.lead}
 
-[▶ Open Slide Deck]({{SLIDES_URL}}){.fg-btn}
-[📄 Student Handout]({{HANDOUT_COPY_URL}}){.fg-btn-outline}
 :::
 
 <!-- ########## SECTION END: Banner ########## -->
@@ -91,7 +89,7 @@ format:
 ::: {.fg-stat}
 [👥]{.fg-stat-icon}
 
-[{{GROUP_SIZE}}]{.fg-stat-value}
+[3-4]{.fg-stat-value}
 
 [Group size]{.fg-stat-label}
 :::
@@ -100,7 +98,7 @@ format:
 [💻]{.fg-stat-icon}
 
 ::: {.fg-stat-value .fg-stat-list}
-- 💻 Your computer,  A web browser (Chrome, Firefox, or Safari)
+- 1:1 Devices
 - A calculator
 :::
 
@@ -146,9 +144,10 @@ format:
 By the end of the lesson, students will be able to:
 
 ::: {.fg-objectives}
-- [CS]{.fg-tag .fg-tag-cs} In this lesson, you will learn how to use the Python programming language to calculate summary statistics and investigate nitrates and nitrates in water samples.
-- [DS]{.fg-tag .fg-tag-ds} Analyze and compare different patterns in graphs (scatter plots and box plots)
-- [AgScience]{.fg-tag .fg-tag-agscience} {{OBJECTIVE}}
+- [CS]{.fg-tag .fg-tag-cs} Use the Python programming language to calculate summary statistics and investigate nitrates and nitrates in water samples
+- [DS]{.fg-tag .fg-tag-ds} Calculate measures of center and spread using computational tools
+- [DS]{.fg-tag .fg-tag-ds} Construct and analyze data vizualizations as tools to make sense of data
+- [AgScience]{.fg-tag .fg-tag-agscience} Collect and compare nitrate and nitrite concentrations in water samples against safety thresholds.
 :::
 :::
 
@@ -159,8 +158,6 @@ By the end of the lesson, students will be able to:
 **Full document:** [TN AgriScience Standards](https://www.tn.gov/content/dam/tn/education/ccte/ag/cte_std_agriscience.pdf)
 
 - ***AGSCIENCE 3.3: :*** Evaluate the impact of habitat fragmentation, destruction, and other environmental pressures, such as invasive species, overharvesting, pollution, and climate change on local and global biodiversity (genetic, species, and ecosystems.) Distinguish between types of pollution (point and nonpoint sources) and their sources to predict the effects on environmental conditions (e.g., water, soil, and air), animal populations, and plant populations from various kinds of human activity.
-- ***{{STANDARD_CODE}}:*** {{STANDARD_TEXT}}
-- ***{{STANDARD_CODE}}:*** {{STANDARD_TEXT}}
 :::
 
 ::: {.fg-panel label="Data Science Standards"}
@@ -177,9 +174,10 @@ By the end of the lesson, students will be able to:
      One standard per line, in this format:  - *CODE:* Full text -->
 **Full document:** [TN Computer Science Standards](https://www.tn.gov/content/dam/tn/education/standards/comp-sci/Final_Computer_Science_Standards_Framework_for_Grades_K-12.pdf)
 
-- ***CS.AT:***  1) Use lists to simplify solutions, generalizing computational problems instead of repeatedly using simple variables. 4) Use effective communication and accurate computer science terminology to explain problem solving when completing a task.
-- ***CS.DA:*** Data Analysis: 2) Utilize data to answer a question using a variety of computing and data visualization methods 3) Use data analysis tools and techniques to identify patterns in data representing complex systems.
-- ***{{STANDARD_CODE}}:*** *{{SUBSTANDARD}}:* {{STANDARD_TEXT}}
+- ***CS.AT.1:*** *Algorithmic Thinking:* Use lists to simplify solutions, generalizing computational problems instead of repeatedly using simple variables. 
+- ***CS.AT.4:*** *Algorithmic Thinking:* Use effective communication and accurate computer science terminology to explain problem solving when completing a task.
+- ***CS.DA.2:*** *Data Analysis:* Utilize data to answer a question using a variety of computing and data visualization methods. 
+- ***CS.DA.3:*** *Data Analysis:* Use data analysis tools and techniques to identify patterns in data representing complex systems.
 :::
 
 :::
@@ -190,11 +188,10 @@ By the end of the lesson, students will be able to:
      The box title is the text inside label="...". -->
 ::: {.fg-fold label="Prior Knowledge & Vocabulary"}
 
-**This lesson assumes that students have already:**
+**This lesson assumes that students have already had an introduction to:**
 
-- Experience navigating websites.
-- An introduction to the nitrogen cycle, water cycle, and how they connect.
-- Understanding of limiting factors in an ecosystem.
+- The nitrogen cycle, water cycle, and how they connect.
+- Limiting factors in an ecosystem.
 - Basic statistics (mean, median, mode, range, standard deviation).
 
 | Term | Student-friendly definition |
@@ -208,12 +205,9 @@ By the end of the lesson, students will be able to:
 | Standard Deviation | The average distance the data in the dataset is from the mean. |
 | Box Plot | A graph that displays how numerical data is spread out along a number line using a five-number summary. |
 | Limiting Factor | Any variable, resource, or condition that restricts the growth, rate, or size of a system or process when it runs low. |
-
-Standard Deviation: the average distance the data in the dataset is from the mean.
-
-Box Plot-a graph that displays how numerical data is spread out along a number line using a five-number summary
-
-Limiting Factor-any variable, resource, or condition that restricts the growth, rate, or size of a system or process when it runs low
+| Standard Deviation | The average distance the data in the dataset is from the mean. |
+| Boxplot | A graph that displays how numerical data is spread out along a number line using a five-number summary. |
+| Limiting Factor | Any variable, resource, or condition that restricts the growth, rate, or size of a system or process when it runs low. |
 
 
 [Additional Resources on These Topics](#additional-background-resources){.fg-btn}
@@ -258,7 +252,8 @@ Limiting Factor-any variable, resource, or condition that restricts the growth, 
 
 The slides you'll present during the lesson.
 
-[Open slides](https://appalachianaicorps.org/modules/water-quality/1-statistics/slides.html#/title-slide){.fg-btn}
+[Open web slides](https://appalachianaicorps.org/modules/water-quality/1-statistics/slides.html#/title-slide){.fg-btn}
+[Open PPTx](https://appalachianaicorps.org/modules/water-quality/1-statistics/slides.html#/title-slide){.fg-btn}
 :::
 
 ::: {.fg-card #student-handout}

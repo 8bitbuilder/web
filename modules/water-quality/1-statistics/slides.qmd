@@ -5,6 +5,8 @@ author: "Appalachian A. I. Corps @ UTK"
 crossref:
   lst-title: "🎯 Checkpoint"
 format:
+  pptx:
+    reference-doc: ../templates/aaic-slides-template.pptx
   revealjs:
     theme: [simple, aaic_slides_style.scss]
     mainfont: Montserrat
@@ -848,9 +850,11 @@ Click the ▶️ Run Code button to run the block.
 
 ```{python}
 #| include: false
-import requests
 import csv
 from io import StringIO
+
+import requests
+
 
 def load_class_data(csv_url):
     response = requests.get(csv_url)
@@ -1198,7 +1202,7 @@ import matplotlib.pyplot as plt
 
 plt.figure(figsize=(6, 6))
 plt.boxplot(class_nitrate, vert=True, patch_artist=True,
-            boxprops=dict(facecolor='plum'))
+            boxprops={'facecolor': 'plum'})
 plt.ylabel('Nitrate (mg/L)', fontsize=12)
 plt.xticks([])
 plt.title('Boxplot of Class Nitrate', fontsize=13)
@@ -1267,7 +1271,7 @@ plt.show()
 #| echo: false
 plt.figure(figsize=(6, 6))
 plt.boxplot(class_nitrite, vert=True, patch_artist=True,
-            boxprops=dict(facecolor='lemonchiffon'))
+            boxprops={'facecolor': 'lemonchiffon'})
 plt.ylabel('Nitrite (mg/L)', fontsize=12)
 plt.xticks([])
 plt.title('Boxplot of Class Nitrite', fontsize=13)
