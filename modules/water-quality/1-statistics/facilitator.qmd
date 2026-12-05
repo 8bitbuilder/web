@@ -484,6 +484,67 @@ Hand-Folded Paper Name Tent
 
 :::
 
+## Estimated Time Per Lesson Component
+
+::: {.fg-timeline}
+
+<!-- ======== COPY START: one timeline segment ======== -->
+::: {.fg-segment time="5 min" group="Direct instruction, Whole class"}
+**Introduction to Regression**
+Deliver Initial Slides/Lead up to Regression Activity Pt. I.
+:::
+<!-- ======== COPY END: one timeline segment ========== -->
+
+<!-- ======== COPY START: one timeline segment ======== -->
+::: {.fg-segment time="15 min" group="Groups"}
+**Regression Activity Pt. I**
+Groups will use applet to record RGB values of purple swatches in deck.
+:::
+<!-- ======== COPY END: one timeline segment ========== -->
+
+<!-- ======== COPY START: one timeline segment ======== -->
+::: {.fg-segment time="10 min" group="Groups"}
+**Regression Activity Pt. II**
+Students watch short scatterplot video and plot their assign color stickers on grid.
+:::
+<!-- ======== COPY END: one timeline segment ========== -->
+
+<!-- ======== COPY START: one timeline segment ======== -->
+::: {.fg-segment time="20 min" group="Coding, Groups"}
+**Regression Activity Pt. III**
+Students input values from Pt. II into Python code block to generate digital scatterplot (should match) and linear regression model. 
+:::
+<!-- ======== COPY END: one timeline segment ========== -->
+
+<!-- ======== COPY START: one timeline segment ======== -->
+::: {.fg-segment time="10 min" group="Groups"}
+**Regression Activity Pt. IV**
+Students use the yardstick and marker to approximate the regression line on the gridpaper, making it match the computer version as much as possible.
+:::
+<!-- ======== COPY END: one timeline segment ========== -->
+
+<!-- ======== COPY START: one timeline segment ======== -->
+::: {.fg-segment time="10 min" group="Groups"}
+**Regression Activity Pt. V**
+Students use linear regression model to predict nitrate concentrations for their three "prediction cards."
+:::
+<!-- ======== COPY END: one timeline segment ========== -->
+
+<!-- ======== COPY START: one timeline segment ======== -->
+::: {.fg-segment time="10 min" group="Whole class, Individual"}
+**Discussion/Reflection**
+Use this time for whole-group discussion of the day's work and then individual journaling/reflection about the learning. 
+:::
+<!-- ======== COPY END: one timeline segment ========== -->
+
+<!-- ======== COPY START: one timeline segment ======== -->
+::: {.fg-segment time="10 min" group="Individual"}
+**Exit Ticket & (If Desired) Assignment of Practice Exercise**
+Use the final 10 minutes of class for students to complete the exit ticket. Additionally, if you'd like to assign the practice exercise for homework, do so now.
+:::
+<!-- ======== COPY END: one timeline segment ========== -->
+
+:::
 
 ```{=html}
 <style>
