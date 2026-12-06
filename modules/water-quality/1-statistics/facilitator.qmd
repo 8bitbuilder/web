@@ -99,7 +99,7 @@ format:
 
 ::: {.fg-stat-value .fg-stat-list}
 - 1:1 Devices
-- A calculator
+- Lab Materials
 :::
 
 [Tech needed]{.fg-stat-label}
@@ -520,7 +520,7 @@ Students test the total nitrate and nitrate concentration in multiple water samp
 <!-- ======== COPY START: one timeline segment ======== -->
 ::: {.fg-segment time="5 min" group="Whole class, Individual, Coding"}
 **Introduction to Statistics: Measures of Center**
-Review measures of center (mean, median); students use their lab data to calculate the mean and median of their lab data by hand. The hand calculation can be skipped in the interest of time.
+Review measures of center (mean, median).
 :::
 <!-- ======== COPY END: one timeline segment ========== -->
 
