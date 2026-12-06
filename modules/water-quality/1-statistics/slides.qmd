@@ -533,13 +533,25 @@ Assign roles to each person in your group:
 :::
 
 :::{.column width = "50%"}
-**Role 3:** *Lab Technician*  
+**Role 3:** *Data Recorder (Sticky Notes)*  
+[*Optional: only if your class is doing the Boxplots by Hand activity*]{.eighteenpt-font}
+
+:::{.gray-container}
+- sticky notes (4+ sets, one per sample)
+- Sharpie marker
+:::
+
+**Role 4:** *Lab Technician*
 
 :::{.gray-container}
 - water samples
 - test strips
 :::
 :::
+:::
+
+:::notes
+Role 3 (Data Recorder: Sticky Notes) is only needed if your class will do the optional Boxplots by Hand activity later in the lesson. If you're skipping that activity, groups can use just Roles 1, 2, and 4.
 :::
 
 ## Nitrate Lab: Procedure
@@ -608,7 +620,7 @@ $\large 1, 1, 2, 5, 6$
 ![](images/vertical-arrow-torch.png){width="15%"}
 :::
 
-## Statistics: Your Turn
+<!-- ## Statistics: Your Turn
 <hr>
 
 
@@ -619,7 +631,7 @@ $\large 1, 1, 2, 5, 6$
 Find the mean and median of your team's lab data:  
 
 
-[✏️]{.sixtypt-font} **Record your results on your lab sheet.**
+[✏️]{.sixtypt-font} **Record your results on your lab sheet.** -->
 
 <!-- ##  💻 Python: Lists
 <hr>
@@ -627,7 +639,7 @@ Next Page 👉
 ![](images/sidebar_python_lists.png){width="40%"} -->
 
 # 🐍 Python: Lists!
-
+<!-- 
 ## 🐍 Python: Lists!
 <hr>
 
@@ -646,18 +658,21 @@ In Python, we store multiple numbers in something called a **list**.
 sample_data = [1, 2, 6, 5, 1]
 
 print("Our sample data:", sample_data)
-```
+``` 
+-->
 
 
-## 💻 Python: Make Your Own Lists!
+## 💻 Python: Lists!
 <hr>
+
+In Python, we store multiple numbers in something called a **list**.
 
 :::{.ltblue-container .twentyfourpt-font}
 🎯 **Checkpoint 5.a**: Storing data as lists!
 :::
 
 :::{.dkorange-container}
-Replace the `??`, `??`, `??`, and `??` placeholders with the nitrate and nitrite readings from your group!
+Replace the `10`, `20`, `30`, and `40` placeholders with the nitrate and nitrite readings from your group!
 
 Click the ▶️ Run Code button to run the block.
 :::
@@ -670,7 +685,6 @@ group_nitrite = [10, 20, 30, 40]
 
 print("My group's nitrate readings:", group_nitrate)
 print("My group's nitrite readings:", group_nitrite)
-
 ```
 
 ## 💻 Python: Make Your Own Lists!
@@ -701,7 +715,7 @@ Biggest number in a list.
 print("Highest nitrate:", max(group_nitrate))
 ```
 
-## 💻 Python: Make Your Own Lists!
+<!-- ## 💻 Python: Make Your Own Lists!
 <hr>
 
 ::: {.fragment}
@@ -756,12 +770,12 @@ print("Highest data point in A:", max(A))
 ::: {.fragment}
 Highest nitrate: 6
 :::
+ -->
 
 
+# Importing Class Data
 
-# Center & Spread
-
-## Python: Measures of Center
+<!-- ## Python: Measures of Center
 <hr>
 - We can also use Python to calculate measures of center.
 
@@ -819,7 +833,7 @@ group_nitrate = [10, 20, 30, 40]
 mean_nitrate = mean(group_nitrate)
 ```
 
-On average, do you think your water is safe in terms of nitrate and nitrite concentrations? Why or why not?
+On average, do you think your water is safe in terms of nitrate and nitrite concentrations? Why or why not? -->
 
 ## Class Data
 <hr>
@@ -883,6 +897,7 @@ class_nitrate, class_nitrite = load_class_data(csv_url)
 ```
 
 ## 💻 Class Data
+<hr>
 ```{python}
 print("Nitrate values:", class_nitrate)
 print("Nitrite values:", class_nitrite)
@@ -983,6 +998,8 @@ print(median_nitrite)
 ```
 
 **Your answers will differ. This is example data.**
+
+# Center & Spread
 
 ## Python: Measures of Spread
 <hr>
@@ -1103,6 +1120,106 @@ print(nitrite_stdev)
 **Your answers will differ. This is example data.**
 
 
+
+# 📦 Boxplots by Hand (Optional)
+
+## 🤔 What Is a Boxplot?
+<hr>
+A **boxplot** (sometimes called a *box-and-whisker plot*) is a picture of how data is spread out. To draw one, we put the data in order and split it into four groups with the same number of values in each. These groups are called **quartiles**.
+
+A boxplot is built from **five numbers**:
+
+| Number | What it means |
+|:--|:--|
+| **Minimum** | the smallest value |
+| **Quartile 1 (Q1)** | the middle of the lower half |
+| **Median** | the middle of all the data |
+| **Quartile 3 (Q3)** | the middle of the upper half |
+| **Maximum** | the largest value |
+
+## 📦 Boxplots by Hand (Optional)
+<hr>
+
+:::{.ltblue-container .twentyfourpt-font}
+🎯 **Checkpoint 7.a**: Create Boxplots by Hand
+:::
+
+Before we let Python draw boxplots for us, your group will build one by hand using the sticky notes from the Nitrates Lab.
+
+:::{.gray-container}
+**Materials:**
+
+- 🗒️ Your group's full set of nitrate sticky notes, one from every water sample in the class
+- 📋 1 sheet of Post-It grid paper per group (the nitrate axis is already drawn)
+- 🖊️ 1 poster marker per group
+:::
+
+:::{.dkorange-container}
+**Data Recorder (Sticky Notes):** Grab the sticky notes from the Nitrates Lab. Sort them by color and give each group the color that matches its name tent. Now every group has one sticky note for **every** water sample tested by the class.
+:::
+
+## 📦 Step 1: Put the Data in Order
+<hr>
+Line up your nitrate sticky notes on the table from **least to greatest**.
+
+![](images/ordered_nitrate_stickies.png){fig-alt="Seven pink sticky notes in a row, in order: 1.0, 1.5, 2.0, 3.5, 5.0, 10.0, 20.0."}
+
+## 📦 Step 2: Find the Median
+<hr>
+The median is the middle sticky note. If you have an even number of notes, the median is halfway between the two middle notes.
+
+![](images/ordered_nitrate_stickies_median.png){width="60%" fig-alt="The same seven sticky notes with the middle note, 3.5, marked as the median."}
+
+## 📦 Step 3: Draw the Median Line
+<hr>
+On your grid paper, draw a short **vertical** line above the median on the nitrate axis. This line will be the middle of your box.
+
+![](images/boxplot_nitrate_medianline.png){fig-alt="A nitrate axis from 0 to 50 ppm with a short vertical line drawn above 3.5."}
+
+## 📦 Step 4: Find the Quartiles
+<hr>
+Split your sticky notes into a **lower half** and an **upper half**. If you have an odd number of notes, put the median note in **both** halves.
+
+**Quartile 1 (Q1):** Find the middle of the lower half, just like you found the median.
+
+![](images/ordered_nitrate_stickies_q1.png){fig-alt="The lower half of the sticky notes (1.0, 1.5, 2.0, 3.5) is highlighted. Quartile 1 is 1.75, halfway between 1.5 and 2.0."}
+
+## 📦 Step 4: Find the Quartiles
+<hr>
+Split your sticky notes into a **lower half** and an **upper half**. If you have an odd number of notes, put the median note in **both** halves.
+
+**Quartile 3 (Q3):** Find the middle of the upper half.
+
+![](images/ordered_nitrate_stickies_q3.png){fig-alt="The upper half of the sticky notes (3.5, 5.0, 10.0, 20.0) is highlighted, with Quartile 3 marked in its middle."}
+
+## 📦 Step 5: Draw the Quartile Lines
+<hr>
+Draw a vertical line above **Q1** and another above **Q3**, the same height as your median line.
+
+![](images/boxplot_nitrate_quartiles.png){fig-alt="The nitrate axis now has three vertical lines: Q1, the median, and Q3."}
+
+## 📦 Step 6: Draw the Box
+<hr>
+Connect the tops of the Q1 and Q3 lines with a horizontal line. Then connect the bottoms the same way. You now have a box with the median line inside it.
+
+![](images/boxplot_nitrate_box.png){fig-alt="A box drawn from Q1 to Q3 with the median line inside."}
+
+## 📦 Step 7: Draw the Whiskers
+<hr>
+From the middle of the box's left side, draw a horizontal line out to the **minimum** value. From the right side, draw one out to the **maximum** value. Add a short vertical tick at the end of each line. These are the **whiskers**.
+
+![](images/boxplot_nitrate_whiskers.png){fig-alt="The finished nitrate boxplot: a box from about 1.75 to about 7.5 ppm, with whiskers reaching from 1.0 to 20.0 ppm."}
+
+## 👀 Looking Forward
+<hr>
+
+:::{.fourtyeightpt-font}
+- Is the box closer to the left or the right?
+- Is one whisker much longer than the other?
+- What do you think that means?
+:::
+
+Next, we'll have Python draw boxplots of the class data so you can compare them with yours.
 
 <!-- ##  💻 Boxplots & Outliers
 <hr>
