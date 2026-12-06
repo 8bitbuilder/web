@@ -1,0 +1,213 @@
+---
+title: "Statistics with Python"
+crossref:
+  lst-title: "🎯 Checkpoint 6."
+  lst-labels: alpha a
+format: live-html
+body-classes: gray-sides wb-page
+---
+
+{{< include _lesson-nav.qmd >}}
+:::{.ltblue-container}
+**Checkpoints on this Page:**
+
+<!-- - [**Checkpoint 6.a:** Calculating Group Mean Nitrate](#lst-groupmeannitrate) -->
+- [**Checkpoint 6.a:** Import Class Data](#lst-getcsv)
+- [**Checkpoint 6.b:** Calculate Means for Class Data](#lst-classmeannitratenitrite)
+- [**Checkpoint 6.c:** Calculate Medians for Class Data](#lst-classmediannitratenitrite)
+- [**Checkpoint 6.d:** Calculate Ranges for Class Data](#lst-classdatarange)
+- [**Checkpoint 6.e:** Calculate Standard Deviations for Class Data](#lst-classdatastddev)
+:::
+
+## Measures of Center With Python
+
+<!-- #### Your Turn: Calculate Your Group's Mean Nitrate
+The website doesn't save your nitrate readings list from the previous page, so you'll need to re-enter your data into the list below (Line 3) again.
+
+:::{#lst-groupmeannitrate}
+
+:::{.dkorange-container}
+Replace the `??` placeholders with the nitrate readings from your group!
+
+Click the ▶️ Run Code button to run the block.
+:::
+
+```{pyodide}
+#| persist: true
+#| completion: false
+# Recreate the list of your group's nitrate readings below
+
+group_nitrate = [??, ??, ??, ??]
+
+mean_nitrate = np.mean(group_nitrate)
+
+print("Group nitrate readings (mg/L):", group_nitrate)
+print("Group mean nitrate:", mean_nitrate, "mg/L")
+```
+
+Calculating Group Mean Nitrate
+::: -->
+
+### Class Data  
+One of the benefits of using Python is that it can handle much larger amount amounts of data with ease. For example, let's consider the nitrate and nitrite data your whole class collected. We'll do that by importing the data collected in the Google Form. That form sends the data to a spreadsheet, or CSV (comman separated values) file.
+
+:::{#lst-getcsv}
+
+:::{.callout-important}
+## Your teacher will provide the link to the CSV file for you to use.
+:::
+
+:::{.dkorange-container}
+Replace the placeholder (Line 4) with CSV URL from your teacher. Be sure the keep the quotation marks! This will pull the class nitrate and nitrite data from the CSV file so you can use it later down the page.
+
+Click the ▶️ Run Code button to run the block.
+:::
+
+
+```{pyodide}
+#| include: false
+import requests
+import csv
+from io import StringIO
+
+def load_class_data(csv_url):
+    response = requests.get(csv_url)
+    reader = csv.reader(StringIO(response.text))
+    next(reader)  # Skip header
+    rows = list(reader)
+    
+    class_nitrate = [float(row[3]) for row in rows]
+    class_nitrite = [float(row[4]) for row in rows]
+    
+    return class_nitrate, class_nitrite
+```
+
+```{pyodide}
+#| persist: true
+#| completion: false
+# Replace the url with the one provided from your teacher. 
+# Make sure to keep the quotation marks!
+
+csv_url = "replace_this_with_your_csv_url"
+
+class_nitrate, class_nitrite = load_class_data(csv_url)
+
+print("Nitrate values:", class_nitrate)
+print("Nitrite values:", class_nitrite)
+```
+
+Import class data.
+:::
+
+### Mean
+
+#### Your Turn: Calculate the Class Nitrate and Nitrite Mean
+
+Use the code written to calculate the mean for your class's nitrate and nitrite data.
+
+:::{#lst-classmeannitratenitrite}
+
+:::{.dkorange-container}
+Replace the `???` placeholders (Lines 3 & 4) with the variables that hold the class nitrate and nitrite data. That is, `class_nitrate` and `class_nitrite`, respectively.
+
+Click the ▶️ Run Code button to run the block.
+:::
+
+```{pyodide}
+#| persist: true
+#| completion: false
+# Calculate mean nitrate and nitrite for class data (replace the ???)
+
+mean_class_nitrate = np.mean(???)
+mean_class_nitrite = np.mean(???)
+
+print("Class nitrate:", mean_class_nitrate, "mg/L")
+print("Class nitrite:", mean_class_nitrite, "mg/L")
+```
+
+Calculate means for class data.
+:::
+
+### Median
+#### Your Turn: Calculate the Class Nitrate and Nitrite Median
+
+Use the code written to calculate the median for your class's nitrate and nitrite data.
+
+:::{#lst-classmediannitratenitrite}
+
+:::{.dkorange-container}
+Similarly, replace `???` with the correct variable names to calculate the median for the class nitrate and nitrite data.
+
+Click the ▶️ Run Code button to run the block.
+:::
+
+```{pyodide}
+#| persist: true
+#| completion: false
+# Calculate median nitrate and nitrite for class data (replace the ???)
+
+median_class_nitrate = np.median(???)
+median_class_nitrite = np.median(???)
+
+print("Class nitrate median:", median_class_nitrate, "mg/L")
+print("Class nitrite median:", median_class_nitrite, "mg/L")
+```
+
+Calculate medians for class data.
+:::
+
+## Measures of Spread with Python
+
+### Range
+The **range** is a fairly simple calculation. It's the biggest number minus the smallest number. Or, put differently, the maximum minus the minimum in a dataset.
+
+:::{.ltorange-container}
+**max()** - **min()**
+:::
+
+:::{#lst-classdatarange}
+
+:::{.dkorange-container}
+Replace `???` with the correct variable names to calculate the ranges of the data.
+
+Click the ▶️ Run Code button to run the block.
+:::
+
+```{pyodide}
+#| persist: true
+#| completion: false
+class_nitrate_range = max(???) - min(???)
+class_nitrite_range = max(???) - min(???)
+
+print("Range of class nitrate data:", class_nitrate_range)
+print("Range of class nitrite data:", class_nitrite_range)
+```
+
+Find the range of the class nitrate and nitrite data.
+:::
+
+### Standard Deviation
+
+The standard deviation tells us how spread out the numbers are from the mean. Put diffently, it tells us the average distance the data in the dataset is from the mean.
+
+:::{#lst-classdatastddev}
+
+:::{.dkorange-container}
+Replace `???` with the correct variable names to calculate the standard deviations of the data.
+
+Click the ▶️ Run Code button to run the block.
+:::
+
+```{pyodide}
+#| persist: true
+#| completion: false
+class_nitrate_stdev = np.std(???)
+class_nitrite_stdev = np.std(???)
+
+print("Standard deviation of class nitrate data:", class_nitrate_stdev)
+print("Standard deviation of class nitrite data:", class_nitrite_stdev)
+```
+
+Calculate standard deviations for class data.
+:::
+

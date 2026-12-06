@@ -1395,7 +1395,7 @@ plt.show()
 :::
 :::
 
-## Outliers
+<!-- ## Outliers
 <hr>
 **Outliers** are data points that are very different from the rest of your data.  
 - Can really change your statistics—like mean and standard deviation.  
@@ -1423,7 +1423,7 @@ Outliers can happen for different reasons:
 
 :::{.fragment}
 **Your job as a scientist:** Figure out which reason it is!
-:::
+::: -->
 
 # 🎟️ Exit Ticket
 

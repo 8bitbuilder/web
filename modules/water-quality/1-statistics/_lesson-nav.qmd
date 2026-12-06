@@ -19,14 +19,14 @@
     <!-- <li><a class="dropdown-item" href="intro-water-quality.html">2. Intro to Water Quality</a></li> -->
     <li><a class="dropdown-item" href="nitrates-lab.html">2. Nitrates Lab</a></li>
     <li><hr class="dropdown-divider"></li>
-    <li><a class="dropdown-item" href="intro-statistics.html">3. Intro to Statistics</a></li>
-    <li><a class="dropdown-item" href="python-lists.html">4. Python: Lists</a></li>
-    <li><a class="dropdown-item" href="center-spread.html">5. Center &amp; Spread</a></li>
+    <!-- <li><a class="dropdown-item" href="intro-statistics.html">3. Intro to Statistics</a></li> -->
+    <li><a class="dropdown-item" href="python-lists.html">3. Python: Lists</a></li>
+    <li><a class="dropdown-item" href="stats-with-python.html">4. Statistics with Python</a></li>
     <li><hr class="dropdown-divider"></li>
-    <li><a class="dropdown-item" href="boxplots-activity.html">6. Boxplots Activity (Optional)</a></li>
-    <li><a class="dropdown-item" href="boxplots-outliers.html">7. Boxplots &amp; Outliers</a></li>
+    <li><a class="dropdown-item" href="boxplots-activity.html">5. Boxplots Activity (Optional)</a></li>
+    <li><a class="dropdown-item" href="boxplots-outliers.html">6. Boxplots &amp; Outliers</a></li>
     <li><hr class="dropdown-divider"></li>
-    <li><a class="dropdown-item" href="#">8. Exit Ticket</a></li>
+    <li><a class="dropdown-item" href="#">7. Exit Ticket</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><a class="dropdown-item" href="https://colab.research.google.com/drive/1xm5qwxA6ZCm3BxuTKFL6n1ItlWgR84jM?usp=sharing" target="_blank" rel="noopener">Optional Exercise</a></li>
   </ul>
