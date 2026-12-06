@@ -533,8 +533,8 @@ Introduce the data structure of lists. Students use python blocks to calculate `
 
 <!-- ======== COPY START: one timeline segment ======== -->
 ::: {.fg-segment time="5 min" group="Whole class, Individual, Coding"}
-**Introduction to Statistics: Measures of Spread**
-Review measures of spread (range, std. deviation); students use python to calculate centers and spreads of the full class data.
+**Statistics with Python**
+Students use python to calculate measures of center and spread of the full class data.
 :::
 <!-- ======== COPY END: one timeline segment ========== -->
 
