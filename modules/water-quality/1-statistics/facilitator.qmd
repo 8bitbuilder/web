@@ -506,14 +506,7 @@ exercises for each.
 <!-- ======== COPY START: one timeline segment ======== -->
 ::: {.fg-segment time="10 min" group="Direct instruction, Whole class"}
 **Introduction to Water Quality**
-Students watch short videos and discussion questions about water quality and nitrates/nitrites.
-:::
-<!-- ======== COPY END: one timeline segment ========== -->
-
-<!-- ======== COPY START: one timeline segment ======== -->
-::: {.fg-segment time="5 min" group="Direct instruction, Individual Instruction"}
-**Water Quality Utility Nitrate Lookup**
-Students use computers and EWG website to look up nitrate value for their local water utility. If you anticipate timing to be tight, this can be demonstrated instead. 
+Students watch short videos and discussion questions about water quality and nitrates/nitrites. Use website to look up nitrate concentration for the local water utility.
 :::
 <!-- ======== COPY END: one timeline segment ========== -->
 
@@ -525,7 +518,7 @@ Students test the total nitrate and nitrate concentration in multiple water samp
 <!-- ======== COPY END: one timeline segment ========== -->
 
 <!-- ======== COPY START: one timeline segment ======== -->
-::: {.fg-segment time="10 min" group="Whole class, Individual, Coding"}
+::: {.fg-segment time="5 min" group="Whole class, Individual, Coding"}
 **Introduction to Statistics: Measures of Center**
 Review measures of center (mean, median); students use their lab data to calculate the mean and median of their lab data by hand. The hand calculation can be skipped in the interest of time.
 :::
@@ -533,13 +526,13 @@ Review measures of center (mean, median); students use their lab data to calcula
 
 <!-- ======== COPY START: one timeline segment ======== -->
 ::: {.fg-segment time="10 min" group="Whole class, Individual, Coding"}
-**Introduction to Lists**
+**Introduction to Lists & Class Data**
 Introduce the data structure of lists. Students use python blocks to calculate `len()`,`min()`,`max()` of their lab data.
 :::
 <!-- ======== COPY END: one timeline segment ========== -->
 
 <!-- ======== COPY START: one timeline segment ======== -->
-::: {.fg-segment time="15 min" group="Whole class, Individual, Coding"}
+::: {.fg-segment time="5 min" group="Whole class, Individual, Coding"}
 **Introduction to Statistics: Measures of Spread**
 Review measures of spread (range, std. deviation); students use python to calculate centers and spreads of the full class data.
 :::
