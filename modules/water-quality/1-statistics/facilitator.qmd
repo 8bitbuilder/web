@@ -55,7 +55,7 @@ format:
 ::: {.fg-hero}
 <!-- [{{SUBJECT_AREA}}]{.fg-tag .fg-tag-light} [{{GRADE_BAND}}]{.fg-tag .fg-tag-light} [{{CODING_LANGUAGE}}]{.fg-tag .fg-tag-light} -->
 
-[Essential Question]{.lead}
+[How can we use computational tools, summary statistics, and data visualizations to investigate water quality and determine whether nitrate and nitrite concentrations are within safe limits?]{.lead}
 
 :::
 

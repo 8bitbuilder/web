@@ -92,7 +92,7 @@ These are called **functions** - they're like tools that do specific jobs!
 
 ## Checking If Water Is Safe
 
-:::{#lst-making-comparisons}
+:::{#lst-comparisons}
 
 Let's use Python to check if water is safe. We can tell Python the maximum EPA-allowed concentration of nitrate and have it compare the maximum nitrate reading with that cut-off.
 
