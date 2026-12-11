@@ -1,174 +1,174 @@
 ---
-title: "Water Quality and Summary Statistics"
-crossref:
-  lst-title: "🎯 Checkpoint 1."
-  lst-labels: alpha a
+pagetitle: "Lesson 1: Water Quality and Summary Statistics"
 format: live-html
-sidebar: lesson-1
+body-classes: gray-sides
 ---
 
-**This module is designed to be used in conjunction with the Lesson 1 slide deck and other resources located in the facilitator's guide.**
+{{< include _lesson-nav.qmd >}}
 
-::: {.gray-container}
+```{=html}
+<section class="wb-cover" aria-labelledby="wb-title">
+  <div class="wb-binding" aria-hidden="true"></div>
+  <div class="wb-inner">
+    <div class="wb-topline">
+      <span class="wb-kicker">Appalachian A.I. Corps &middot; Water Quality</span>
+      <span class="wb-badge">Lesson 1</span>
+    </div>
 
-**Lesson Objective:** In this lesson, you will learn how to use the Python programming language to calculate summary statistics and investigate nitrates and nitrates in water samples.
+    <div class="wb-cover-body">
+      <div>
+        <p id="wb-title" class="wb-title" role="heading" aria-level="1">Water Quality &amp; Summary Statistics</p>
+        <p class="wb-sub">Student Workbook</p>
+      </div>
+      <figure class="wb-art">
+        <svg id="wb-pixel-art" viewBox="0 0 48 28" shape-rendering="crispEdges"
+             role="img" aria-label="Pixel-art scene of Appalachian mountains with a river and a water-sampling flag on the bank"></svg>
+      </figure>
+    </div>
+  </div>
+</section>
 
-**Materials Needed:**  
-- Your computer  
-- A web browser (Chrome, Firefox, or Safari)  
-- A calculator   
-:::
+<div class="wb-panels">
+  <div class="wb-panel">
+    <h2 class="wb-panel-heading">Getting Started</h2>
+    <p><strong>Objective:</strong> Use the Python programming language to calculate summary statistics and investigate nitrates and nitrites in water samples.</p>
+    <p><strong>You'll need:</strong> your computer, a web browser (Chrome, Firefox, or Safari), and a calculator (or the one on your computer).</p>
+    <p class="wb-optional" style="display:flex; align-items:center; gap:0.75rem;">
+      <svg viewBox="0 0 64 48" width="64" height="48" role="img" aria-label="Drawing of a folded paper name tent that says Group 1" style="flex-shrink:0;">
+        <ellipse cx="33" cy="43" rx="26" ry="3" fill="#000" opacity="0.12"/>
+        <polygon points="50,9 57,41 60,41 53,9" fill="#d9822b" stroke="#7a4a1f" stroke-width="1.2" stroke-linejoin="round"/>
+        <polygon points="10,41 16,9 50,9 57,41" fill="#f7b267" stroke="#7a4a1f" stroke-width="1.2" stroke-linejoin="round"/>
+        <line x1="16" y1="9" x2="50" y2="9" stroke="#fff" stroke-width="1" opacity="0.6"/>
+        <text x="33.5" y="29" text-anchor="middle" font-family="Comic Sans MS, Chalkboard, sans-serif" font-size="8" font-weight="bold" fill="#5a3412">Group 1</text>
+        <path d="M45 15 l1 2.2 2.3.3 -1.7 1.6 .4 2.3 -2-1.1 -2 1.1 .4-2.3 -1.7-1.6 2.3-.3z" fill="#fff6a8" stroke="#7a4a1f" stroke-width="0.6"/>
+      </svg>
+      <span><strong>Optional:</strong> Each group may have a name tent made from colored paper.</span>
+    </p>
+    <p class="wb-howto"><strong>How to use this workbook:</strong> Go through the sections in order alongside your teacher's slides, completing each 🎯 <strong>Checkpoint</strong>.</p>
+    <p class="wb-start">
+      <a class="btn wb-start-btn" id="wb-start" href="intro-python.html">Start Lesson 1 &rarr;</a>
+    </p>
+  </div>
+  <div class="wb-panel">
+    <h2 class="wb-panel-heading">What's Inside</h2>
+    <ol class="wb-toc" id="wb-toc"></ol>
+  </div>
+</div>
 
-:::{.ltblue-container}
-**Checkpoints on this Page:**
+<script>
+(function () {
+  /* ---------- Table of contents: built from the lesson nav dropdown ---------- */
+  var toc = document.getElementById("wb-toc");
+  var items = document.querySelectorAll(".lesson-nav .dropdown-menu > li");
+  var first = null;
+  items.forEach(function (li) {
+    if (li.querySelector(".dropdown-divider")) {
+      if (toc.lastElementChild) toc.lastElementChild.classList.add("wb-toc-break");
+      return;
+    }
+    var a = li.querySelector("a.dropdown-item");
+    if (!a) return;
+    var href = a.getAttribute("href");
+    if (href === "index.html") return;              // skip this cover page
+    var text = a.textContent.trim();
+    var m = text.match(/^(\d+)\.\s*(.*)$/);
+    var row = document.createElement("li");
+    var link = document.createElement("a");
+    link.href = href;
+    if (a.target) { link.target = a.target; link.rel = "noopener"; }
+    link.innerHTML =
+      '<span class="wb-toc-num">' + (m ? m[1] : "&#9733;") + '</span>' +
+      '<span class="wb-toc-name"></span><span class="wb-toc-dots"></span>';
+    link.querySelector(".wb-toc-name").textContent = m ? m[2] : text;
+    if (href === "#") { link.classList.add("wb-toc-soon"); link.title = "Coming soon"; }
+    row.appendChild(link);
+    toc.appendChild(row);
+    if (!first && href !== "#") first = href;
+  });
+  if (first) document.getElementById("wb-start").href = first;
 
-- [**Checkpoint 1.a:** Print Statements](#lst-printstatements)
-- [**Checkpoint 1.b:** Mathematical Operators](#lst-mathoperators)
-- [**Checkpoint 1.c:** Comparing Values](#lst-comparingvalues)
-- [**Checkpoint 1.d:** Print Statements with Math](#lst-printstatementsmath)
-- [**Checkpoint 1.e:** Your Own Print Statements with Math](#lst-personalizedprintstatementsmath)
+  /* ---------- Pixel art: mountains, river, sampling flag ---------- */
+  var svg = document.getElementById("wb-pixel-art");
+  if (!svg) return;
+  var W = 48, H = 28, NS = "http://www.w3.org/2000/svg";
+  var C = {
+    sky1: "#bfe3ee", sky2: "#d8eff5", sky3: "#eef8fa",
+    sun: "#e8542e", sunL: "#f4a259", cloud: "#ffffff",
+    far: "#8dbfb4", snow: "#f0ede3", near: "#2f7a62", tree: "#1d5443",
+    grass: "#7cb85c", grassD: "#5e9e45", bank: "#d9b77a",
+    water: "#006C93", waterL: "#5cc0e6", post: "#5a3e2b", flag: "#e8542e"
+  };
+  var g = [], sparkle = {};
+  for (var y = 0; y < H; y++) { g.push([]); for (var x = 0; x < W; x++) g[y].push(null); }
+  function put(x, y, c) { if (x >= 0 && x < W && y >= 0 && y < H) g[y][x] = c; }
+  function ridge(peaks, slope, x) {
+    return Math.min.apply(null, peaks.map(function (p) { return p[1] + Math.abs(x - p[0]) * slope; }));
+  }
 
-:::
+  // sky, banded with a dithered edge between bands
+  for (y = 0; y < H; y++) for (x = 0; x < W; x++) {
+    var c = y < 6 ? C.sky1 : y < 12 ? C.sky2 : C.sky3;
+    if ((y === 5 || y === 11) && (x + y) % 2 === 0) c = y === 5 ? C.sky2 : C.sky3;
+    put(x, y, c);
+  }
+  // sun
+  for (y = 0; y < 14; y++) for (x = 28; x < W; x++) {
+    var d = Math.hypot(x - 37, y - 6);
+    if (d <= 3.2) put(x, y, C.sun);
+    else if (d <= 4.6 && (x + y) % 2 === 0) put(x, y, C.sunL);
+  }
+  // clouds (horizontal runs: x, y, width)
+  [[7,3,3],[5,4,7],[4,5,10],[23,7,4],[21,8,8],[44,3,3],[42,4,6]].forEach(function (r) {
+    for (var i = 0; i < r[2]; i++) put(r[0] + i, r[1], C.cloud);
+  });
+  // far mountains with snow caps
+  var far = [[6,9],[19,7],[31,10],[44,9]];
+  for (x = 0; x < W; x++) for (y = Math.round(ridge(far, 0.9, x)); y < 22; y++)
+    put(x, y, y <= 9 ? C.snow : C.far);
+  // near hills with a tree line
+  var near = [[1,14],[14,13],[27,15],[39,12],[50,14]];
+  for (x = 0; x < W; x++) {
+    var r2 = Math.round(ridge(near, 0.55, x));
+    for (y = r2; y < 22; y++) put(x, y, C.near);
+    if (x % 2 === 0) put(x, r2 - 1, C.tree);
+    if (x % 6 === 0) put(x, r2 - 2, C.tree);
+  }
+  // meadow
+  for (y = 20; y < H; y++) for (x = 0; x < W; x++)
+    put(x, y, (x * 7 + y * 3) % 11 === 0 ? C.grassD : C.grass);
+  // winding river with sandy banks and twinkling highlights
+  for (y = 16; y < H; y++) {
+    var cx = 22 + 5 * Math.sin(y * 0.45), half = 0.6 + (y - 16) * 0.42;
+    for (x = 0; x < W; x++) {
+      var dx = Math.abs(x - cx);
+      if (dx <= half) {
+        put(x, y, C.water);
+        if ((x * 13 + y * 7) % 9 === 0 && y > 17) { put(x, y, C.waterL); sparkle[x + "," + y] = (x + y) % 4; }
+      } else if (dx <= half + 1 && y >= 20) put(x, y, C.bank);
+    }
+  }
+  // sampling site flag
+  for (y = 20; y < 25; y++) put(34, y, C.post);
+  put(35, 20, C.flag); put(36, 20, C.flag); put(37, 21, C.flag); put(35, 21, C.flag); put(36, 21, C.flag);
 
-🐍 Python is a **programming language** — a way to give instructions to a computer.
-
-## 💻 Let's Try Python!
-
-### Text/Strings
-Python will print text. Click the ▶️ button below to run your first Python code:
-
-:::{#lst-printstatements}
-
-:::{.dkorange-container}
-Click the ▶️ Run Code button to run the block.
-:::
-
-```{pyodide}
-#| completion: false
-# This is a comment - Python ignores lines that start with #
-# Let's make Python print a message!
-
-print("Hello, Water Scientist!")
+  // draw: merge horizontal runs of the same color; sparkles get their own rects
+  for (y = 0; y < H; y++) {
+    for (x = 0; x < W; ) {
+      var col = g[y][x], len = 1, key = x + "," + y;
+      if (!(key in sparkle))
+        while (x + len < W && g[y][x + len] === col && !((x + len) + "," + y in sparkle)) len++;
+      var rect = document.createElementNS(NS, "rect");
+      rect.setAttribute("x", x); rect.setAttribute("y", y);
+      rect.setAttribute("width", len); rect.setAttribute("height", 1);
+      rect.setAttribute("fill", col);
+      if (key in sparkle) {
+        rect.setAttribute("class", "wb-sparkle");
+        rect.style.animationDelay = (sparkle[key] * 0.6) + "s";
+      }
+      svg.appendChild(rect);
+      x += len;
+    }
+  }
+})();
+</script>
 ```
-
-Print Statements!
-
-:::
-
-**🎉 You just ran Python code!** See how it printed "Hello, Water Scientist!" below the block? We call text like this a ***string***. 
-
-Notice that strings must be in quotation marks within the code but those marks don't appear when printed. The quotation marks just tell the computer *"Hey! I'm writing regular text. Treat it like written English instead of code.,"* and it does!
-<br>
-<br>
-<br>
-
-### Math
-Now let's use Python to do some math!
-
-:::{#lst-mathoperators}
-
-:::{.dkorange-container}
-Click the ▶️ Run Code button to run the blocks.
-:::
-➕ **Addition:**
-```{pyodide}
-#| completion: false
-2 + 3
-```
-
-➖ **Subtraction:**
-```{pyodide}
-#| completion: false
-3 - 2
-```
-
-✖️ **Multiplication:**
-```{pyodide}
-#| completion: false
-2 * 3
-```
-
-➗ **Division:**
-```{pyodide}
-#| completion: false
-3 / 2
-```
-
-Mathematical Operators!
-:::
-<br>
-<br>
-<br>
-We can also ask Python to **compare values**:
-
-:::{#lst-comparingvalues}
-
-:::{.dkorange-container}
-Click the ▶️ Run Code button to run the blocks.
-:::
-This code states "The sum of 2 and 3 is greater than or equal to the product of 2 and 3."
-```{pyodide}
-#| completion: false
-2 + 3 >= 2 * 3
-```
-
-This code states "The sum of 2 and 3 is less than or equal to the product of 2 and 3."
-```{pyodide}
-#| completion: false
-2 + 3 <= 2 * 3
-```
-
-Comparing Values!
-:::
-<br>
-<br>
-
-### Text/Strings & Math
-
-You can even combine the strings and math!
-
-:::{#lst-printstatementsmath}
-
-:::{.dkorange-container}
-Click the ▶️ Run Code button to run the block.
-:::
-```{pyodide}
-#| completion: false
-print("2 + 3 =", 2 + 3)
-```
-
-Print Statements with Math!
-:::
-<br>
-<br>
-
-## 🧑‍💻 Try It Yourself!
-
-Now YOU try! Edit the code below. **Yes! You can type in the code block.** Change the numbers, change the message, then click ▶️:
-
-:::{#lst-personalizedprintstatementsmath}
-
-:::{.dkorange-container}
-Make the following modifications to the block below:
-
-- Change "Student" to your first name.
-- Create a new line 9 to calculate 15 times 4. Use lines 5 and 6 as models.
-- Try other math problems.
-
-Click the ▶️ Run Code button to run the block.
-:::
-```{pyodide}
-#| min-lines: 9
-#| completion: false
-# Change this message to your name!
-print("My name is Student")
-
-# Try different math problems
-print("5 + 3 =", 5 + 3)
-print("20 - 7 =", 20 - 7)
-
-# Calculate 15 times 4 below. Print the equation and result.
-```
-
-Your own print statements with math!
-:::

@@ -4,8 +4,10 @@ crossref:
   lst-title: "🎯 Checkpoint 6."
   lst-labels: alpha a
 format: live-html
-sidebar: lesson-1
+body-classes: gray-sides wb-page
 ---
+
+{{< include _lesson-nav.qmd >}}
 :::{.ltblue-container}
 **Checkpoints on this Page:**
 
@@ -27,7 +29,7 @@ The website doesn't save your nitrate readings list from the previous page, so y
 :::{#lst-groupmeannitrate}
 
 :::{.dkorange-container}
-Replace the 10, 20, 30, and 40 placeholders with the nitrate readings from your group!
+Replace the `??` placeholders with the nitrate readings from your group!
 
 Click the ▶️ Run Code button to run the block.
 :::
@@ -37,25 +39,16 @@ Click the ▶️ Run Code button to run the block.
 #| completion: false
 # Recreate the list of your group's nitrate readings below
 
-group_nitrate = [10, 20, 30, 40]
+group_nitrate = [??, ??, ??, ??]
 
 mean_nitrate = np.mean(group_nitrate)
 
 print("Group nitrate readings (mg/L):", group_nitrate)
 print("Group mean nitrate:", mean_nitrate, "mg/L")
-
-# Is it safe? (Remember: the EPA's limit is less than 10 mg/L)
-if mean_nitrate < 10:
-    print("✓ Average nitrate is SAFE")
-else:
-    print("✗ Average nitrate is TOO HIGH")
 ```
 
 Calculating Group Mean Nitrate
 :::
-
-<br>
-<br>
 
 <b> Class Data </b>  
 One of the benefits of using Python is that it can handle much larger amount amounts of data with ease. For example, let's consider the nitrate and nitrite data your whole class collected. We'll do that by importing the data collected in the Google Form. That form sends the data to a spreadsheet, or CSV (comman separated values) file.
@@ -108,9 +101,6 @@ print("Nitrite values:", class_nitrite)
 Import class data.
 :::
 
-<br>
-<br>
-
 #### Your Turn: Calculate the Class Nitrate and Nitrite Mean
 
 Use the code written to calculate the mean for your class's nitrate and nitrite data.
@@ -138,11 +128,10 @@ print("Class nitrite:", mean_class_nitrite, "mg/L")
 Calculate means for class data.
 :::
 
-<br>
-<br>
-
 ### Median
 #### Your Turn: Calculate the Class Nitrate and Nitrite Median
+
+Use the code written to calculate the median for your class's nitrate and nitrite data.
 
 :::{#lst-classmediannitratenitrite}
 
@@ -166,8 +155,6 @@ print("Class nitrite median:", median_class_nitrite, "mg/L")
 
 Calculate medians for class data.
 :::
-<br>
-<br>
 
 ## Measures of Spread with Python
 
@@ -198,8 +185,6 @@ print("Range of class nitrite data:", class_nitrite_range)
 
 Find the range of the class nitrate and nitrite data.
 :::
-<br>
-<br>
 
 ### Standard Deviation
 
@@ -225,18 +210,4 @@ print("Standard deviation of class nitrite data:", class_nitrite_stdev)
 
 Calculate standard deviations for class data.
 :::
-<br>
-<br>
-<br>
-<b> Quick Reference: Python Functions </b>  
-
-| Function | What It Does | Example |
-|----------|-------------|---------|
-| `np.mean()` | Calculates average | `np.mean([7.1, 7.2, 7.3])` = 7.2 |
-| `np.median()` | Calculates median | `np.median([7.1, 7.2, 7.3])` = 7.2 |
-| `np.std()` | Calculates standard deviation | `np.std([7.1, 7.2, 7.3])` = 0.3 |
-| `len()` | Counts items | `len([1, 2, 3])` = 3 |
-| `max()` | Finds maximum | `max([1, 2, 3])` = 3 |
-| `min()` | Finds minimum | `min([1, 2, 3])` = 1 |
-
 

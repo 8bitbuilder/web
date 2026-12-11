@@ -1,0 +1,284 @@
+---
+title: "Measures of Center and Spread"
+crossref:
+  lst-title: "🎯 Checkpoint 6."
+  lst-labels: alpha a
+format: live-html
+---
+
+:::{.ltblue-container}
+**Checkpoints on this Page:**
+
+- [**Checkpoint 6.a:** Calculating Group Mean Nitrate](#lst-groupmeannitrate)
+- [**Checkpoint 6.b:** Import Class Data](#lst-getcsv)
+- [**Checkpoint 6.c:** Calculate Means for Class Data](#lst-classmeannitratenitrite)
+- [**Checkpoint 6.d:** Calculate Medians for Class Data](#lst-classmediannitratenitrite)
+- [**Checkpoint 6.e:** Calculate Ranges for Class Data](#lst-classdatarange)
+- [**Checkpoint 6.f:** Calculate Standard Deviations for Class Data](#lst-classdatastddev)
+:::
+
+As you might have guessed, Python can do much more than just the functions **len()**, **min()**, and **max()**. In fact, it can help us calculate our measures of center!
+
+You have already calculated the mean and median by hand on your lab sheet. Now, let's ask Python to do it!
+
+## Measures of Center With Python
+
+### Mean
+
+Python has built-in tools to calculate the mean. We'll use something called **NumPy** (Numerical Python). NumPy is one example of a *library* or *package* that you can add to Python. When you add a library to Python, you are increasing the functions availble to you. For example, we have many more options with NumPy than just **len()**, **min()**, and **max()**.
+
+We have to "import" these libraries in Python and then often give them a nickname. For example, we import NumPy as `np` instead of typing "numpy" all the time. An example of how this work has been written (and already run) below.
+
+```{pyodide}
+#| edit: false
+import numpy as np
+
+# Same sample dataset
+sample_data = [1, 2, 6, 5, 1]
+
+# Calculate mean the easy way!
+mean_sample = np.mean(sample_data)
+
+print("mean of sample data:", mean_sample)
+```
+
+**Breaking it down:**  
+- `import numpy as np` = Load the NumPy library/package (we only do this once per file/page)  
+- `np.mean()` = NumPy's function to calculate mean
+
+#### Your Turn: Calculate Your Group's Mean Nitrate
+The website doesn't save your nitrate readings list from the previous page, so you'll need to re-enter your data into the list below (Line 3) again.
+
+:::{#lst-groupmeannitrate}
+
+:::{.dkorange-container}
+Replace the 10, 20, 30, and 40 placeholders with the nitrate readings from your group!
+
+Click the ▶️ Run Code button to run the block.
+:::
+
+```{pyodide}
+#| persist: true
+#| completion: false
+# Recreate the list of your group's nitrate readings below
+
+group_nitrate = [10, 20, 30, 40]
+
+mean_nitrate = np.mean(group_nitrate)
+
+print("Group nitrate readings (mg/L):", group_nitrate)
+print("Group mean nitrate:", mean_nitrate, "mg/L")
+
+# Is it safe? (Remember: the EPA's limit is less than 10 mg/L)
+if mean_nitrate < 10:
+    print("✓ Average nitrate is SAFE")
+else:
+    print("✗ Average nitrate is TOO HIGH")
+```
+
+Calculate and check your group's mean nitrate concentration.
+:::
+
+<b> Class Data </b>  
+One of the benefits of using Python is that it can handle much larger amount amounts of data with ease. For example, let's consider the nitrate and nitrite data your whole class collected. We'll do that by importing the data collected in the Google Form. That form sends the data to a spreadsheet, or CSV (comman separated values) file.
+
+:::{#lst-getcsv}
+
+:::{.callout-important}
+## Your teacher will provide the link to the CSV file for you to use.
+:::
+
+:::{.dkorange-container}
+Replace the placeholder (Line 4) with CSV URL from your teacher. Be sure the keep the quotation marks! This will pull the class nitrate and nitrite data from the CSV file so you can use it later down the page.
+
+Click the ▶️ Run Code button to run the block.
+:::
+
+
+```{pyodide}
+#| include: false
+import requests
+import csv
+from io import StringIO
+
+def load_class_data(csv_url):
+    response = requests.get(csv_url)
+    reader = csv.reader(StringIO(response.text))
+    next(reader)  # Skip header
+    rows = list(reader)
+    
+    class_nitrate = [float(row[3]) for row in rows]
+    class_nitrite = [float(row[4]) for row in rows]
+    
+    return class_nitrate, class_nitrite
+```
+
+```{pyodide}
+#| persist: true
+#| completion: false
+# Replace the url with the one provided from your teacher. 
+# Make sure to keep the quotation marks!
+
+csv_url = "replace_this_with_your_csv_url"
+
+class_nitrate, class_nitrite = load_class_data(csv_url)
+
+print("Nitrate values:", class_nitrate)
+print("Nitrite values:", class_nitrite)
+```
+
+Import your whole class's nitrate and nitrite data.
+:::
+
+#### Your Turn: Calculate the Class Nitrate and Nitrite Mean
+
+Use the code written to calculate the mean for your class's nitrate and nitrite data.
+
+:::{#lst-classmeannitratenitrite}
+
+:::{.dkorange-container}
+Replace the `???` placeholders (Lines 3 & 4) with the variables that hold the class nitrate and nitrite data. That is, `class_nitrate` and `class_nitrite`, respectively.
+
+Click the ▶️ Run Code button to run the block.
+:::
+
+```{pyodide}
+#| persist: true
+#| completion: false
+# Calculate mean nitrate and nitrite for class data (replace the ???)
+
+mean_class_nitrate = np.mean(???)
+mean_class_nitrite = np.mean(???)
+
+print("Class nitrate:", mean_class_nitrate, "mg/L")
+print("Class nitrite:", mean_class_nitrite, "mg/L")
+```
+
+Calculate the class nitrate and nitrite means.
+:::
+
+### Median
+#### Your Turn: Calculate the Class Nitrate and Nitrite Median
+
+:::{#lst-classmediannitratenitrite}
+
+:::{.dkorange-container}
+Similarly, replace `???` with the correct variable names to calculate the median for the class nitrate and nitrite data.
+
+Click the ▶️ Run Code button to run the block.
+:::
+
+```{pyodide}
+#| persist: true
+#| completion: false
+# Calculate median nitrate and nitrite for class data (replace the ???)
+
+median_class_nitrate = np.median(???)
+median_class_nitrite = np.median(???)
+
+print("Class nitrate median:", median_class_nitrate, "mg/L")
+print("Class nitrite median:", median_class_nitrite, "mg/L")
+```
+
+Calculate the class nitrate and nitrite medians.
+:::
+
+## Measures of Spread with Python
+A second and final statistical measure we'll discuss today is **spread**. Just as it sounds, measures of spread tell us how spread out our data are. Spread, also referred to as **variability**, is *the backbone* of statistics!
+
+Today, we'll discuss two measures of spread: the **range** and the **standard deviation**.
+
+### Range
+The **range** is a fairly simple calculation. It's the biggest number minus the smallest number. Or, put differently, the maximum minus the minimum in a dataset.
+
+:::{.ltorange-container}
+**max()** - **min()**
+:::
+
+Here is an example of finding the range using our sample dataset:
+```{pyodide}
+#| edit: false
+sample_range = max(sample_data) - min(sample_data)
+
+print("Range of sample data:", sample_range)
+```
+
+:::{#lst-classdatarange}
+
+:::{.dkorange-container}
+Replace `???` with the correct variable names to calculate the ranges of the data.
+
+Click the ▶️ Run Code button to run the block.
+:::
+
+```{pyodide}
+#| persist: true
+#| completion: false
+class_nitrate_range = max(???) - min(???)
+class_nitrite_range = max(???) - min(???)
+
+print("Range of class nitrate data:", class_nitrate_range)
+print("Range of class nitrite data:", class_nitrite_range)
+```
+
+Find the range of the class nitrate and nitrite data.
+:::
+
+### Standard Deviation
+
+The standard deviation tells us how spread out the numbers are from the mean. Put diffently, it tells us the average distance the data in the dataset is from the mean.
+
+Here is an example of calculating the standard deviation using our sample dataset:
+
+```{pyodide}
+#| edit: false
+sample_stdev = np.std(sample_data)
+
+print("Standard Deviation of sample data:", sample_stdev)
+```
+
+:::{#lst-classdatastddev}
+
+:::{.dkorange-container}
+Replace `???` with the correct variable names to calculate the standard deviations of the data.
+
+Click the ▶️ Run Code button to run the block.
+:::
+
+```{pyodide}
+#| persist: true
+#| completion: false
+class_nitrate_stdev = np.std(???)
+class_nitrite_stdev = np.std(???)
+
+print("Standard deviation of class nitrate data:", class_nitrate_stdev)
+print("Standard deviation of class nitrite data:", class_nitrite_stdev)
+```
+
+Find the standard deviation of the class nitrate and nitrite data.
+:::
+
+#### What Could Cause High Variability?
+
+If a creek's reading has high standard deviation (lots of variability in comparison to other creeks), it might mean:
+
+1. **Pollution events** - A factory dumps waste occasionally
+2. **Storm runoff** - Rain washes fertilizer from farms into the creek
+3. **Natural cycles** - Some creeks naturally vary
+4. **Sensor problems** - The equipment might need calibration
+5. **Different sampling times** - Morning vs afternoon can be different
+
+It might also signal that your data has one or more ***outliers***. We'll talk more about outliers on the next page.
+
+<b> Quick Reference: Python Functions </b>  
+
+| Function | What It Does | Example |
+|----------|-------------|---------|
+| `np.mean()` | Calculates average | `np.mean([7.1, 7.2, 7.3])` = 7.2 |
+| `np.median()` | Calculates median | `np.median([7.1, 7.2, 7.3])` = 7.2 |
+| `np.std()` | Calculates standard deviation | `np.std([7.1, 7.2, 7.3])` = 0.3 |
+| `len()` | Counts items | `len([1, 2, 3])` = 3 |
+| `max()` | Finds maximum | `max([1, 2, 3])` = 3 |
+| `min()` | Finds minimum | `min([1, 2, 3])` = 1 |
+
+

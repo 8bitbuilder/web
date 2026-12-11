@@ -9,13 +9,19 @@ permissions:
   pages: write
   id-token: write
 
+# One publish at a time; a newer push waits for the current one instead of
+# racing it (in-progress runs are not cancelled).
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
 jobs:
-  build-deploy:
+  build:
     runs-on: ubuntu-latest
     env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} 
     steps:
-      - uses: actions/checkout@v4.2.2
+      - uses: actions/checkout@v7
       
       - uses: quarto-dev/quarto-actions/setup@v2
         with:
@@ -37,14 +43,14 @@ jobs:
           "$TLMGR" install luatexbase
 
       - name: Set up Python
-        uses: actions/setup-python@v5.6.0
+        uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       
       - name: Install Python dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install jupyter nbformat nbclient ipykernel pandas numpy matplotlib
+          pip install jupyter nbformat nbclient ipykernel pandas numpy matplotlib python-pptx
       
       - name: Render Quarto Project
         run: |
@@ -69,10 +75,20 @@ jobs:
           cd ../..
       
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: ./_site
-      
+
+  # Deploy runs as its own job so the uploaded artifact is fully registered
+  # before deploy-pages looks it up. If only this job fails, use
+  # "Re-run failed jobs" (not "Re-run all jobs") to retry without rebuilding.
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

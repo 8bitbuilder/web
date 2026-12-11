@@ -4,8 +4,10 @@ crossref:
   lst-title: "🎯 Checkpoint 8."
   lst-labels: alpha a
 format: live-html
-sidebar: lesson-1
+body-classes: gray-sides wb-page
 ---
+
+{{< include _lesson-nav.qmd >}}
 
 :::{.ltblue-container}
 **Checkpoints on this Page:**
@@ -19,7 +21,7 @@ sidebar: lesson-1
 :::{#lst-getcsv}
 
 :::{.dkorange-container}
-Again, replace the placeholder (Line 4) with the CSV URL from your teacher. We need to re-load the class csv data because the webpage doesn't save variables from page-to-page.
+Again, replace the placeholder (Line 4) with the CSV URL from your teacher. We need to re-load the class csv data because the webpage doesn't save variables from page to page.
 
 Click the ▶️ Run Code button to run the block.
 :::
@@ -58,12 +60,13 @@ print("Nitrite values:", class_nitrite)
 
 Once more, import your class data.
 :::
-<br>
-<br>
 
 ### Boxplots By Python
 
+Drawing a boxplot by hand takes a lot of sorting, counting, and measuring, but Python can do all of that for us in a split second, even for hundreds of readings!
+
 #### Class Nitrate Boxplot
+Let's use python to create a boxplot for the class nitrate data.
 
 :::{#lst-classnitrateboxplot}
 
@@ -88,10 +91,10 @@ plt.show()
 Create a boxplot for the class nitrate data.
 :::
 
-<br>
-<br>
+If your group did the Boxplots Activity, compare this boxplot with the one you drew by hand. Python draws it standing up (vertical) instead of lying down (horizontal), but the median and box should land in about the same places. (If a line is a little off, that's okay: Python sometimes uses a slightly different method to find the quartiles.) Look closely at the whiskers, too. If Python drew any separate dots past the end of a whisker, those are **outliers**: readings so much higher or lower than the rest that Python marks them on their own instead of stretching the whisker out to reach them.
 
 #### Class Nitrite Boxplot
+Now, let's use python to create a boxplot for the class nitrite data.
 
 :::{#lst-classnitriteboxplot}
 

@@ -4,8 +4,10 @@ crossref:
   lst-title: "🎯 Checkpoint 4."
   lst-labels: alpha a
 format: live-html
-sidebar: lesson-1
+body-classes: gray-sides wb-page
 ---
+
+{{< include _lesson-nav.qmd >}}
 
 :::{.ltblue-container}
 **Checkpoints on this Page:**
@@ -15,40 +17,55 @@ sidebar: lesson-1
 
 ## Let's Use Statistics!
 
-:::{.ltorange-container}
-**Sample Dataset For Examples Below**
-
-1, 2, 6, 5, 1
-:::
-
-
 ### Measures of Center
-The measures of center tell us about what is typical in a group of numbers. A set of numbers has different kinds of centers: a mean, a median, and a mode. Sometimes these measures will have the same value and sometimes they will be different. We calculate them in different ways.
 
+The measures of center tell us what is **typical** in a group of numbers. A set of numbers has different kinds of centers: a **mean**, a **median**, and a **mode**. Sometimes these have the same value and sometimes they are different. We calculate them in different ways.
+
+::: {.wb-dataset}
+[Sample data for the examples below]{.wb-label}
+
+[1]{.wb-num} [2]{.wb-num} [6]{.wb-num} [5]{.wb-num} [1]{.wb-num}
+:::
+
+:::: {.wb-concepts}
+
+::: {.wb-concept}
 #### Mean
-The *mean* is often called the "average". To find the mean, we add up all of the numbers of interest and divide by how many numbers there are.
 
-:::{.ltorange-container}
-$\LARGE \frac{1 + 2 + 6 + 5 + 1}{5} = 3$
+Often called the **average**. Add up all the numbers, then divide by how many numbers there are.
+
+$$\frac{1 + 2 + 6 + 5 + 1}{5} = \frac{15}{5} = 3$$
+
+[Mean = **3**]{.wb-result}
 :::
-The mean value of this sample dataset is **3**.
 
+::: {.wb-concept}
 #### Median
-The *median* is a different kind of measure of center. To calculate the median, you first line up all the values in your data set, then you find the middle value by position.
 
-:::{.ltorange-container}
-$\Large 1 + 1 + 2 + 5 + 6$  
-![](images/vertical-arrow-torch.png){width="15%"}
+The **middle** value. Put the numbers in order from smallest to largest, then find the one in the middle.
+
+[1]{.wb-num} [1]{.wb-num} [2]{.wb-num .is-mid} [5]{.wb-num} [6]{.wb-num}
+
+[Median = **2**]{.wb-result}
 :::
 
-The median value of this sample dataset is **2**.
-<br>
-<br>
+::::
 
 ## Let's Analyze Your Lab Data
 
 :::{#lst-mean_median .checkpoint-box}
-**Get your calculator ready!**
+1.  📋 **Copy your group's data.** Get the nitrate and nitrite values from your group's **Data Recorder (Lab Report)** and copy them onto your own lab sheet.
+
+2.  []{.wb-calc-icon} **Get your calculator ready!** Use that data to calculate these four numbers:
+
+    | | Nitrate | Nitrite |
+    |:--|:--:|:--:|
+    | **Mean** | ✏️ | ✏️ |
+    | **Median** | ✏️ | ✏️ |
+
+    : {.wb-calc-grid}
+
+3.  📝 **Record all four on your lab sheet**, in the space to the right of your data.
 
 ```{pyodide}
 #| include: false
@@ -58,12 +75,3 @@ The median value of this sample dataset is **2**.
 
 Calculations—Mean & Median
 :::
-
-On your lab sheet, you have the nitrate and nitrite concentrations for each sample. Then, to the right, you have space to perform some statistical analyses and calculations.
-
-- Calculate mean nitrate concentration
-- Calculate mean nitrite concentration
-- Calculate median nitrate concentration
-- Calculate median nitrite concentration
-
-**RECORD THESE ON YOUR LAB SHEET**

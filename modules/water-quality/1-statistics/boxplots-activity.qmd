@@ -1,78 +1,115 @@
 ---
-title: "Boxplots Activity"
+title: "Boxplots Activity (Optional)"
 crossref:
   lst-title: "🎯 Checkpoint 7."
   lst-labels: alpha a
 format: live-html
-sidebar: lesson-1
+body-classes: gray-sides wb-page
 ---
 
+{{< include _lesson-nav.qmd >}}
 
 :::{.ltblue-container}
 **Checkpoints on this Page:**
 
 - [**Checkpoint 7.a:** Create Boxplots by Hand](#lst-manualboxplots)
 :::
-<hr>
 
-## Visualizing the Data: Boxplots!
-
-A key practice in statistics is to visualize the data! One of the types of plots we can use to do this is a **boxplot**, sometimes referred to as a box and whisker plot. A boxplot requires that we order the data (as if calculating a median) and then then divide the data into four equal groups (by number of observations), called **quartiles**.
-
-### Activity: Boxplots By Hand
-:::{.callout-note}
-## *Data Recorder (Sticky Notes)*
-Grab those sticky notes from the nitrates lab! Sort them by sticky color and pass them out to each group, matching the sticky color to the group's tent color. This will result in each group having a full set of stickies representing the class nitrate data.
+::: {.wb-lead}
+📦 **Time to get hands-on!** Before we let Python draw boxplots for us, your group will build one by hand using the sticky notes from the Nitrates Lab.
 :::
+
+## 🤔 What Is a Boxplot?
+
+A **boxplot** (sometimes called a *box-and-whisker plot*) is a picture of how data is spread out. To draw one, we put the data in order and split it into four groups with the same number of values in each. These groups are called **quartiles**.
+
+A boxplot is built from **five numbers**:
+
+| Number | What it means |
+|:--|:--|
+| **Minimum** | the smallest value |
+| **Quartile 1 (Q1)** | the middle of the lower half |
+| **Median** | the middle of all the data |
+| **Quartile 3 (Q3)** | the middle of the upper half |
+| **Maximum** | the largest value |
+
+## 🧰 Materials
+
+::: {.wb-materials}
+- 🗒️ **Your group's full set of nitrate sticky notes**, one from every water sample in the class
+- 📋 **1 sheet of Post-It grid paper** per group (the nitrate axis is already drawn)
+- 🖊️ **1 poster marker** per group
+:::
+
+## 🗒️ Get Your Sticky Notes
+
+::: {.wb-tip}
+**Data Recorder (Sticky Notes):** Grab the sticky notes from the Nitrates Lab. Sort them by color and give each group the color that matches its name tent. Now every group has one sticky note for **every** water sample tested by the class.
+:::
+
+## 🚀 Let's Build It!
 
 :::{#lst-manualboxplots}
 
 ```{pyodide}
 #| include: false
-
-#This is fake to create a checkpoint
+# Placeholder so Quarto creates the checkpoint card. This activity is done by hand.
 ```
 
-With your group, construct a boxplot by hand.
+With your group, follow the steps below to build a boxplot of the class nitrate data on your grid paper.
 :::
 
-:::{.gray-container}
-<b> Materials Needed: </b>  
-- 1 Post-It grid paper sheet per group  
-- 1 poster marker per group  
-- Your group's full set of stickies (including those collected from other groups) from the nitrate lab  
+::: {.wb-steps}
+1.  **Put the data in order.**
 
+    Line up your nitrate sticky notes on the table from **least to greatest**.
+
+    ![](images/ordered_nitrate_stickies.png){fig-alt="Seven pink sticky notes in a row, in order: 1.0, 1.5, 2.0, 3.5, 5.0, 10.0, 20.0."}
+
+2.  **Find the median.**
+
+    The median is the middle sticky note. If you have an even number of notes, the median is halfway between the two middle notes.
+
+    ![](images/ordered_nitrate_stickies_median.png){fig-alt="The same seven sticky notes with the middle note, 3.5, marked as the median."}
+
+3.  **Draw the median line.**
+
+    On your grid paper, draw a short **vertical** line above the median on the nitrate axis. This line will be the middle of your box.
+
+    ![](images/boxplot_nitrate_medianline.png){fig-alt="A nitrate axis from 0 to 50 ppm with a short vertical line drawn above 3.5."}
+
+4.  **Find the quartiles.**
+
+    Split your sticky notes into a **lower half** and an **upper half**. If you have an odd number of notes, put the median note in **both** halves.
+
+    a.  **Quartile 1 (Q1):** Find the middle of the lower half, just like you found the median.
+    b.  **Quartile 3 (Q3):** Find the middle of the upper half.
+
+    ![](images/ordered_nitrate_stickies_q1.png){fig-alt="The lower half of the sticky notes (1.0, 1.5, 2.0, 3.5) is highlighted. Quartile 1 is 1.75, halfway between 1.5 and 2.0."}
+
+    ![](images/ordered_nitrate_stickies_q3.png){fig-alt="The upper half of the sticky notes (3.5, 5.0, 10.0, 20.0) is highlighted, with Quartile 3 marked in its middle."}
+
+5.  **Draw the quartile lines.**
+
+    Draw a vertical line above **Q1** and another above **Q3**, the same height as your median line.
+
+    ![](images/boxplot_nitrate_quartiles.png){fig-alt="The nitrate axis now has three vertical lines: Q1, the median, and Q3."}
+
+6.  **Draw the box.**
+
+    Connect the tops of the Q1 and Q3 lines with a horizontal line. Then connect the bottoms the same way. You now have a box with the median line inside it.
+
+    ![](images/boxplot_nitrate_box.png){fig-alt="A box drawn from Q1 to Q3 with the median line inside."}
+
+7.  **Draw the whiskers.**
+
+    From the middle of the box's left side, draw a horizontal line out to the **minimum** value. From the right side, draw one out to the **maximum** value. Add a short vertical tick at the end of each line. These are the **whiskers**.
+
+    ![](images/boxplot_nitrate_whiskers.png){fig-alt="The finished nitrate boxplot: a box from about 1.75 to about 7.5 ppm, with whiskers reaching from 1.0 to 20.0 ppm."}
 :::
 
-1. After your groups has received all of its stickies, order your nitrate stickies from least to greatest, in a line across the table/desk.
+## 👀 Looking Forward
 
-![](images/ordered_nitrate_stickies.png)
-
-2. Find the median (middle number) for the nitrates data.
-
-![](images/ordered_nitrate_stickies_median.png)
-
-4. At your desk, you will find a large sheet of gridded Post-It paper. The paper has an axis already drawn for the nitrate boxplot. *Draw the median line for the nitrate boxplot.* The median line will form the center of the boxplot.
-
-![](images/boxplot_nitrate_medianline.png)
-
-5. Now, we need to find the first and third quartiles for the nitrites data. To do this, take the bottom half of the data and, similar to finding the median, find the middle number. This is the first quartile. Finding the middle number of the upper half of the data will give you the third quartile.
-
-![](images/ordered_nitrate_stickies_q1.png)
-
-![](images/ordered_nitrate_stickies_q3.png)
-
-6. Draw the line for the first and third quartiles for the nitrates data.
-
-![](images/boxplot_nitrate_quartiles.png)
-
-7. Connect the first and third quartiles to the median line with horizontal lines, thereby creating the "box" portion of the boxplot.
-
-![](images/boxplot_nitrate_box.png)
-
-8. Finally, extend a horizontal line from the first quartile to the minimum value. Draw another horizontal line from the third quartile to the maximum value. These lines form the "whiskers" of the boxplot.
-
-![](images/boxplot_nitrate_whiskers.png)
-
-
-
+::: {.wb-finish}
+🎉 **Nice work!** Look at your boxplot. Is the box closer to the left or the right? Is one whisker much longer than the other? What do you think that means? Next, we'll have Python draw boxplots of the class data so you can compare them with yours.
+:::

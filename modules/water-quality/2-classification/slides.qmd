@@ -5,6 +5,8 @@ author: "Appalachian A. I. Corps @ UTK"
 crossref:
   lst-title: "🎯 Checkpoint"
 format:
+  pptx:
+    reference-doc: ../templates/aaic-slides-template.pptx
   revealjs:
     theme: [simple, aaic_slides_style.scss]
     mainfont: Montserrat
@@ -67,8 +69,7 @@ execute:
 ## Lesson Objective
 <hr>
 In this lesson, you will learn about and apply ideas around image classification, neural nets, color, as well as how they can be used to monitor water quality.
-<br>
-<br>
+
 
 :::{.gray-container}
 **Materials Needed:**  
@@ -84,8 +85,10 @@ In this lesson, you will learn about and apply ideas around image classification
 <hr>
 
 ::: {.activity-text}
-💻 **Navigate to:**<br><br><center> [**https://tinyurl.com/aaic-wq-2**](https://tinyurl.com/aaic-wq-2){target="_blank"}
-</center><br>
+💻 **Navigate to:**
+
+<center> [**https://tinyurl.com/aaic-wq-2**](https://tinyurl.com/aaic-wq-2){target="_blank"}
+</center>
 
 :::
 
@@ -316,9 +319,9 @@ The camera acts like the "eyes" of the buoy. It watches for a pad to come into f
 
 :::{.fourtyeightpt-font}
 Thinking back to the nitrates activity from last week...  
-<br>
+
   - What are the **benefits** to using a computerized buoy to conduct water quality tests?  
-  <br>
+
   - What are the **drawbacks**?  
 :::
 
@@ -363,8 +366,7 @@ Thinking back to the nitrates activity from last week...
 <hr>
 
 #### Two possible Outcomes:
-<br>
-<br>
+
 <table style="width: 75%; margin: 0 auto; border-collapse: collapse;">
   <tr>
     <td style="width: 45%; background-color: #fde724; color: black; padding: 20px; text-align: center; font-weight: bold;">
@@ -376,8 +378,7 @@ Thinking back to the nitrates activity from last week...
     </td>
   </tr>
 </table>
-<br>
-<br>
+
 
 ## Types of Classification
 <hr>
@@ -394,8 +395,7 @@ Thinking back to the nitrates activity from last week...
 <hr>
 
 #### More than Two Outcomes:
-<br>
-<br>
+
 <table style="width: 75%; margin: 0 auto; border-collapse: collapse;">
   <tr>
     <td style="width: 30%; background-color: #234124; color: white; padding: 20px; text-align: center; font-weight: bold;">
@@ -411,8 +411,7 @@ Thinking back to the nitrates activity from last week...
     </td>
   </tr>
 </table>
-<br>
-<br>
+
 
 ## Multiclass Classification Example [^1]
 <hr>
@@ -460,7 +459,11 @@ Thinking back to the nitrates activity from last week...
 <hr>
 
 :::{.ltblue-container .thirtyfourpt-font}
-🎯 **Checkpoint 2. c:** <br><br>If farmers use a certain company to train and decide when to pluck or harvest fruits/veggies, who gets to own that data?<br><br>
+🎯 **Checkpoint 2. c:**
+
+If farmers use a certain company to train and decide when to pluck or harvest fruits/veggies, who gets to own that data?
+
+
 Why?
 :::
 
@@ -468,7 +471,13 @@ Why?
 <hr>
 
 :::{.ltblue-container .thirtyfourpt-font}
-🎯 **Checkpoint 2. d:** <br><br>Let's say the company becomes better at identifying ripe fruits because they used data from your farm. Now, they want to up their subscription fees for farmers (including you) to use their model. <br><br>Is that fair? <br><br>Do you have any suggestions or solutions?
+🎯 **Checkpoint 2. d:**
+
+Let's say the company becomes better at identifying ripe fruits because they used data from your farm. Now, they want to up their subscription fees for farmers (including you) to use their model.
+
+Is that fair?
+
+Do you have any suggestions or solutions?
 :::
 
 # 💻 Classification: Your Turn!
@@ -482,7 +491,7 @@ Why?
 - 💻 Device
 - Lab sheet
 :::
-<br>
+
 
 ## 💻 Teachable Machine
 <hr>
@@ -492,18 +501,18 @@ Why?
 - Uses Python in the background
 - Helps users build classification models
 :::
-<br>
+
 
 ## 🚀 Let's Go
 <hr>
 
 :::{.fourtyeightpt-font}
 **💻 Go to Teachable Machine at:**
-<br><br>
+
 
 [tinyurl.com/google-tm](https://tinyurl.com/google-tm){target="_blank"}
 :::
-<br><br>
+
 *** We'll walk through this together!
 
 # Evaluate Your Model!
@@ -600,7 +609,7 @@ Prioritize understanding big picture over math
 
 :::{.ltblue-container .thirtyfourpt-font}
 🎯 **Checkpoint 5. a**
-<br><br>
+
 Contrast how each layer type works in a neural net:  
   - the input layer  
   - the hidden layers, and  
@@ -679,7 +688,7 @@ Each color is a combination of three values:
 
 :::{.activity-text}
 - Use the applet and follow the instructions on the handout.  
-<br>
+
 - We will do the first together!
 :::
 
@@ -805,20 +814,20 @@ Each color is a combination of three values:
 :::{.ltblue-container .thirtyfourpt-font}
 
 🎯 **Checkpoint 7. b:** Use the slider tool!  
-<br>
+
 What color does this RGB value represent? (110, 164, 212)  
-<br>
+
 Just like the computer, predict what fruit this could be from!
 :::
 
 
-# 🎟️<br>Exit Ticket
+# 🎟️ Exit Ticket
 
 ## 🎟️ Exit Ticket
 <hr>
-<br>
-<br>
-<br>
+
+&nbsp;
+
 
 :::{.thirtyfourpt-font .activity-text style="text-align: center;"}
 🎉 Great job! You've learned so much!
@@ -826,13 +835,13 @@ Just like the computer, predict what fruit this could be from!
 Share what you've learned on the [**Exit Ticket**](https://forms.gle/23LAwb5GcBWAhd1K8).
 :::
 
-# 🧠<br>Exercises
+# 🧠 Exercises
 
 ## 🧠  Exercises
 <hr>
-<br>
-<br>
-<br>
+
+&nbsp;
+
 
 :::{.thirtyfourpt-font .activity-text style="text-align: center;"}
 Want to practice what we've learned?
