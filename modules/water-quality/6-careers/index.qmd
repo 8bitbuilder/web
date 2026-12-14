@@ -1,5 +1,5 @@
 ---
-pagetitle: "Lesson 6: Reflecting & Exploring AI Careers"
+pagetitle: "Lesson 6: Review & AI Careers"
 format: live-html
 body-classes: gray-sides lesson-6
 ---
@@ -17,7 +17,7 @@ body-classes: gray-sides lesson-6
 
     <div class="wb-cover-body">
       <div>
-        <p id="wb-title" class="wb-title" role="heading" aria-level="1">Reflecting &amp; Exploring AI Careers</p>
+        <p id="wb-title" class="wb-title" role="heading" aria-level="1">Review &amp; AI Careers</p>
         <p class="wb-sub">Student Workbook</p>
       </div>
       <figure class="wb-art">

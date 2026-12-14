@@ -7,7 +7,7 @@
   <button class="btn btn-outline-primary dropdown-toggle" type="button"
           id="lessonNavDropdown" data-bs-toggle="dropdown" aria-expanded="false">
     <span class="lesson-nav-label">
-      <span class="lesson-nav-lesson">Lesson 6: AI Careers</span>
+      <span class="lesson-nav-lesson">Lesson 6: Review &amp; AI Careers</span>
       <span class="lesson-nav-page">Lesson Contents</span>
     </span>
   </button>
