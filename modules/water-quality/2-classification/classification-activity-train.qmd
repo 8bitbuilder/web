@@ -4,7 +4,7 @@ crossref:
   lst-title: "🎯 Checkpoint 3."
   lst-labels: alpha a
 format: live-html
-body-classes: gray-sides
+body-classes: gray-sides wb-page lesson-2
 ---
 
 {{< include _lesson-nav.qmd >}}
@@ -14,135 +14,83 @@ body-classes: gray-sides
 
 - [**Checkpoint 3.a:** Model Performance](#lst-model-performance)
 :::
-<hr>
 
-You have seen different examples of classification, now it's your turn to train your own classification model!
-
-:::{.gray-container}
-- 1 Apple and 1 Orange per pair
-- 1 Distractor (fruit, ball, etc.) per pair 
-- 1 Device per pair/group 
-- 1 lab sheet per person
+::: {.wb-lead}
+🤖 You have seen different examples of classification, now it's your turn to **train your own classification model**!
 :::
-<br>
 
-## Teachable Machine
-[![](images/teachable_machine_logo.png)](https://teachablemachine.withgoogle.com){target="_blank" rel="nofollow"}
-<br>
+## 🧰 Materials
+
+::: {.wb-materials}
+- 🍎 **1 Apple and 1 Orange** per pair
+- ⚽ **1 Distractor** (fruit, ball, etc.) per pair
+- 💻 **1 Device** per pair/group
+- 📄 **1 lab sheet** per person
+:::
+
+## 🧠 Teachable Machine
+
+[![](images/teachable_machine_logo.png){width="45%"}](https://teachablemachine.withgoogle.com){target="_blank" rel="nofollow"}
+
 To create your own model, we will use Google's [Teachable Machine](https://teachablemachine.withgoogle.com/). Teachable Machine uses 🐍 Python (yes! The same Python we used in Workshop #1) to help users build classification models. It just hides the 🐍 Python in the background.
 
-### Steps
+## 🚀 Let's Train It!
 
-::: {.columns}
-::: {.column width="60%"}
-1. Go to [Teachable Machine](https://teachablemachine.withgoogle.com/)
-:::
-::: {.column width="40%"}
-&nbsp;
-:::
-:::
+::: {.wb-steps}
+1.  **Go to [Teachable Machine](https://teachablemachine.withgoogle.com/)**
 
-::: {.columns}
-::: {.column width="60%"}
-2. Click "Get Started"
-:::
-::: {.column width="40%"}
-![](images/tm_get_started.png)
-:::
-:::
+2.  **Click "Get Started"**
 
-::: {.columns}
-::: {.column width="60%"}
-3. Choose "Image Project"
-:::
-::: {.column width="40%"}
-![](images/tm_image_project.png)
-:::
-:::
+    ![](images/tm_get_started.png){width="45%"}
 
-::: {.columns}
-::: {.column width="60%"}
-4. Select "Standard Image Model"
-:::
-::: {.column width="40%"}
-![](images/tm_standard_image_model.png)
-:::
-:::
+3.  **Choose "Image Project"**
 
-::: {.columns}
-::: {.column width="60%"}
-5. To the right of "Class 1", click the pencil and type "Apple"
-:::
-::: {.column width="40%"}
-![](images/tm_class1.png)
-:::
-:::
+    ![](images/tm_image_project.png){width="45%"}
 
-::: {.columns}
-::: {.column width="60%"}
-6. Grab your apple and get ready!!
-:::
-::: {.column width="40%"}
-![](images/apple.png){width="35%"}
-:::
+4.  **Select "Standard Image Model"**
+
+    ![](images/tm_standard_image_model.png){width="45%"}
+
+5.  **To the right of "Class 1", click the pencil and type "Apple"**
+
+    ![](images/tm_class1.png){width="45%"}
+
+6.  **Grab your apple and get ready!!**
+
+    ![](images/apple.png){width="15%"}
+
+7.  **Click "webcam"** to turn on and allow the computer to begin capturing images of the apple.
+
+    ![](images/tm_apple_webcam.png){width="45%"}
+
+    ::: {.wb-tip}
+    💡 **PRO TIP:** Make sure you have a clean table and avoid messy backgrounds. Vary the lighting in your images (window, light, lamp, shadow, etc.) like might be encountered in real scenarios.
+    :::
+
+8.  **Position your apple** within the frame and click the "Hold to Record" button to begin capturing images of the apple. You will want to move the apple around so it captures different angles and distances. Capture 100-200 images.
+
+    ![](images/tm_apple_hold_to_record.png){width="45%"}
+
+9.  **When finished**, relase the "Hold to Record" button and click to "x" in the top right corner to exit the Apple class.
+
+    ![](images/tm_apple_exit_class.png){width="45%"}
+
+10. **Put your apple aside and grab your orange.** Repeat the process above to train your model for Class 2. Try to capture **roughly** the same number of images for the orange as you did for the apple.
+
+    ![](images/tm_class2.png){width="45%"}
+
+    ![](images/orange.png){width="15%"}
+
+11. **When finished capturing data for both classes, click the "Train Model" button.** The website will train your own custom classification model, based on your data!
+
+    ![](images/tm_train_model.png){width="45%"}
 :::
 
-::: {.columns}
-::: {.column width="60%"}
-7. Click "webcam" to turn on and allow the computer to begin capturing images of the apple.
-:::
-::: {.column width="40%"}
-![](images/tm_apple_webcam.png)
-:::
+::: {.wb-repeat}
+🎉 ***Congratulations! You have trained your own classifier!*** Now let's see how well it works.
 :::
 
-:::{.callout-important}
-## PRO TIP
-
-Make sure you have a clean table and avoid messy backgrounds. Vary the lighting in your images (window, light, lamp, shadow, etc.) like might be encountered in real scenarios.
-:::
-
-::: {.columns}
-::: {.column width="60%"}
-8. Position your apple within the frame and click the "Hold to Record" button to begin capturing images of the apple. You will want to move the apple around so it captures different angles and distances. Capture 100-200 images.
-:::
-::: {.column width="40%"}
-![](images/tm_apple_hold_to_record.png)
-:::
-:::
-
-::: {.columns}
-::: {.column width="60%"}
-9. When finished, relase the "Hold to Record" button and click to "x" in the top right corner to exit the Apple class.
-:::
-::: {.column width="40%"}
-![](images/tm_apple_exit_class.png)
-:::
-:::
-
-::: {.columns}
-::: {.column width="60%"}
-10. Put your apple aside and grab your orange. Repeat the process above to train your model for Class 2. Try to capture **roughly** the same number of images for the orange as you did for the apple.
-:::
-::: {.column width="40%"}
-![](images/tm_class2.png)
-![](images/orange.png){width="35%"}
-:::
-:::
-
-::: {.columns}
-::: {.column width="60%"}
-12. When finished capturing data for both classes, click the "Train Model" button. The website will train your own custom classification model, based on your data!
-:::
-::: {.column width="40%"}
-![](images/tm_train_model.png)
-:::
-:::
-
-***Congratulations! You have trained your own classifier!***<br>
-Now let's see how well it works.
-
-## Evaluate Your Classifier
+## 🧪 Evaluate Your Classifier
 
 While some models can be very accurate and high quality, others may struggle. Now, let's put your model to the test to see how it performs. To do this, you'll use the "Preview" pane on the right side of the Teachable Machine screen.
 
@@ -150,24 +98,23 @@ While some models can be very accurate and high quality, others may struggle. No
 
 ### Putting it to the Test
 
-:::{.callout-note}
-Get your lab sheet ready. Let's record some results!
+::: {.wb-tip}
+📄 Get your lab sheet ready. Let's record some results!
 :::
 
-#### Steps
-1. Trade your apple and orange with another group. No group should have the exact same fruits you trained the model with.
+::: {.wb-steps}
+1.  **Trade your apple and orange with another group.** No group should have the exact same fruits you trained the model with.
 
-2. Take your lab sheet and review the observation table. The first item to test is an apple. If the model works well, what will it predict? Record this in the second column.
+2.  **Take your lab sheet and review the observation table.** The first item to test is an apple. If the model works well, what will it predict? Record this in the second column.
 
-3. Next, hold the apple up to your camera. What does the model predict it is? Record this in the third column of your lab sheet. 
+3.  **Next, hold the apple up to your camera.** What does the model predict it is? Record this in the third column of your lab sheet.
 
-4. The model also reports confidence in its prediction. Record this percent confidence in the fourth column of your sheet.
+4.  **The model also reports confidence in its prediction.** Record this percent confidence in the fourth column of your sheet.
 
-5. Repeat this process for all other objects on the lab sheet.
+5.  **Repeat this process** for all other objects on the lab sheet.
+:::
 
-<hr>
-
-### Reflecting
+## 👀 Reflecting
 
 :::{#lst-model-performance}
 
@@ -177,9 +124,11 @@ Get your lab sheet ready. Let's record some results!
 # Fake block to make checkpoint work
 ```
 
-How did your model perform?  
-Were any objects classified incorrectly?  
+How did your model perform?
+Were any objects classified incorrectly?
 Were any objects classified with low confidence (< 80%)?
 
 Discuss these questions (and your model) with your group.
+
+Model Performance
 :::

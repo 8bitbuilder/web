@@ -4,12 +4,14 @@ crossref:
   lst-title: "🎯 Checkpoint 4."
   lst-labels: alpha a
 format: live-html
-body-classes: gray-sides
+body-classes: gray-sides wb-page lesson-6
 ---
 
 {{< include _lesson-nav.qmd >}}
 
-Drag each tomato into the **Southern Restaurant** or **Italian Restaurant** category.
+::: {.wb-lead}
+🍅 Drag each tomato into the **Southern Restaurant** or **Italian Restaurant** category.
+:::
 
 ```{=html}
 <style>
@@ -19,8 +21,8 @@ Drag each tomato into the **Southern Restaurant** or **Italian Restaurant** cate
   gap: 10px;
   padding: 15px;
   min-height: 90px;
-  background: #f5f5f5;
-  border: 2px dashed #bbb;
+  background: #f1f7f8;
+  border: 2px dashed #8fa7ae;
   border-radius: 8px;
   margin-bottom: 20px;
 }
@@ -50,6 +52,7 @@ Drag each tomato into the **Southern Restaurant** or **Italian Restaurant** cate
 }
 .zone-title {
   width: 100%;
+  font-family: 'Montserrat', Helvetica, Arial, sans-serif;
   font-size: 16px;
   font-weight: bold;
   text-align: center;
@@ -74,14 +77,21 @@ Drag each tomato into the **Southern Restaurant** or **Italian Restaurant** cate
 .zone.drag-over { filter: brightness(0.95); }
 #reset-btn {
   padding: 7px 18px;
+  font-family: 'Montserrat', Helvetica, Arial, sans-serif;
+  font-weight: 700;
   font-size: 14px;
   cursor: pointer;
+  color: #1f3a44;
   border-radius: 4px;
-  border: 1px solid #888;
+  border: 2px solid #1f3a44;
   background: #fff;
+  box-shadow: 3px 3px 0 #1f3a44;
 }
+#reset-btn:hover { background: #F0EDE3; }
+#reset-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #1f3a44; }
 </style>
 
+<div class="wb-tool">
 <div id="card-pool"></div>
 
 <div class="drop-zones">
@@ -94,6 +104,7 @@ Drag each tomato into the **Southern Restaurant** or **Italian Restaurant** cate
 </div>
 
 <button id="reset-btn" onclick="resetCards()">↺ Reset</button>
+</div>
 
 <script>
 var order = [7,2,13,10,4,16,8,1,15,12,5,9,3,14,11,6];

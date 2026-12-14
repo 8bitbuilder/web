@@ -4,26 +4,21 @@ crossref:
   lst-title: "🎯 Checkpoint 5."
   lst-labels: alpha a
 format: live-html
-body-classes: gray-sides
+body-classes: gray-sides wb-page lesson-6
 ---
 
 {{< include _lesson-nav.qmd >}}
 
-:::{.ltgray-container}
+::: {.wb-lead}
 For this station, you will think about 🍅 tomato 🍅 ripeness and how we might use AI tools to support such work.
 :::
 
-### Important Resources
+## 📚 Important Resources
 The United States Department of Agriculture (USDA) has a guide to help you rate tomato ripeness.
 
-<center>
-![](images/USDA_Tomato_Ripeness_Guide.jpg){width="75%"}
-</center>
+![](images/USDA_Tomato_Ripeness_Guide.jpg){width="75%" fig-align="center"}
 
-<br>
-<br>
-
-### An AI Tool: A Pre-Trained ML Regression Model
+## 🤖 An AI Tool: A Pre-Trained ML Regression Model
 
 :::{.dkorange-container}
 No code edits needed!

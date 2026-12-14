@@ -4,18 +4,21 @@ crossref:
   lst-title: "🎯 Checkpoint 4."
   lst-labels: alpha a
 format: live-html
-body-classes: gray-sides
+body-classes: gray-sides wb-page lesson-2
 ---
 
 {{< include _lesson-nav.qmd >}}
 
-On the last page, you trained your a model to classify apples and oranges. Now, let's first see a video of how the classifier in the buoy works.
+::: {.wb-lead}
+🛟 On the last page, you trained your a model to classify apples and oranges. Now, let's first see a video of how the classifier in the buoy works.
+:::
+
+## 🎥 Watch: The Buoy's Classifier
 
 ```{=html}
-<video width="80%" controls>
+<video class="wb-video" controls>
   <source src="images/buoy-classification.mp4" type="video/mp4">
   Your browser does not support the video tag.
 </video>
 ```
-<br>
 

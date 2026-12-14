@@ -4,7 +4,7 @@ crossref:
   lst-title: "🎯 Checkpoint 2."
   lst-labels: alpha a
 format: live-html
-body-classes: gray-sides
+body-classes: gray-sides wb-page lesson-3
 ---
 
 {{< include _lesson-nav.qmd >}}
@@ -15,25 +15,31 @@ body-classes: gray-sides
 - [**Checkpoint 2.b:** Making a More Difficult Prediction](#lst-prediction-unclebob)
 
 :::
-<br>
 
-## Introduction to Regression
+## 📈 Introduction to Regression
 
-- Last workshop, we learned about **classification**.  
-- In this workshop, we will learn about **regression**.  
+::: {.wb-lead}
+- Last workshop, we learned about **classification**.
+- In this workshop, we will learn about **regression**.
 - Regression is all about **predicting** something from something else.
+:::
 
 
-### Scenario 1: Cube Towers
+### 🧊 Scenario 1: Cube Towers
+
+::: {.wb-tip}
 - We want to build a tower
-- We have 1" inch cubes to use  
+- We have 1" inch cubes to use
+:::
+
 ![](images/green-cube.png){width=35%}
 
-#### Let's Predict!
+#### 🔮 Let's Predict!
 **NOTE: This needs to be a series of slides when moved to slides.qmd...**  
 - Let's predict the height of our tower, given the number of cubes we use.  
 
-<table style="width:100%; border:none;">
+<div class="wb-tool">
+<table style="width:100%; border:none; margin:0;">
   <tr>
     <th style="text-align:center; border:none;"># of <img src="images/green-cube.png" style="width:40px; vertical-align:middle;"></th>
     <th style="text-align:center; border:none;">height (inches)</th>
@@ -70,26 +76,31 @@ body-classes: gray-sides
     <td style="border:none;"><img src="images/cube-plot-10.png" style="width:75%;"></td>
   </tr>
 </table>
+</div>
 
 :::{#lst-predict100}
 
 How tall will our tower be if we use 100 cubes? How do you know?
 
-Predicting tower height.
+Making a Prediction
 :::
 
-<hr>
+### 👴 Scenario 2: Cheap Uncle Bob
 
-### Scenario 2: Cheap Uncle Bob
+::: {.wb-tip}
 - We want to build a much taller tower, but we ran out of 1" cubes.
 - Uncle Bob has a plan. He volunteers to make us more cubes for cheaper than we can buy them.
 - Bob makes us a lot of cubes:
+:::
 
 ![](images/green-cubes-multsizing.png){width=35%}
-Oh no! Uncle Bob's cubes are of all of slightly different heights!
+
+::: {.wb-repeat}
+😬 Oh no! Uncle Bob's cubes are of all of slightly different heights!
+:::
 
 :::{#lst-prediction-unclebob}
 How will our new cubes from Uncle Bob affect our tower height predictions?
 
-Predicting tower height using Uncle Bob's cubes.
+Making a More Difficult Prediction
 :::
