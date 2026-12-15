@@ -20,6 +20,8 @@ project:
     - "team.qmd"
     - "modules/water-quality/index.qmd"
     - "js/**"
+    - "tiny_sorter/tutorial/index.qmd"
+    - "tiny_sorter/tutorial/Testing Interface/index.qmd"
     
   resources:
     - "js/**"

@@ -1,0 +1,2450 @@
+---
+pagetitle: "Tiny Sorter Activity Walkthrough"
+format:
+  html:
+    minimal: true          # no Bootstrap theme, so the tutorial's own CSS is untouched
+    theme: none
+    toc: false
+    anchor-sections: false
+    section-divs: false
+    embed-resources: false # photos, STL files and the sketch stay as separate files
+    page-layout: custom
+    include-in-header:
+      text: |
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+# Files Quarto should copy next to the rendered page when this is part of a Quarto website
+resources:
+  - "Navbar Logo/*"
+  - "Paper Version Images/*"
+  - "3D Version Images/*"
+  - "STL Files/*"
+  - "Arduino Files/*"
+  - "Paper Version Tiny Sorter Activity Instructions PDF/*"
+---
+
+<!--
+  Tiny Sorter Activity Walkthrough (Paper Version + 3D Printed Version).
+  Generated from index.html: the CSS, markup and JavaScript below are the same
+  as the standalone HTML. Render with:  quarto render index.qmd
+  File paths, placeholder navbar links and the testing-interface link are set
+  in the markup / "Config" section of the script below.
+-->
+
+```{=html}
+<style>
+  /* ── Reset & Base ──────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --media-gutter: 52px;
+    --primary-blue:  #006C93;
+    --white:         #FFFFFF;
+    --ice-white:     #F1F9F9;
+    --light-gray:    #F5F5F5;
+    --dark-gray:     #343A40;
+    --warm-bg:       #FDF5F2;
+    --rust-orange:   #C6471B;
+    --coral:         #FF8200;
+
+    /* derived */
+    --primary-light: #3a9cbd;
+    --primary-dark:  #004f6e;
+    --primary-ultralight: #e0f0f6;
+    --text-primary:  #343A40;
+    --text-secondary:#5a6268;
+    --border-color:  #dee2e6;
+    --sidebar-bg:    #FFFFFF;
+    --content-bg:    #F5F5F5;
+
+    --nav-height: 56px;
+    --sidebar-width: 280px;
+
+    /* Accent theme (3D Printed Version = original orange) */
+    --coral-light:   #FFB347;   /* second stop of the original accent gradient */
+    --coral-rgb:     255,130,0; /* used for the accent glows */
+  }
+
+  /* Paper Version theme: orange accent swapped for teal / green-teal */
+  body.theme-paper {
+    --coral:       #00746F;
+    --coral-light: #3DB89B;
+    --coral-rgb:   0,116,111;
+  }
+  body.theme-3d {
+    --coral:       #FF8200;
+    --coral-light: #FFB347;
+    --coral-rgb:   255,130,0;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Montserrat', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--content-bg);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow: hidden;
+    height: 100vh;
+  }
+
+  /* ── Navbar ────────────────────────────────────── */
+  .navbar {
+    position: fixed; top: 0; left: 0; right: 0;
+    height: var(--nav-height);
+    background: var(--primary-blue);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 24px;
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0,76,110,.2);
+  }
+
+  .nav-left {
+    display: flex; align-items: center; gap: 12px;
+  }
+
+  .nav-logo {
+    height: 34px;
+    display: flex; align-items: center;
+  }
+  .nav-logo img {
+    height: 34px;
+    width: auto;
+    object-fit: contain;
+  }
+
+  .nav-title {
+    color: #fff; font-size: 16px; font-weight: 600;
+    letter-spacing: .3px;
+    white-space: nowrap;
+  }
+
+  .nav-right {
+    display: flex; align-items: center; gap: 28px;
+  }
+
+  .nav-links {
+    display: flex; align-items: center; gap: 24px;
+  }
+  .nav-links a {
+    color: rgba(255,255,255,.85); text-decoration: none;
+    font-size: 14px; font-weight: 500;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: #fff; }
+
+  /* User dropdown */
+  .user-btn-wrapper { position: relative; }
+
+  .user-btn {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 8px;
+    padding: 6px 14px 6px 8px;
+    color: #fff;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background .2s;
+  }
+  .user-btn:hover { background: rgba(255,255,255,.22); }
+
+  .user-avatar {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.25);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .user-avatar svg { width: 18px; height: 18px; fill: #fff; }
+
+  .user-arrow {
+    font-size: 10px;
+    transition: transform .25s;
+    display: inline-block;
+  }
+  .user-arrow.open { transform: rotate(180deg); }
+
+  .user-dropdown {
+    position: absolute; top: calc(100% + 6px); right: 0;
+    min-width: 150px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 6px 24px rgba(0,0,0,.16);
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition: all .2s;
+  }
+  .user-dropdown.show {
+    opacity: 1; visibility: visible; transform: translateY(0);
+  }
+  .user-dropdown a {
+    display: block; padding: 10px 16px;
+    color: var(--text-primary); text-decoration: none;
+    font-size: 14px;
+    transition: background .15s, color .15s;
+  }
+  .user-dropdown a:hover { background: var(--ice-white); color: var(--primary-blue); }
+
+  /* ── Layout ────────────────────────────────────── */
+  .app {
+    display: flex;
+    height: calc(100vh - var(--nav-height));
+    margin-top: var(--nav-height);
+  }
+
+  /* ── Sidebar ───────────────────────────────────── */
+  .sidebar {
+    width: var(--sidebar-width);
+    min-width: var(--sidebar-width);
+    background: var(--sidebar-bg);
+    border-right: 1px solid var(--border-color);
+    display: flex; flex-direction: column;
+    position: sticky; top: var(--nav-height);
+    height: calc(100vh - var(--nav-height));
+    z-index: 100;
+  }
+
+  /* Return link */
+  .sidebar-return {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border-color);
+  }
+  .sidebar-return a {
+    display: flex; align-items: center; gap: 8px;
+    color: var(--primary-blue); text-decoration: none;
+    font-size: 14px; font-weight: 600;
+    transition: color .2s;
+  }
+  .sidebar-return a:hover { color: var(--primary-dark); }
+  .sidebar-return a svg {
+    width: 16px; height: 16px; fill: currentColor;
+    flex-shrink: 0;
+  }
+
+  .sidebar-header {
+    padding: 20px 20px 12px;
+    font-size: 12px; font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .sidebar-steps {
+    flex: 1; overflow-y: auto;
+    padding: 8px 0;
+  }
+  .sidebar-steps::-webkit-scrollbar { width: 4px; }
+  .sidebar-steps::-webkit-scrollbar-thumb { background: var(--primary-light); border-radius: 4px; }
+
+  .step-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 20px;
+    cursor: pointer;
+    transition: background .15s, opacity .2s;
+    border-left: 3px solid transparent;
+    font-size: 14px;
+    position: relative;
+  }
+  .step-item:hover { background: var(--ice-white); }
+
+  .step-item.completed {
+    color: var(--primary-blue);
+    border-left-color: transparent;
+  }
+  .step-item.active {
+    background: var(--ice-white);
+    color: var(--primary-blue);
+    font-weight: 600;
+    border-left-color: var(--primary-blue);
+  }
+  .step-item.upcoming {
+    color: #b0bec5;
+  }
+
+  .step-indicator {
+    width: 26px; height: 26px; min-width: 26px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 600;
+    transition: all .25s;
+  }
+
+  .step-item.completed .step-indicator {
+    background: var(--primary-blue);
+    color: #fff;
+  }
+  .step-item.active .step-indicator {
+    background: linear-gradient(135deg, var(--coral), var(--coral-light));
+    color: #fff;
+    box-shadow: 0 0 0 3px rgba(var(--coral-rgb),.25);
+  }
+  .step-item.upcoming .step-indicator {
+    background: #e8edf0;
+    color: #a0adb5;
+  }
+
+  .step-indicator svg { width: 13px; height: 13px; display: block; fill: currentColor; }
+
+  .step-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .step-item::after {
+    content: '';
+    position: absolute;
+    left: 31px;
+    top: 38px;
+    width: 2px;
+    height: calc(100% - 26px);
+    z-index: -1;
+  }
+  .step-item:last-child::after { display: none; }
+  .step-item.completed::after { background: var(--primary-blue); }
+  .step-item.active::after { background: #e0e8ec; }
+  .step-item.upcoming::after { background: #e0e8ec; }
+
+  .sidebar-progress {
+    padding: 16px 20px;
+    border-top: 1px solid var(--border-color);
+  }
+  .progress-text {
+    font-size: 12px; color: var(--text-secondary);
+    margin-bottom: 8px; font-weight: 600;
+  }
+  .progress-bar-bg {
+    height: 6px; background: #e0e8ec; border-radius: 3px; overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary-dark), var(--primary-blue), var(--primary-light));
+    border-radius: 3px;
+    transition: width .4s ease;
+  }
+
+  /* ── Content ───────────────────────────────────── */
+  .content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 40px 60px 100px;
+    background: var(--content-bg);
+  }
+  .content::-webkit-scrollbar { width: 6px; }
+  .content::-webkit-scrollbar-thumb { background: #c8d6dc; border-radius: 3px; }
+
+  .step-content { display: none; animation: fadeIn .35s ease; }
+  .step-content.visible { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Title page */
+  .title-page {
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    min-height: 70vh; text-align: center;
+  }
+
+  .title-icon {
+    width: 100px; height: 100px;
+    background: var(--primary-ultralight);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 32px;
+    box-shadow: 0 0 0 4px rgba(0,108,147,.18), 0 0 0 8px rgba(0,108,147,.08);
+  }
+  .title-icon svg { width: 48px; height: 48px; fill: var(--primary-blue); }
+
+  .title-page h1 {
+    font-size: 36px; font-weight: 700;
+    color: var(--primary-blue);
+    margin-bottom: 12px;
+  }
+  .title-page p {
+    font-size: 16px; color: var(--text-secondary);
+    max-width: 480px; margin-bottom: 32px;
+  }
+
+  .btn-start {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: linear-gradient(135deg, var(--coral), var(--coral-light));
+    color: #fff;
+    border: none; border-radius: 10px;
+    padding: 14px 36px;
+    font-size: 16px; font-weight: 600;
+    cursor: pointer;
+    transition: transform .15s, box-shadow .15s;
+    box-shadow: 0 4px 16px rgba(var(--coral-rgb),.3);
+  }
+  .btn-start:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(var(--coral-rgb),.4); }
+
+  /* Finish page */
+  .finish-page {
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    min-height: 70vh; text-align: center;
+  }
+
+  .finish-icon {
+    width: 100px; height: 100px;
+    background: linear-gradient(135deg, var(--coral), var(--coral-light));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 32px;
+    box-shadow: 0 4px 20px rgba(var(--coral-rgb),.3);
+  }
+  .finish-icon svg { width: 48px; height: 48px; fill: #fff; }
+
+  .finish-page h1 {
+    font-size: 36px; font-weight: 700;
+    color: var(--primary-blue);
+    margin-bottom: 12px;
+  }
+  .finish-page p {
+    font-size: 16px; color: var(--text-secondary);
+    max-width: 480px; margin-bottom: 32px;
+  }
+
+  .btn-restart {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: linear-gradient(135deg, var(--coral), var(--coral-light));
+    color: #fff;
+    border: none; border-radius: 10px;
+    padding: 14px 36px;
+    font-size: 16px; font-weight: 600;
+    cursor: pointer;
+    transition: transform .15s, box-shadow .15s;
+    box-shadow: 0 4px 16px rgba(var(--coral-rgb),.3);
+  }
+  .btn-restart:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(var(--coral-rgb),.4); }
+
+  /* Step pages */
+  .step-title {
+    font-size: 28px; font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+  .step-divider {
+    width: 60px; height: 4px;
+    background: linear-gradient(90deg, var(--coral), var(--coral-light));
+    border-radius: 2px;
+    margin-bottom: 28px;
+  }
+
+  .step-paragraph {
+    font-size: 15px; color: var(--text-primary);
+    line-height: 1.75;
+    margin-bottom: 24px;
+    max-width: 720px;
+  }
+
+  .image-placeholder {
+    width: 100%; max-width: 720px;
+    height: 220px;
+    background: #dde4e8;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 24px;
+    color: #8a9aa4;
+    font-size: 14px; font-weight: 500;
+  }
+
+  .image-row {
+    display: flex; gap: 16px;
+    margin-bottom: 24px; max-width: 720px;
+  }
+  .image-row .image-placeholder {
+    flex: 1; height: 180px; margin-bottom: 0;
+  }
+
+  .video-placeholder {
+    width: 100%; max-width: 720px;
+    height: 280px;
+    background: #3a3f44;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 24px;
+    position: relative;
+  }
+  .play-btn {
+    width: 56px; height: 56px;
+    background: rgba(255,255,255,.15);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    backdrop-filter: blur(4px);
+  }
+  .play-btn::after {
+    content: '';
+    display: block;
+    width: 0; height: 0;
+    border-top: 12px solid transparent;
+    border-bottom: 12px solid transparent;
+    border-left: 20px solid rgba(255,255,255,.9);
+    margin-left: 4px;
+  }
+
+  .tip-box {
+    background: var(--warm-bg);
+    border-left: 4px solid var(--coral);
+    border-radius: 0 10px 10px 0;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    max-width: 720px;
+  }
+  .tip-box strong { color: var(--coral); }
+
+  .warning-box {
+    background: #fff3cd;
+    border-left: 4px solid #ffc107;
+    border-radius: 0 10px 10px 0;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    max-width: 720px;
+  }
+  .warning-box strong { color: #856404; }
+
+  /* ── Floating Nav ──────────────────────────────── */
+  .floating-nav {
+    position: fixed;
+    bottom: 28px; right: 36px;
+    display: flex; gap: 12px;
+    z-index: 500;
+  }
+
+  .nav-arrow {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: var(--primary-blue);
+    border: 2px solid var(--primary-blue);
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: transform .15s, box-shadow .15s, opacity .2s;
+    box-shadow: 0 4px 16px rgba(0,108,147,.25);
+  }
+  .nav-arrow:hover:not(.disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(0,108,147,.35);
+  }
+  .nav-arrow.disabled {
+    opacity: .35; cursor: default;
+    box-shadow: none;
+  }
+  .nav-arrow svg { width: 22px; height: 22px; fill: currentColor; }
+
+  /* ── Added: content components (theme-matched) ───── */
+  .step-content a { color: var(--primary-blue); font-weight: 500; }
+  .step-subheading {
+    color: var(--primary-blue);
+    font-size: 18px; font-weight: 600;
+    margin: 26px 0 12px;
+  }
+  .step-content ol, .step-content ul {
+    max-width: 720px; margin: 0 0 22px; padding-left: 26px;
+  }
+  .step-content li {
+    font-size: 15px; line-height: 1.7;
+    margin-bottom: 14px; color: var(--text-primary);
+  }
+  .step-content li ul, .step-content li ol {
+    margin: 10px 0 6px; padding-left: 24px;
+  }
+  .content-img {
+    display: block; max-width: 100%; width: auto; max-height: 460px;
+    border-radius: 12px; margin: 14px auto 8px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 2px 10px rgba(0,0,0,.06);
+    background: #fff;
+  }
+  /* Same side gutter the carousel reserves for its arrows, so standalone
+     images share the carousel's content width and centre axis. */
+  .block-img {
+    max-width: 720px; margin-bottom: 24px;
+    padding: 0 var(--media-gutter);
+  }
+
+  /* Carousel */
+  .carousel { max-width: 720px; margin: 16px 0 26px; }
+  .carousel-viewport {
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    padding: 0 var(--media-gutter);
+    background: none; border: none; border-radius: 0; box-shadow: none;
+    min-height: 60px;
+  }
+  .carousel-track { width: 100%; display: flex; align-items: center; justify-content: center; }
+  .carousel-slide { display: none; width: 100%; }
+  .carousel-slide.active { display: block; }
+  .carousel-slide img { display: block; max-width: 100%; max-height: 460px; margin: 0 auto; }
+  .carousel-slide .image-placeholder { margin: 0 auto; }
+  .carousel-arrow {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    width: 42px; height: 42px; border-radius: 50%; padding: 0;
+    border: none; background: var(--primary-blue); color: #fff;
+    cursor: pointer;
+    display: grid; place-items: center;
+    box-shadow: 0 2px 8px rgba(0,108,147,.3);
+    transition: background .15s, opacity .15s, transform .15s;
+    font-family: inherit;
+  }
+  .carousel-arrow svg { width: 20px; height: 20px; display: block; fill: currentColor; }
+  .carousel-arrow:hover:not(:disabled) { background: var(--primary-dark); transform: translateY(-50%) scale(1.06); }
+  .carousel-arrow:disabled { opacity: .3; cursor: default; }
+  .carousel-arrow.left  { left: 0; }
+  .carousel-arrow.right { right: 0; }
+  .carousel-counter { text-align: center; margin-top: 10px; font-size: 14px; font-weight: 600; color: var(--text-secondary); }
+
+  /* PDF embed */
+  .pdf-embed {
+    max-width: 720px; margin: 10px 0 16px;
+    border: 1px solid var(--border-color); border-radius: 12px;
+    overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,.06);
+  }
+  .pdf-embed iframe { width: 100%; height: 560px; border: none; display: block; background: #fff; }
+  .pdf-actions { display: flex; gap: 12px; max-width: 720px; margin-bottom: 26px; flex-wrap: wrap; }
+  .pdf-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--primary-blue); color: #fff; border: none;
+    border-radius: 8px; padding: 10px 18px;
+    font-size: 14px; font-weight: 600; cursor: pointer;
+    text-decoration: none; transition: background .15s, transform .15s;
+    font-family: inherit;
+  }
+  .pdf-btn:hover { background: var(--primary-dark); transform: translateY(-1px); }
+  .pdf-btn.secondary { background: #fff; color: var(--primary-blue); border: 1px solid var(--primary-blue); }
+  /* `.step-content a` outranks `.pdf-btn`, so restate colours at higher specificity */
+  .step-content a.pdf-btn { color: #fff; }
+  .step-content a.pdf-btn:hover { color: #fff; }
+  .step-content a.pdf-btn.secondary { color: var(--primary-blue); }
+
+  /* ── Added: two-tutorial support ─────────────────── */
+  /* Intro page: sidebar and floating arrows hidden until a version is chosen */
+  .app.intro-mode .sidebar { display: none; }
+  body.intro-mode .floating-nav { display: none; }
+
+  /* Intro page version buttons: same shape/size as .btn-start, no coloured glow */
+  .version-choices {
+    display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;
+  }
+  .btn-version {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 230px;
+    color: #fff;
+    border: none; border-radius: 10px;
+    padding: 18px 36px;
+    font-size: 17px; font-weight: 600; font-family: inherit;
+    cursor: pointer;
+    transition: transform .15s;
+  }
+  .btn-version:hover { transform: translateY(-2px); }
+  .btn-version.paper { background: linear-gradient(135deg, #00746F, #3DB89B); }
+  .btn-version.printed { background: linear-gradient(135deg, #FF8200, #FFB347); }
+  @media (max-width: 600px) {
+    .version-choices { flex-direction: column; align-items: stretch; width: 100%; max-width: 320px; }
+    .btn-version { min-width: 0; }
+  }
+
+  /* Download buttons (STL files, Arduino sketch) — .pdf-btn shape in the accent colour */
+  .dl-actions {
+    display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;
+    max-width: 720px; margin: 8px 0 24px;
+  }
+  .step-content a.pdf-btn.accent { background: var(--coral); color: #fff; }
+  .step-content a.pdf-btn.accent:hover { background: var(--coral); filter: brightness(.92); color: #fff; }
+
+  /* Device dropdowns (Step 1, 3D Printed Version) */
+  .dropdown {
+    max-width: 720px; margin-bottom: 16px;
+    background: #fff;
+    border: 1px solid var(--border-color); border-radius: 10px;
+  }
+  .dropdown-toggle {
+    width: 100%;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    background: none; border: none; cursor: pointer;
+    padding: 14px 20px;
+    font-family: inherit; font-size: 15px; font-weight: 600;
+    color: var(--text-primary); text-align: left;
+  }
+  .dropdown-toggle:hover { color: var(--primary-blue); }
+  .dropdown-caret {
+    color: var(--coral); font-size: 14px;
+    display: inline-block; transition: transform .25s;
+  }
+  .dropdown.open .dropdown-caret { transform: rotate(180deg); }
+  .dropdown-body { display: none; padding: 4px 20px 2px; border-top: 1px solid var(--border-color); }
+  .dropdown.open .dropdown-body { display: block; animation: fadeIn .25s ease; }
+  .dropdown-body > ol { margin-top: 18px; }
+
+</style>
+<style>
+  /* Quarto wrappers: make them invisible so the tutorial layout is unchanged */
+  #quarto-content, #quarto-document-content, main#quarto-document-content.content {
+    display: contents !important;
+  }
+</style>
+<script>document.body.classList.add('intro-mode');</script>
+<!-- ── Navbar ──────────────────────────────────── -->
+<nav class="navbar">
+  <div class="nav-left">
+    <div class="nav-logo">
+      <!-- NAVBAR LOGO: replace the file in "Navbar Logo/" or change this path -->
+      <img src="Navbar%20Logo/AAIC%20logo.png" alt="AAIC logo">
+    </div>
+    <span class="nav-title">Tiny Sorter Activity</span>
+  </div>
+  <div class="nav-right">
+    <div class="nav-links">
+      <div class="nav-links">
+        <a href="/">AAIC Home</a>
+        <a href="/modules.html">AAIC Modules</a>
+        <a href="/contact.html">Contact</a>
+      </div>
+    </div>
+    <div class="user-btn-wrapper">
+      <button
+        class="user-btn"
+        id="userBtn"
+        type="button"
+        aria-haspopup="true"
+        aria-expanded="false"
+        onclick="toggleDropdown()"
+      >
+        <div class="user-avatar">
+          <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+        </div>
+        <span id="userLabel">Log In</span>
+        <span class="user-arrow" id="userArrow" aria-hidden="true">▲</span>
+      </button>
+
+      <div class="user-dropdown" id="userDropdown" aria-label="Account options">
+        <div id="loggedOutOptions">
+          <a href="/login-student.html">Student</a>
+          <a href="/login-teacher.html">Teacher</a>
+          <a href="/guest-hub.html" onclick="sessionStorage.setItem('aaic_guest', 'true')">Guest</a>
+        </div>
+        <div id="loggedInOptions" style="display:none;">
+          <a href="/dashboard.html" id="teacherDashboardLink" style="display:none;">Teacher Dashboard</a>
+          <a href="#" id="logoutLink">Log Out</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ── App Layout ──────────────────────────────── -->
+<div class="app intro-mode" id="app">
+
+  <!-- ── Sidebar ────────────────────────────────── -->
+  <aside class="sidebar">
+    <div class="sidebar-return">
+      <a href="#" onclick="showIntro(); return false;">
+        <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+        Switch tutorial
+      </a>
+    </div>
+    <div class="sidebar-header">Steps</div>
+    <div class="sidebar-steps" id="sidebarSteps"></div>
+    <div class="sidebar-progress">
+      <div class="progress-text" id="progressText">0 / 0 completed</div>
+      <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressFill" style="width:0%"></div></div>
+    </div>
+  </aside>
+
+  <!-- ── Main Content ───────────────────────────── -->
+  <main class="content" id="mainContent"></main>
+</div>
+
+<!-- ── Floating Nav ────────────────────────────── -->
+<div class="floating-nav">
+  <button class="nav-arrow" id="prevBtn" onclick="prevStep()">
+    <svg viewBox="0 0 24 24"><path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+  </button>
+  <button class="nav-arrow" id="nextBtn" onclick="nextStep()">
+    <svg viewBox="0 0 24 24"><path d="M8.59 16.59 10 18l6-6-6-6-1.41 1.41L13.17 12z"/></svg>
+  </button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/js/supabase-config.js"></script>
+
+<script>
+
+// ── Config ───────────────────────────────────────
+// All file locations are relative to this HTML file. Change them here.
+const PDF_SRC = 'Paper Version Tiny Sorter Activity Instructions PDF/Tiny Sorter Activity Instructions.pdf';
+const IMG_EXTS = ['png', 'jpg', 'JPG', 'jpeg', 'PNG'];
+
+// Photo folders for each tutorial. Photos are named "Step # Image #" / "Materials Image #".
+const IMG_DIRS = {
+  paper: 'Paper Version Images/',
+  '3d':  '3D Version Images/'
+};
+
+// Downloadable files for the 3D Printed Version
+const DOWNLOADS = {
+  stl1:    'STL Files/part1.stl',
+  stl2:    'STL Files/part2.stl',
+  stl3:    'STL Files/part3.stl',
+  arduino: 'Arduino Files/sketch_oct30a.ino'
+};
+
+// PLACEHOLDER LINK: testing interface used in Step 8 of the 3D Printed Version.
+// Replace with the real URL once the testing interface is hosted
+// (e.g. 'https://your-site.example/testing-interface/').
+const TESTING_INTERFACE_URL = 'Testing Interface/index.html';
+
+// ── Helpers ──────────────────────────────────────
+function rng(prefix, a, b){ const arr = []; for(let i = a; i <= b; i++) arr.push(prefix + ' ' + i); return arr; }
+
+let imgDir = '';   // set to the folder of the tutorial being rendered
+function imgTag(base){
+  const b = imgDir + String(base).replace(/"/g, '');
+  return `<img class="content-img" src="${encodeURI(b)}.png" data-base="${b}" data-ext="0" onerror="imgFallback(this)" alt="${String(base).replace(/"/g, '')}">`;
+}
+function imgFallback(img){
+  let i = parseInt(img.dataset.ext || '0', 10) + 1;
+  const base = img.dataset.base;
+  if(i < IMG_EXTS.length){
+    img.dataset.ext = i;
+    img.src = encodeURI(base) + '.' + IMG_EXTS[i];
+  } else {
+    img.onerror = null;
+    const ph = document.createElement('div');
+    ph.className = 'image-placeholder';
+    ph.textContent = base.slice(base.lastIndexOf('/') + 1);
+    img.replaceWith(ph);
+  }
+}
+function makePlaceholder(){}
+
+// ── Renderers ────────────────────────────────────
+function renderBlocks(blocks){ return blocks.map(renderBlock).join(''); }
+
+function renderBlock(b){
+  switch(b.type){
+    case 'p':       return `<p class="step-paragraph">${b.html}</p>`;
+    case 'h':       return `<h3 class="step-subheading">${b.text}</h3>`;
+    case 'ol':      return `<ol>${b.items.map(renderItem).join('')}</ol>`;
+    case 'ul':      return `<ul>${b.items.map(renderItem).join('')}</ul>`;
+    case 'img':     return `<div class="block-img">${imgTag(b.src)}</div>`;
+    case 'carousel':return renderCarousel(b.imgs);
+    case 'pdf':     return renderPdf();
+    case 'tip':     return `<div class="tip-box">${b.html}</div>`;
+    case 'warning': return `<div class="warning-box">${b.html}</div>`;
+    case 'download':return renderDownload(b);
+    case 'dropdown':return renderDropdown(b);
+    case 'testlink': return `<div class="dl-actions"><a class="pdf-btn accent" href="${encodeURI(TESTING_INTERFACE_URL)}" target="_blank" rel="noopener">Access Testing Interface</a></div>`;
+  }
+  return '';
+}
+
+function renderItem(it){
+  if(typeof it === 'string') return `<li>${it}</li>`;
+  let extra = '';
+  if(it.sub){
+    const tag = it.sub.type === 'ol' ? 'ol' : 'ul';
+    extra += `<${tag}>${it.sub.items.map(renderItem).join('')}</${tag}>`;
+  }
+  if(it.img)  extra += `<div class="block-img">${imgTag(it.img)}</div>`;
+  if(it.imgs) extra += renderCarousel(it.imgs);
+  if(it.blocks) extra += renderBlocks(it.blocks);
+  return `<li>${it.text || ''}${extra}</li>`;
+}
+
+// target="_blank": when the page is opened straight from disk (file://), Chrome
+// shows .ino files as text instead of downloading them; this keeps the tutorial
+// open in its own tab. When the site is hosted (http/https) the file downloads.
+function renderDownload(b){
+  const src = DOWNLOADS[b.file];
+  const name = src.slice(src.lastIndexOf('/') + 1);
+  return `<div class="dl-actions"><a class="pdf-btn accent" href="${encodeURI(src)}" download="${name}" target="_blank" rel="noopener">${b.label}</a></div>`;
+}
+
+function renderDropdown(b){
+  return `<div class="dropdown">
+    <button class="dropdown-toggle" type="button" aria-expanded="false" onclick="toggleSection(this)">
+      <span>${b.label}</span><span class="dropdown-caret" aria-hidden="true">&#9661;</span>
+    </button>
+    <div class="dropdown-body">${renderBlocks(b.blocks)}</div>
+  </div>`;
+}
+function toggleSection(btn){
+  const dd = btn.closest('.dropdown');
+  const open = dd.classList.toggle('open');
+  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+
+function renderCarousel(imgs){
+  const slides = imgs.map((b, i) => `<div class="carousel-slide${i === 0 ? ' active' : ''}">${imgTag(b)}</div>`).join('');
+  return `<div class="carousel" data-index="0" data-count="${imgs.length}">
+    <div class="carousel-viewport">
+      <button class="carousel-arrow left" onclick="carouselMove(this,-1)" aria-label="Previous image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.32 3.79 7.11 12l8.21 8.21 1.7-1.7L10.5 12l6.52-6.51z"/></svg></button>
+      <div class="carousel-track">${slides}</div>
+      <button class="carousel-arrow right" onclick="carouselMove(this,1)" aria-label="Next image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.68 3.79 6.98 5.49 13.5 12l-6.52 6.51 1.7 1.7L16.89 12z"/></svg></button>
+    </div>
+    <div class="carousel-counter">1/${imgs.length}</div>
+  </div>`;
+}
+function carouselMove(btn, dir){
+  const car = btn.closest('.carousel');
+  const count = +car.dataset.count;
+  let idx = (+car.dataset.index) + dir;
+  if(idx < 0) idx = 0;
+  if(idx > count - 1) idx = count - 1;
+  car.dataset.index = idx;
+  car.querySelectorAll('.carousel-slide').forEach((s, i) => s.classList.toggle('active', i === idx));
+  car.querySelector('.carousel-counter').textContent = (idx + 1) + '/' + count;
+  car.querySelector('.carousel-arrow.left').disabled = idx === 0;
+  car.querySelector('.carousel-arrow.right').disabled = idx === count - 1;
+}
+
+function renderPdf(){
+  const src = encodeURI(PDF_SRC);
+  return `<div class="pdf-embed"><iframe src="${src}#toolbar=1&navpanes=0" title="Tiny Sorter Activity Instructions"></iframe></div>
+  <div class="pdf-actions">
+    <a class="pdf-btn" href="${src}" target="_blank" rel="noopener">View / Print</a>
+    <a class="pdf-btn secondary" href="${src}" download>Download PDF</a>
+  </div>`;
+}
+
+// ── Page data: Paper Version ─────────────────────
+const PAPER_PAGES = [
+  { kind: 'materials', navLabel: 'Materials', indicator: 'M', title: 'Materials', blocks: [
+    { type: 'warning', html: '<strong>Warning:</strong> If you are completing this activity on a school-issued device, please ensure that access to Teachable Machine (<a href="https://teachablemachine.withgoogle.com/" target="_blank" rel="noopener">https://teachablemachine.withgoogle.com/</a>) is not restricted by your school&rsquo;s network filters.' },
+    { type: 'p', html: 'Before you begin, download and print the Tiny Sorter Activity instructions and template on 8.5 x 11 inch cardstock paper.' },
+    { type: 'pdf' },
+    { type: 'p', html: 'You will also need:' },
+    { type: 'ul', items: [
+      'Roll of tape', 'Scissors', 'Arduino Leonardo', 'Micro USB to USB-A Cable',
+      'Micro Servo Motor (SG90) with Motor Arm', '3 Jumper Wires (Male to Male)', 'Googly eyes', 'Laptop'
+    ] },
+    { type: 'img', src: 'Materials Image 1' }
+  ] },
+
+  { kind: 'step', navLabel: 'Step 1', indicator: '1', title: 'Step 1: Set Up Teachable Machine', blocks: [
+    { type: 'p', html: 'Teachable Machine is the tool you will use to train your computer to recognize different objects.' },
+    { type: 'h', text: 'What to do' },
+    { type: 'ol', items: [
+      { text: 'Go to <a href="https://teachablemachine.withgoogle.com/" target="_blank" rel="noopener">https://teachablemachine.withgoogle.com/</a>' },
+      { text: 'Click Get Started', img: 'Step 1 Image 1' },
+      { text: 'Click Image Project', img: 'Step 1 Image 2' },
+      { text: 'Click Standard Image Model', img: 'Step 1 Image 3' }
+    ] },
+    { type: 'h', text: 'Create 3 classes' },
+    { type: 'ol', items: [
+      { text: 'The default standard image model should have created Class 1 and Class 2 for you. Click Add a class to create Class 3.', img: 'Step 1 Image 4' },
+      { text: 'Label each class as follows:', sub: { type: 'ul', items: ['Class 1 &rarr; Marshmallow', 'Class 2 &rarr; Cereal', 'Class 3 &rarr; Nothing'] }, img: 'Step 1 Image 5' }
+    ] },
+    { type: 'h', text: 'Collect images' },
+    { type: 'ol', items: [
+      { text: 'For each class, under Add Image Samples, click Webcam. This allows you to take pictures using your laptop&rsquo;s webcam.', img: 'Step 1 Image 6' },
+      { text: 'Take the object corresponding to the label and hold it up towards your laptop&rsquo;s webcam. For the marshmallow class, you should hold up a marshmallow. For the cereal class, you should hold up a piece of cereal. Click and hold the Hold to Record button to take multiple photos of the object. You should see the images appear on the right of the camera as you record them.', img: 'Step 1 Image 7' },
+      { text: 'Try to collect about 100&ndash;150 images of the object. Take pictures from slightly different angles and positions if you can. These images will create the data set for our machine learning model.', img: 'Step 1 Image 8' },
+      { text: 'For the class labeled Nothing, you do not have to hold any objects to the camera. Simply record images of the empty background. These images will allow the model to recognize the absence of an object.', img: 'Step 1 Image 9' }
+    ] },
+    { type: 'h', text: 'Train and test' },
+    { type: 'ol', items: [
+      { text: 'After you have finished taking pictures for each class, click the Train Model button on the right. The model will take a few seconds to train. Make sure to keep your current tab open while training.', img: 'Step 1 Image 10' },
+      { text: 'Once the model has been trained, a preview section should appear to the right. The preview section will show your webcam on top and percentages of different outputs on the bottom. Here you can test out your model to see how well it works!', img: 'Step 1 Image 11' },
+      { text: 'Try holding a marshmallow to the camera. Does marshmallow appear to have the highest percentage under output? What happens if you hold a cereal instead? Or nothing at all?', img: 'Step 1 Image 12' },
+      { text: 'Make sure your model recognizes all items correctly before moving on to the next step.' }
+    ] }
+  ] },
+
+  { kind: 'step', navLabel: 'Step 2', indicator: '2', title: 'Step 2: Wire the Servo Motor to the Arduino', blocks: [
+    { type: 'p', html: 'Now you will connect the servo motor to the Arduino Leonardo.' },
+    { type: 'h', text: 'Before you start' },
+    { type: 'ul', items: [
+      'The black plastic strips on the Arduino are called headers. This is where the wires plug in.',
+      'The servo motor also has a small black connector where the other ends of the wires attach.',
+      'The color of the wires does not necessarily matter. What matters more is the <em>position</em> of your wires!'
+    ] },
+    { type: 'img', src: 'Step 2 Image 1' },
+    { type: 'h', text: 'What to do' },
+    { type: 'p', html: 'Take your servo motor and look at the color of the wires attached to it.'},
+    { type: 'ul', items: [
+      'The brown wire is the Ground wire. This connection completes the circuit and provides a reference point for the measuring voltage. Connect the brown wire to GND on the Arduino.',
+      'The red wire is the Power wire. This connection gives the servo its voltage (a.k.a. power) it needs to move. Connect the red wire to 5V on the Arduino.',
+      'The yellow wire is the Signal wire. This connection gives the servo tiny timed instructions called PWM control pulses which tell the servo what angle to rotate to. Connect the yellow wire to 9~ on the Arduino.'
+    ] },
+    { type: 'p', html: 'Attach the jumper wires one at a time from the servo to the Arduino Leonardo, following the diagrams below.' },
+    { type: 'carousel', imgs: rng('Step 2 Image', 2, 4) },
+    { type: 'p', html: 'When you are finished, your wiring should look like this:' },
+    { type: 'img', src: 'Step 2 Image 5' },
+    { type: 'p', html: 'Take your time and double-check each connection before moving on.' }
+  ] },
+
+  { kind: 'step', navLabel: 'Step 3', indicator: '3', title: 'Step 3: Connect the Arduino to Your Computer', blocks: [
+    { type: 'h', text: 'What to do' },
+    { type: 'ol', items: [
+      { text: 'Find the thicker cable from your kit. This is the Micro USB to USB-A cable.' },
+      { text: 'Plug the Micro USB end into the Arduino.', img: 'Step 3 Image 1' },
+      { text: 'Plug the USB-A end into your computer.', img: 'Step 3 Image 2' }
+    ] },
+    { type: 'p', html: 'Something may pop up on your screen. If it does not, go to: <a href="https://tinyurl.com/tinysortUTK" target="_blank" rel="noopener">tinyurl.com/tinysortUTK</a>' },
+    { type: 'h', text: 'Important' },
+    { type: 'ul', items: ['Use Google Chrome or Microsoft Edge as your browser', 'DO NOT use Firefox'] },
+    { type: 'h', text: 'Once the page opens' },
+    { type: 'ol', items: [
+      { text: 'Click the Play button.', img: 'Step 3 Image 3' },
+      { text: 'Allow camera access when asked.', img: 'Step 3 Image 4' },
+      { text: 'To improve visibility, click and drag the bar in the middle all the way to the left to hide the code.', imgs: rng('Step 3 Image', 5, 6) }
+    ] },
+    { type: 'h', text: 'Don&rsquo;t worry' },
+    { type: 'p', html: 'You do not need to understand the code to do this activity.' }
+  ] },
+
+  { kind: 'step', navLabel: 'Step 4', indicator: '4', title: 'Step 4: Fold the Sorter', blocks: [
+    { type: 'p', html: 'Now to build the paper sorter. Take the assembly instructions you printed earlier and direct your attention towards the template located on the bottom half of the page. This is what we will be folding and taping together to make the sorter.' },
+    { type: 'ol', items: [
+      { text: 'First, cut along the solid lines with scissors.', imgs: rng('Step 4 Image', 1, 3) },
+      { text: 'Take the larger piece of the template and fold along the dotted lines. Be sure to fold the sorter so that the lines are visible from the outside. This will make it much easier to tape together in the next step. Fold all lines in the same direction, EXCEPT for the middle line outlined in red. We will fold the middle line last.', imgs: rng('Step 4 Image', 4, 27) },
+      { text: 'Fold the middle line in the opposite direction that you folded all the other lines. This should create a valley in the center. Re-crease any lines as needed. You can also pinch the sides together to create the valley as shown below.', imgs: rng('Step 4 Image', 28, 31) },
+      { text: 'Take the smaller piece of the template and once again fold along the dotted lines, except this time we will fold with the lines facing inward. Be sure to fold slowly and carefully, as the smaller piece is a little more delicate than the larger piece.', imgs: rng('Step 4 Image', 32, 44) }
+    ] },
+    { type: 'p', html: 'Be sure to check that you have folded all lines correctly before moving on to the next step. You can always flatten and re-fold any lines if necessary.' }
+  ] },
+
+  { kind: 'step', navLabel: 'Step 5', indicator: '5', title: 'Step 5: Tape the Sorter Together', blocks: [
+    { type: 'h', text: 'What to do' },
+    { type: 'p', html: 'To tape the sorter together, simply match the letters and tape the matching sides together.' },
+    { type: 'ol', items: [
+      { text: 'First, take the larger piece of the template and tape A to A.', imgs: rng('Step 5 Image', 1, 4) },
+      { text: 'Next, tape B to B.', imgs: rng('Step 5 Image', 5, 6) },
+      { text: 'Then, tape C to C.', imgs: rng('Step 5 Image', 7, 8) },
+      { text: 'Finally, tuck the paper flap in and tape F to F.', imgs: rng('Step 5 Image', 9, 11) },
+      { text: 'Now take the smaller piece and fold the piece together so that the two tape ends of E line up with each other. Tape E to E.', imgs: rng('Step 5 Image', 12, 15) },
+      { text: 'Last but not least, fold the bottom piece inward so that the two ends labeled D meet each other. Tape D to D by wrapping a piece of tape around them.', imgs: rng('Step 5 Image', 16, 20) }
+    ] },
+    { type: 'h', text: 'Important' },
+    { type: 'ul', items: [
+      'Press the tape down well so the sorter is strong and sturdy',
+      'Fold the paper where needed so the edges line up neatly'
+    ] },
+    { type: 'h', text: 'Fun part' },
+    { type: 'p', html: 'Place the googly eyes where the red box shows.' },
+    { type: 'carousel', imgs: rng('Step 5 Image', 21, 22) },
+    { type: 'p', html: 'Now it&rsquo;s got personality!' },
+    { type: 'h', text: 'Attach the motor arm' },
+    { type: 'p', html: 'Place one of the white servo arms on the back of the part where you taped D and D together and tape the arm to that part. Try not to cover the circular part of the servo arm with tape as this is where we will attach the motor.' },
+    { type: 'carousel', imgs: rng('Step 5 Image', 23, 26) },
+    { type: 'p', html: 'Ensure that all parts are taped and secure before moving on to the next step.' }
+  ] },
+
+  { kind: 'step', navLabel: 'Step 6', indicator: '6', title: 'Step 6: Put the Motor in Place', blocks: [
+    { type: 'h', text: 'What to do' },
+    { type: 'ol', items: [
+      { text: 'Now take the larger piece of the template and the micro servo motor. Run the wire of the motor through the opening and place the motor inside of the sorter as shown. Make sure the wires are pointing downward.', imgs: rng('Step 6 Image', 1, 3) },
+      { text: 'Tape the motor into place.', imgs: rng('Step 6 Image', 4, 6) }
+    ] },
+    { type: 'h', text: 'Position the sorter' },
+    { type: 'ol', items: [
+      { text: 'Place the sorter so that the opening/gap is directly over your camera. This will let the webcam see what is inside the sorter.', imgs: rng('Step 6 Image', 7, 8) },
+      { text: 'Attach the motor arm which you have taped to the smaller piece of the template to the micro servo motor.', imgs: rng('Step 6 Image', 9, 10) },
+      { text: 'Wire the motor to the arduino like before and plug the arduino into the computer.', img: 'Step 6 Image 11' }
+    ] }
+  ] },
+
+  { kind: 'step', navLabel: 'Step 7', indicator: '7', title: 'Step 7: Train the Model Again Using the Sorter View', blocks: [
+    { type: 'p', html: 'Now you will improve your model using the camera view from inside your sorter setup and collecting many more images.' },
+    { type: 'h', text: 'What to do' },
+    { type: 'ol', items: [
+      { text: 'Place a cereal piece or a marshmallow on the motor arm. For the class labeled Nothing, you do not have to place anything.', img: 'Step 7 Image 1' },
+      { text: 'Make sure it is clearly visible in the camera frame.', img: 'Step 7 Image 2' },
+      { text: 'Use the webcam to collect at least 200 images for each class.', img: 'Step 7 Image 3' }
+    ] },
+    { type: 'h', text: 'Tip' },
+    { type: 'p', html: 'Do not take every picture with the object in exactly the same spot.' },
+    { type: 'p', html: 'It is usually better to include:' },
+    { type: 'ul', items: ['slightly different positions', 'small changes in angle', 'different examples of cereal or marshmallows'] },
+    { type: 'p', html: 'This helps the model learn better.' },
+    { type: 'h', text: 'When you finish' },
+    { type: 'ol', items: [
+      { text: 'Click the Train Model button and wait for the model to finish training.', img: 'Step 7 Image 4' },
+      { text: 'Once the preview section appears, click the Export Model button.', img: 'Step 7 Image 5' },
+      { text: 'Check the option that says Upload (sharable link) and then click Upload my model.', img: 'Step 7 Image 6' },
+      { text: 'Copy the model link that appears.', img: 'Step 7 Image 7' }
+    ] }
+  ] },
+
+  { kind: 'step', navLabel: 'Step 8', indicator: '8', title: 'Step 8: Test the Sorter', blocks: [
+    { type: 'h', text: 'What to do' },
+    { type: 'ol', items: [
+      { text: 'Go back to the p5.js Web Editor page: <a href="https://tinyurl.com/tinysortUTK" target="_blank" rel="noopener">https://tinyurl.com/tinysortUTK</a>', img: 'Step 8 Image 1' },
+      { text: 'Paste your model link into the website and click Load Model.', img: 'Step 8 Image 2' },
+      { text: 'Look for your labels and the confidence meter.', img: 'Step 8 Image 3' }
+    ] },
+    { type: 'h', text: 'If nothing happens' },
+    { type: 'p', html: 'That is okay.' },
+    { type: 'p', html: 'Try this:' },
+    { type: 'ol', items: [
+      { text: 'Click Stop.', img: 'Step 8 Image 4' },
+      { text: 'Click Play again.', img: 'Step 8 Image 5' },
+      { text: 'Paste your model link and click Load Model again.', img: 'Step 8 Image 6' }
+    ] },
+    { type: 'p', html: 'You may need to do this more than once.' },
+    { type: 'h', text: 'Connect the Arduino' },
+    { type: 'ol', items: ['Click Connect Arduino.', 'Choose Arduino Leonardo from the list.'] },
+    { type: 'h', text: 'Time to test' },
+    { type: 'p', html: 'Drop a marshmallow or a piece of cereal into the sorter.' }
+  ] },
+
+  { kind: 'step', navLabel: 'Step 9', indicator: '9', title: 'Step 9: Observe What Happens', blocks: [
+    { type: 'p', html: 'As you test the sorter, think about these questions:' },
+    { type: 'ul', items: [
+      'How accurate is it?',
+      'Does it work every time?',
+      'Does it only recognize the exact cereal pieces you trained it on?',
+      'Does it ever confuse a marshmallow with cereal?',
+      'Are some angles or positions harder for the model to recognize?'
+    ] },
+    { type: 'p', html: 'These observations can help you improve your model.' }
+  ] },
+
+  { kind: 'finish' }
+];
+
+// ── Page data: 3D Printed Version ────────────────
+// Wording, bold text, lists and photo markers come from "3D Tutorial Instructions.docx".
+const PRINTED_PAGES = [
+ {
+  "kind": "materials",
+  "navLabel": "Materials",
+  "indicator": "M",
+  "title": "Materials",
+  "blocks": [
+   {
+    "type": "warning",
+    "html": "<strong>Warning:</strong> If you are completing this activity on a school‑issued device, please ensure that access to Teachable Machine (<a href=\"https://teachablemachine.withgoogle.com/\" target=\"_blank\" rel=\"noopener\">https://teachablemachine.withgoogle.com/</a>) is not restricted by your school’s network filters. "
+   },
+   {
+    "type": "p",
+    "html": "A set of 3D printed parts should be provided to you if you are completing this activity as part of a class or workshop. However, if you would like to 3D print these parts yourself you may click the download buttons below. The 3D parts include:"
+   },
+   {
+    "type": "ol",
+    "items": [
+     {
+      "text": "Part 1 - The Base",
+      "blocks": [
+       {
+        "type": "img",
+        "src": "Materials Image 1"
+       },
+       {
+        "type": "download",
+        "file": "stl1",
+        "label": "Download Part 1 STL"
+       }
+      ]
+     },
+     {
+      "text": "Part 2 - The Rotating Piece",
+      "blocks": [
+       {
+        "type": "img",
+        "src": "Materials Image 2"
+       },
+       {
+        "type": "download",
+        "file": "stl2",
+        "label": "Download Part 2 STL"
+       }
+      ]
+     },
+     {
+      "text": "Part 3 - The Slide",
+      "blocks": [
+       {
+        "type": "img",
+        "src": "Materials Image 3"
+       },
+       {
+        "type": "download",
+        "file": "stl3",
+        "label": "Download Part 3 STL"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "html": "We will refer to these parts according to their numbers throughout the tutorial."
+   },
+   {
+    "type": "p",
+    "html": "You will also need the following:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Runts Candy (We will be using the Green Apple and Strawberry Flavored Pieces)",
+     "Arduino (Any model will work)",
+     "USB-B to USB-A Cable (Used to connect the Arduino to your computer - may differ depending on what type of Arduino you use)",
+     "Micro Servo Motor (SG90)",
+     "Motor Arm",
+     "Side Screws for Servo Motor (optional)",
+     "Small Screwdriver (optional)",
+     "3 Jumper Wires (Male to Male)",
+     "Laptop"
+    ]
+   },
+   {
+    "type": "img",
+    "src": "Materials Image 4"
+   }
+  ]
+ },
+ {
+  "kind": "step",
+  "navLabel": "Step 1",
+  "indicator": "1",
+  "title": "Step 1: Setting Up Your Arduino",
+  "blocks": [
+   {
+    "type": "p",
+    "html": "You will also need to either download the Arduino IDE software or access the Arduino Cloud Editor to upload code to your Arduino. If the code has already been uploaded to your Arduino, you may skip this step. Otherwise, choose an option based on your computer below:"
+   },
+   {
+    "type": "dropdown",
+    "label": "For Windows and macOS Laptops",
+    "blocks": [
+     {
+      "type": "ol",
+      "items": [
+       {
+        "text": "Go to <a href=\"https://www.arduino.cc/en/software\" target=\"_blank\" rel=\"noopener\">https://www.arduino.cc/en/software</a>. Locate the download box for the latest version of Arduino IDE. Select the version for your operating system then click <strong>Download</strong>.",
+        "blocks": [
+         {
+          "type": "img",
+          "src": "Step 1 Image 1"
+         }
+        ]
+       },
+       {
+        "text": "You should see in the top right corner that the file has begun downloading. Once it has finished, click on the file to open it. This will run the installer. Accept the license agreement and default settings and click <strong>Install</strong>. After installation is completed, click <strong>Finish</strong> and open the Arduino IDE.",
+        "blocks": [
+         {
+          "type": "carousel",
+          "imgs": [
+           "Step 1 Image 2",
+           "Step 1 Image 3",
+           "Step 1 Image 4",
+           "Step 1 Image 5",
+           "Step 1 Image 6",
+           "Step 1 Image 7",
+           "Step 1 Image 8",
+           "Step 1 Image 9"
+          ]
+         }
+        ]
+       },
+       {
+        "text": "Now click the button below to download the sketch file to your computer. Once it is downloaded, locate the file in your file manager and click it. It should automatically open inside the Arduino IDE.",
+        "blocks": [
+         {
+          "type": "download",
+          "file": "arduino",
+          "label": "Download Arduino Sketch"
+         },
+         {
+          "type": "img",
+          "src": "Step 1 Image 10"
+         }
+        ]
+       },
+       {
+        "text": "Find the thicker cable from your kit. This is the USB-B to USB-A cable. Plug the USB-B end into the Arduino and the USB-A end into your computer. Wait a few seconds for the computer to recognize it. Look at the Arduino board to verify that a small green or orange light (usually labeled \"ON\") turns on.",
+        "blocks": [
+         {
+          "type": "img",
+          "src": "Step 1 Image 11"
+         }
+        ]
+       },
+       {
+        "text": "Now in the Arduino IDE, click <strong>Select Your Board</strong>. Select the Arduino board type that is currently connected to your computer.",
+        "blocks": [
+         {
+          "type": "carousel",
+          "imgs": [
+           "Step 1 Image 12",
+           "Step 1 Image 13"
+          ]
+         }
+        ]
+       },
+       {
+        "text": "Click the ✓ Verify button (checkmark button). The IDE will compile the sketch. If successful, you'll see: <strong>Done compiling. </strong>",
+        "blocks": [
+         {
+          "type": "carousel",
+          "imgs": [
+           "Step 1 Image 14",
+           "Step 1 Image 15"
+          ]
+         }
+        ]
+       },
+       {
+        "text": "Click the → Upload button (right-pointing arrow button). The IDE will compile the sketch and transfer it to the Arduino. When finished you'll see: <strong>Done uploading. </strong>",
+        "blocks": [
+         {
+          "type": "carousel",
+          "imgs": [
+           "Step 1 Image 16",
+           "Step 1 Image 17"
+          ]
+         }
+        ]
+       },
+       {
+        "text": "Your Arduino is now ready to run! You can unplug the Arduino for now. We will use it again later in the activity."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "dropdown",
+    "label": "For school-issued Chromebooks",
+    "blocks": [
+     {
+      "type": "ol",
+      "items": [
+       {
+        "text": "Click the button below to download the sketch file to your computer. Once it is downloaded, make sure you can locate the file in your file manager.",
+        "blocks": [
+         {
+          "type": "download",
+          "file": "arduino",
+          "label": "Download Arduino Sketch"
+         }
+        ]
+       },
+       {
+        "text": "Go to <a href=\"https://app.arduino.cc\" target=\"_blank\" rel=\"noopener\">https://app.arduino.cc</a> and click <strong>Create Your Account</strong>. Create and verify your account using your email. If your school uses Google accounts, you can click the Google button to sign in automatically with your Google account. This account will allow you to access the Arduino Cloud Editor.",
+        "blocks": [
+         {
+          "type": "carousel",
+          "imgs": [
+           "Step 1 Image 18",
+           "Step 1 Image 19",
+           "Step 1 Image 20"
+          ]
+         }
+        ]
+       },
+       {
+        "text": "Once you are logged in and the main dashboard loads, look at the navigation sidebar on the far left and click the <strong>Sketches</strong> tab. This will load a blank sketch file for you. If it asks you for access to other apps and services on your device, click <strong>Allow</strong>.",
+        "blocks": [
+         {
+          "type": "img",
+          "src": "Step 1 Image 21"
+         }
+        ]
+       },
+       {
+        "text": "Since you have created a new account, you must click the <strong>Create Sketch</strong> button in the middle to create your first sketch.",
+        "blocks": [
+         {
+          "type": "carousel",
+          "imgs": [
+           "Step 1 Image 22",
+           "Step 1 Image 23"
+          ]
+         }
+        ]
+       },
+       {
+        "text": "To import the sketch file you downloaded, you must return to the main page for Sketches. In the top left corner next to the title of the blank sketch, click <strong>Sketches</strong>. Then, in the top right corner, click <strong>Create</strong> and from the dropdown choose <strong>Import local file</strong>. When the pop-up appears, click <strong>Import.</strong> Locate the sketch file you downloaded earlier and click <strong>Open</strong>. Once it shows that the file was successfully imported, click <strong>Close</strong>. Then, click on the imported file to open it.",
+        "blocks": [
+         {
+          "type": "carousel",
+          "imgs": [
+           "Step 1 Image 24",
+           "Step 1 Image 25",
+           "Step 1 Image 26",
+           "Step 1 Image 27",
+           "Step 1 Image 28",
+           "Step 1 Image 29",
+           "Step 1 Image 30",
+           "Step 1 Image 31"
+          ]
+         }
+        ]
+       },
+       {
+        "text": "Now, find the thicker cable from your kit. This is the USB-B to USB-A cable. Plug the USB-B end into the Arduino and the USB-A end into your computer. Wait a few seconds for the computer to recognize it. Look at the Arduino board to verify that a small green or orange light (usually labeled \"ON\") turns on.",
+        "blocks": [
+         {
+          "type": "img",
+          "src": "Step 1 Image 32"
+         }
+        ]
+       },
+       {
+        "text": "Once the Arduino is plugged in, you should see the name of the Arduino appear in the editor indicating that it was successfully connected.",
+        "blocks": [
+         {
+          "type": "img",
+          "src": "Step 1 Image 33"
+         }
+        ]
+       },
+       {
+        "text": "Click the ✓ Verify button (checkmark button). This checks the code for typing errors without sending it to the board.",
+        "blocks": [
+         {
+          "type": "carousel",
+          "imgs": [
+           "Step 1 Image 34",
+           "Step 1 Image 35",
+           "Step 1 Image 36"
+          ]
+         }
+        ]
+       },
+       {
+        "text": "Once verified, click the → Upload button (right-pointing arrow button) to verify and upload the code to your computer.",
+        "blocks": [
+         {
+          "type": "carousel",
+          "imgs": [
+           "Step 1 Image 37",
+           "Step 1 Image 38",
+           "Step 1 Image 39",
+           "Step 1 Image 40"
+          ]
+         }
+        ]
+       },
+       {
+        "text": "After the upload finishes, you are ready to use your Arduino! You can unplug the Arduino for now. We will use it again later in the activity."
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "kind": "step",
+  "navLabel": "Step 2",
+  "indicator": "2",
+  "title": "Step 2: Setting Up Teachable Machine",
+  "blocks": [
+   {
+    "type": "p",
+    "html": "Teachable Machine is the tool you will use to train your computer to recognize different objects."
+   },
+   {
+    "type": "h",
+    "text": "What to do"
+   },
+   {
+    "type": "ol",
+    "items": [
+     {
+      "text": "Go to <a href=\"https://teachablemachine.withgoogle.com/\" target=\"_blank\" rel=\"noopener\">https://teachablemachine.withgoogle.com/</a>"
+     },
+     {
+      "text": "Click <strong>Get Started </strong>",
+      "blocks": [
+       {
+        "type": "img",
+        "src": "Step 2 Image 1"
+       }
+      ]
+     },
+     {
+      "text": "Click <strong>Image Project</strong>",
+      "blocks": [
+       {
+        "type": "img",
+        "src": "Step 2 Image 2"
+       }
+      ]
+     },
+     {
+      "text": "Click <strong>Standard Image Model</strong>",
+      "blocks": [
+       {
+        "type": "img",
+        "src": "Step 2 Image 3"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "h",
+    "text": "Create 3 classes"
+   },
+   {
+    "type": "ol",
+    "items": [
+     {
+      "text": "The default standard image model should have created Class 1 and Class 2 for you. Click <strong>Add a class</strong> to create Class 3.",
+      "blocks": [
+       {
+        "type": "img",
+        "src": "Step 2 Image 4"
+       }
+      ]
+     },
+     {
+      "text": "Label each class as follows:",
+      "sub": {
+       "type": "ul",
+       "items": [
+        "Class 1 → <strong>Apple</strong>",
+        "Class 2 → <strong>Strawberry</strong>",
+        "Class 3 → <strong>Nothing</strong>"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "type": "warning",
+    "html": "<strong>PLEASE NOTE:</strong> You must name the classes exactly as listed otherwise your Teachable Machine model may not work with the testing interface."
+   },
+   {
+    "type": "p",
+    "html": "For each class, under Add Image Samples, click <strong>Webcam</strong>. This allows you to take pictures using your laptop’s webcam."
+   },
+   {
+    "type": "img",
+    "src": "Step 2 Image 5"
+   },
+   {
+    "type": "h",
+    "text": "Collect images"
+   },
+   {
+    "type": "ol",
+    "items": [
+     {
+      "text": "A pop-up may appear asking for permission to access your webcam. If so, click <strong>Allow while visiting the site. </strong>",
+      "blocks": [
+       {
+        "type": "img",
+        "src": "Step 2 Image 6"
+       }
+      ]
+     },
+     {
+      "text": "Take the object corresponding to the label and hold it up towards your laptop’s webcam. For the Apple class, you should hold up the green apple-flavored candy. For the Strawberry class, you should hold up the red strawberry-flavored candy. Click and hold the <strong>Hold to Record </strong>button to take multiple photos of the object. You should see the images appear on the right of the camera as you record them.",
+      "blocks": [
+       {
+        "type": "img",
+        "src": "Step 2 Image 7"
+       }
+      ]
+     },
+     {
+      "text": "Try to collect about <strong>100–150 images</strong> of the object. Take pictures from slightly different angles and positions if you can. These images will create the data set for our machine learning model.",
+      "blocks": [
+       {
+        "type": "img",
+        "src": "Step 2 Image 8"
+       }
+      ]
+     },
+     {
+      "text": "For the class labeled <strong>Nothing</strong>, you do not have to hold any objects to the camera. Simply record images of the empty background. These images will allow the model to recognize the absence of an object.",
+      "blocks": [
+       {
+        "type": "img",
+        "src": "Step 2 Image 9"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "h",
+    "text": "Train and test"
+   },
+   {
+    "type": "ol",
+    "items": [
+     {
+      "text": "After you have finished taking pictures for each class, click the <strong>Train Model </strong>button on the right. The model will take a few seconds to train. Make sure to keep your current tab open while training.",
+      "blocks": [
+       {
+        "type": "img",
+        "src": "Step 2 Image 10"
+       }
+      ]
+     },
+     {
+      "text": "Once the model has been trained, a preview section should appear to the right. The preview section will show your webcam on top and percentages of different outputs on the bottom. Here you can test out your model to see how well it works!",
+      "blocks": [
+       {
+        "type": "img",
+        "src": "Step 2 Image 11"
+       }
+      ]
+     },
+     {
+      "text": "Make sure your model recognizes all items correctly before moving on to the next step."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "kind": "step",
+  "navLabel": "Step 3",
+  "indicator": "3",
+  "title": "Step 3: Attach the Motor to Part 1",
+  "blocks": [
+   {
+    "type": "p",
+    "html": "Now it’s time to start assembling the Tiny Sorter!"
+   },
+   {
+    "type": "h",
+    "text": "What to do"
+   },
+   {
+    "type": "ol",
+    "items": [
+     {
+      "text": "Take Part 1 and locate the small pentagon-shaped opening in the center. Take your servo motor and run the attached wires through this opening.",
+      "blocks": [
+       {
+        "type": "carousel",
+        "imgs": [
+         "Step 3 Image 1",
+         "Step 3 Image 2",
+         "Step 3 Image 3"
+        ]
+       }
+      ]
+     },
+     {
+      "text": "Place the motor inside of Part 1 as shown. Make sure it fits in securely so it does not fall out. Let the wires rest on the small notch behind the opening.",
+      "blocks": [
+       {
+        "type": "carousel",
+        "imgs": [
+         "Step 3 Image 4",
+         "Step 3 Image 5",
+         "Step 3 Image 6"
+        ]
+       }
+      ]
+     },
+     {
+      "text": "This step is optional but can help make your motor more secure. Align the motor with the small hole near the base of Part 1. Now you can take one of the side screws and screw it into that hole with your screwdriver.",
+      "blocks": [
+       {
+        "type": "carousel",
+        "imgs": [
+         "Step 3 Image 7",
+         "Step 3 Image 8",
+         "Step 3 Image 9"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "kind": "step",
+  "navLabel": "Step 4",
+  "indicator": "4",
+  "title": "Step 4: Wiring the Servo Motor",
+  "blocks": [
+   {
+    "type": "p",
+    "html": "Now you will connect the servo motor to the Arduino."
+   },
+   {
+    "type": "h",
+    "text": "Before you start"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "The black plastic strips on the Arduino are called <strong>headers</strong>. This is where the wires plug in.",
+     "The servo motor also has a <strong>small black connector</strong> where the other ends of the wires attach.",
+     "The color of the jumper wires you use to connect does not necessarily matter. What matters more is the <strong>position</strong> of your wires!"
+    ]
+   },
+   {
+    "type": "img",
+    "src": "Step 4 Image 1"
+   },
+   {
+    "type": "h",
+    "text": "What to do"
+   },
+   {
+    "type": "p",
+    "html": "Take your servo motor and look at the color of the wires attached to it."
+   },
+   {
+    "type": "ul",
+    "items": [
+     "The brown wire is the Ground wire. This connection completes the circuit and provides a reference point for the measuring voltage. Connect the brown wire to <strong>GND</strong> on the Arduino.",
+     "The red wire is the Power wire. This connection gives the servo its voltage (a.k.a. power) it needs to move. Connect the red wire to <strong>5V</strong> on the Arduino.",
+     "The yellow wire is the Signal wire. This connection gives the servo tiny timed instructions called PWM control pulses which tell the servo what angle to rotate to. Connect the yellow wire to <strong>9~ </strong>on the Arduino."
+    ]
+   },
+   {
+    "type": "p",
+    "html": "Attach the jumper wires one at a time from the servo to the Arduino. You may use the diagrams below as reference."
+   },
+   {
+    "type": "carousel",
+    "imgs": [
+     "Step 4 Image 2",
+     "Step 4 Image 3",
+     "Step 4 Image 4"
+    ]
+   },
+   {
+    "type": "p",
+    "html": "Take your time and double-check each connection before moving on."
+   },
+   {
+    "type": "img",
+    "src": "Step 4 Image 5"
+   }
+  ]
+ },
+ {
+  "kind": "step",
+  "navLabel": "Step 5",
+  "indicator": "5",
+  "title": "Step 5: Reconnecting the Arduino and Attaching the Arm",
+  "blocks": [
+   {
+    "type": "p",
+    "html": "Now to connect the Arduino to your computer!"
+   },
+   {
+    "type": "h",
+    "text": "What to do"
+   },
+   {
+    "type": "ol",
+    "items": [
+     {
+      "text": "Find the thicker cable from your kit. This is the USB-B to USB-A cable.",
+      "blocks": [
+       {
+        "type": "img",
+        "src": "Step 5 Image 1"
+       }
+      ]
+     },
+     {
+      "text": "Plug the USB-B end into the Arduino.",
+      "blocks": [
+       {
+        "type": "img",
+        "src": "Step 5 Image 2"
+       }
+      ]
+     },
+     {
+      "text": "Plug the USB-A end into your computer.",
+      "blocks": [
+       {
+        "type": "img",
+        "src": "Step 5 Image 3"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "html": "Once the Arduino is plugged into the computer, there should be a small light indicating that it is powered. If you do not see this light, check to make sure that you have wired the Arduino correctly."
+   },
+   {
+    "type": "p",
+    "html": "If powered correctly, the servo motor should make two rotations. After these two rotations, the servo motor should be centered and ready for the arm to be attached."
+   },
+   {
+    "type": "h",
+    "text": "Attaching the arm"
+   },
+   {
+    "type": "ol",
+    "items": [
+     {
+      "text": "Place the arm onto the motor as straight and centered as possible.",
+      "blocks": [
+       {
+        "type": "carousel",
+        "imgs": [
+         "Step 5 Image 4",
+         "Step 5 Image 5"
+        ]
+       }
+      ]
+     },
+     {
+      "text": "Now take Part 2. Notice that on Part 2 there is an indent in the exact shape of the motor arm. Take that part and slide it onto the servo arm accordingly. The 2 on Part 2 should be facing towards the servo motor.",
+      "blocks": [
+       {
+        "type": "carousel",
+        "imgs": [
+         "Step 5 Image 6",
+         "Step 5 Image 7"
+        ]
+       }
+      ]
+     },
+     {
+      "text": "This step is optional but can help make your sorter more secure. Take one of the side screws for the motor and screw both the arm and Part 2 to the servo motor. Use the longer screw used for the side of the motor instead of the small one usually used for the arm to make sure both parts are secure.",
+      "blocks": [
+       {
+        "type": "carousel",
+        "imgs": [
+         "Step 5 Image 8",
+         "Step 5 Image 9",
+         "Step 5 Image 10"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "kind": "step",
+  "navLabel": "Step 6",
+  "indicator": "6",
+  "title": "Step 6: Final Assembly Steps",
+  "blocks": [
+   {
+    "type": "p",
+    "html": "Now that Part 1 and Part 2 are attached, we can now place it onto our laptop."
+   },
+   {
+    "type": "h",
+    "text": "What to do"
+   },
+   {
+    "type": "ol",
+    "items": [
+     {
+      "text": "First, make that your laptop screen is at a 90 degree angle to your keyboard. This will minimize the possibility of anything getting stuck in your sorter.",
+      "blocks": [
+       {
+        "type": "img",
+        "src": "Step 6 Image 1"
+       }
+      ]
+     },
+     {
+      "text": "Draw your attention to the large gap in the middle of Part 1. The laptop screen will fit into the middle of this gap. You may now place Part 1 onto your computer screen, positioning it directly in the center of your laptop where your webcam is located. The 1 on Part 1 should be facing towards the left. Make sure your webcam is unobstructed and has a clear view of Part 2.",
+      "blocks": [
+       {
+        "type": "carousel",
+        "imgs": [
+         "Step 6 Image 2",
+         "Step 6 Image 3",
+         "Step 6 Image 4",
+         "Step 6 Image 5"
+        ]
+       }
+      ]
+     },
+     {
+      "text": "Finally, take Part 3 and notice the straight and narrow indents that run parallel on the bottom of the piece. This is where Part 1 attaches to Part 3. Slide Part 3 directly on top of Part 1 accordingly. Make sure the 3 on Part 3 is facing towards the right.",
+      "blocks": [
+       {
+        "type": "carousel",
+        "imgs": [
+         "Step 6 Image 6",
+         "Step 6 Image 7",
+         "Step 6 Image 8"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "html": "Your sorter is now fully assembled!"
+   }
+  ]
+ },
+ {
+  "kind": "step",
+  "navLabel": "Step 7",
+  "indicator": "7",
+  "title": "Step 7: Training Again Using Sorter View",
+  "blocks": [
+   {
+    "type": "p",
+    "html": "Now you will improve your model by using the camera view from inside your sorter setup and collecting many more images."
+   },
+   {
+    "type": "h",
+    "text": "What to do"
+   },
+   {
+    "type": "ol",
+    "items": [
+     {
+      "text": "Let’s start a new project from scratch. Go to <a href=\"https://teachablemachine.withgoogle.com/\" target=\"_blank\" rel=\"noopener\">https://teachablemachine.withgoogle.com/</a>, click <strong>Get Started</strong>, then <strong>Image Project</strong>, and choose <strong>Standard Image Model</strong>.",
+      "blocks": [
+       {
+        "type": "carousel",
+        "imgs": [
+         "Step 7 Image 1",
+         "Step 7 Image 2",
+         "Step 7 Image 3"
+        ]
+       }
+      ]
+     },
+     {
+      "text": "Once again, create 3 classes: <strong>Apple, Strawberry,</strong> and <strong>Nothing. </strong>For each class, under Add Image Samples, click <strong>Webcam</strong>. This allows you to take pictures using your laptop’s webcam.",
+      "blocks": [
+       {
+        "type": "img",
+        "src": "Step 7 Image 4"
+       }
+      ]
+     },
+     {
+      "text": "Place the piece of candy corresponding to its class onto the sorter.",
+      "blocks": [
+       {
+        "type": "img",
+        "src": "Step 7 Image 5"
+       }
+      ]
+     },
+     {
+      "text": "Make sure it is clearly visible in the camera frame.",
+      "blocks": [
+       {
+        "type": "img",
+        "src": "Step 7 Image 6"
+       }
+      ]
+     },
+     {
+      "text": "This time, use the webcam to collect<strong> at least 200 images</strong> for each class. Also, instead of taking all the photos at once, try to move the candy around in the sorter and take a few photos of each position. These variations will help the model learn better.",
+      "blocks": [
+       {
+        "type": "img",
+        "src": "Step 7 Image 7"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "h",
+    "text": "When you finish"
+   },
+   {
+    "type": "ol",
+    "items": [
+     {
+      "text": "Click the <strong>Train Model</strong> button and wait for the model to finish training.",
+      "blocks": [
+       {
+        "type": "img",
+        "src": "Step 7 Image 8"
+       }
+      ]
+     },
+     {
+      "text": "Once the preview section appears, click the <strong>Export Model</strong> button.",
+      "blocks": [
+       {
+        "type": "img",
+        "src": "Step 7 Image 9"
+       }
+      ]
+     },
+     {
+      "text": "A small pop-up should appear. Check the box that says <strong>Upload (sharable link)</strong> then click <strong>Upload my model. </strong>",
+      "blocks": [
+       {
+        "type": "img",
+        "src": "Step 7 Image 10"
+       }
+      ]
+     },
+     {
+      "text": "This should generate a link under <strong>Your Sharable Link. </strong>Click <strong>Copy</strong> to copy the link to your clipboard.",
+      "blocks": [
+       {
+        "type": "img",
+        "src": "Step 7 Image 11"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "kind": "step",
+  "navLabel": "Step 8",
+  "indicator": "8",
+  "title": "Step 8: Setting up the Testing Interface",
+  "blocks": [
+   {
+    "type": "p",
+    "html": "Before we begin testing your sorter, let’s first set up the testing interface."
+   },
+   {
+    "type": "p",
+    "html": "Click this button to access the testing interface:"
+   },
+   {
+    "type": "testlink"
+   },
+   {
+    "type": "ol",
+    "items": [
+     {
+      "text": "On the testing interface, locate the box titled <strong>Teachable Machine Model</strong>. Click the input box and press <strong>Ctrl + V</strong> to paste the link you copied. Now click <strong>Load Model</strong>. Wait until the model is loaded successfully before moving on to the next step.",
+      "blocks": [
+       {
+        "type": "carousel",
+        "imgs": [
+         "Step 8 Image 1",
+         "Step 8 Image 2",
+         "Step 8 Image 3"
+        ]
+       }
+      ]
+     },
+     {
+      "text": "Now scroll down until you see the <strong>Connect Arduino</strong> button. Click that button and a small pop-up should appear showing the devices currently connected to your laptop. Select the Arduino you are currently using for your sorter. Then, click <strong>Connect</strong>. Make sure the Arduino is connected before moving forward.",
+      "blocks": [
+       {
+        "type": "carousel",
+        "imgs": [
+         "Step 8 Image 4",
+         "Step 8 Image 5",
+         "Step 8 Image 6"
+        ]
+       }
+      ]
+     },
+     {
+      "text": "Now you can click <strong>Start Camera</strong>. A pop-up should appear asking for permission to access your webcam. Click <strong>Allow while visiting the site</strong>.",
+      "blocks": [
+       {
+        "type": "carousel",
+        "imgs": [
+         "Step 8 Image 7",
+         "Step 8 Image 8",
+         "Step 8 Image 9"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "html": "The testing interface should now display live video from your webcam. You are now ready to test your Tiny Sorter!"
+   }
+  ]
+ },
+ {
+  "kind": "step",
+  "navLabel": "Step 9",
+  "indicator": "9",
+  "title": "Step 9: Testing Out Your Tiny Sorter",
+  "blocks": [
+   {
+    "type": "p",
+    "html": "Here’s where everything comes together!"
+   },
+   {
+    "type": "h",
+    "text": "What to do"
+   },
+   {
+    "type": "ol",
+    "items": [
+     {
+      "text": "Take a green piece of candy and place it at the top of the tube. Let it slide down into the sorter. Does it fall to the left or right?",
+      "blocks": [
+       {
+        "type": "img",
+        "src": "Step 9 Image 1"
+       }
+      ]
+     },
+     {
+      "text": "Now take a red piece of candy and place it at the top of the tube. Now which direction does it fall?",
+      "blocks": [
+       {
+        "type": "img",
+        "src": "Step 9 Image 2"
+       }
+      ]
+     },
+     {
+      "text": "Continue inserting alternating colors of candy into your sorter to test it out!",
+      "blocks": [
+       {
+        "type": "img",
+        "src": "Step 9 Image 3"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "html": "As you test the sorter, think about these questions:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "How accurate is it?",
+     "Does it work every time?",
+     "Does it only recognize the exact pieces you trained it on?",
+     "Does it ever confuse one piece of candy with another?",
+     "Are some angles or positions harder for the model to recognize?"
+    ]
+   },
+   {
+    "type": "p",
+    "html": "These observations can help you improve your model."
+   }
+  ]
+ },
+ {
+  "kind": "finish"
+ }
+];
+
+const TUTORIALS = {
+  paper: { pages: PAPER_PAGES,   theme: 'theme-paper' },
+  '3d':  { pages: PRINTED_PAGES, theme: 'theme-3d' }
+};
+
+let activeTut = null;                                   // null = introduction page
+const positions = { paper: 0, '3d': 0 };                // each tutorial keeps its own position
+function PAGES(){ return TUTORIALS[activeTut].pages; }
+let current = 0;
+
+// ── Build sidebar ────────────────────────────────
+function buildSidebar(){
+  const container = document.getElementById('sidebarSteps');
+  container.innerHTML = '';
+  if(!activeTut) return;
+  PAGES().forEach((page, i) => {
+    const div = document.createElement('div');
+    div.className = 'step-item';
+    div.dataset.index = i;
+    div.onclick = () => goTo(i);
+
+    const ind = document.createElement('span');
+    ind.className = 'step-indicator';
+
+    const lbl = document.createElement('span');
+    lbl.className = 'step-label';
+
+    if(page.kind === 'intro'){ ind.innerHTML = '&#9733;'; lbl.textContent = 'Introduction'; }
+    else if(page.kind === 'finish'){ ind.innerHTML = '&#9733;'; lbl.textContent = 'Finish'; }
+    else if(page.kind === 'materials'){
+      ind.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.4" width="20" height="2.9" rx="1.45"/><rect x="2" y="10.55" width="20" height="2.9" rx="1.45"/><rect x="2" y="16.7" width="20" height="2.9" rx="1.45"/></svg>';
+      lbl.textContent = page.navLabel;
+    }
+    else { ind.textContent = page.indicator; lbl.textContent = page.navLabel; }
+
+    div.appendChild(ind);
+    div.appendChild(lbl);
+    container.appendChild(div);
+  });
+}
+
+// ── Build content ────────────────────────────────
+function buildContent(){
+  const main = document.getElementById('mainContent');
+  main.innerHTML = '';
+
+  // Introduction page (version selection)
+  const intro = document.createElement('section');
+  intro.className = 'step-content';
+  intro.dataset.tut = 'intro';
+  intro.innerHTML = `
+    <div class="title-page">
+      <div class="title-icon">
+        <svg viewBox="0 0 24 24"><path d="M19.14 12.94a7.07 7.07 0 0 0 .06-.94c0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96a7.04 7.04 0 0 0-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84a.48.48 0 0 0-.48.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.48.48 0 0 0-.59.22L2.74 8.87a.48.48 0 0 0 .12.61l2.03 1.58c-.05.3-.07.63-.07.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.26.41.48.41h3.84c.24 0 .44-.17.48-.41l.36-2.54a6.9 6.9 0 0 0 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.49.49 0 0 0-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/></svg>
+      </div>
+      <h1>Tiny Sorter Activity Walkthrough</h1>
+      <p>Select which version of Tiny Sorter you would like to build.</p>
+      <div class="version-choices">
+        <button class="btn-version paper" onclick="selectTutorial('paper')">Paper Version</button>
+        <button class="btn-version printed" onclick="selectTutorial('3d')">3D Printed Version</button>
+      </div>
+    </div>`;
+  main.appendChild(intro);
+
+  Object.keys(TUTORIALS).forEach(tut => {
+    imgDir = IMG_DIRS[tut];
+    TUTORIALS[tut].pages.forEach((page, i) => {
+      const sec = document.createElement('section');
+      sec.className = 'step-content';
+      sec.dataset.tut = tut;
+      sec.dataset.index = i;
+
+      if(page.kind === 'finish'){
+        sec.innerHTML = `
+          <div class="finish-page">
+            <div class="finish-icon">
+              <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+            </div>
+            <h1>Congrats, you are finished!</h1>
+            <p>You have successfully completed all steps of the Tiny Sorter Activity. Great work!</p>
+            <button class="btn-restart" onclick="startOver()">&larr; Start Over</button>
+          </div>`;
+      } else {
+        sec.innerHTML = `<h2 class="step-title">${page.title}</h2><div class="step-divider"></div>` + renderBlocks(page.blocks);
+      }
+      main.appendChild(sec);
+    });
+  });
+  imgDir = '';
+
+  // Initialise carousel arrow states
+  document.querySelectorAll('.carousel').forEach(resetCarousel);
+}
+
+function resetCarousel(car){
+  car.dataset.index = 0;
+  car.querySelectorAll('.carousel-slide').forEach((s, i) => s.classList.toggle('active', i === 0));
+  const count = +car.dataset.count;
+  car.querySelector('.carousel-counter').textContent = '1/' + count;
+  car.querySelector('.carousel-arrow.left').disabled = true;
+  car.querySelector('.carousel-arrow.right').disabled = count <= 1;
+}
+
+// ── Tutorial selection ───────────────────────────
+function setTheme(tut){
+  document.body.classList.remove('theme-paper', 'theme-3d');
+  if(tut) document.body.classList.add(TUTORIALS[tut].theme);
+}
+
+function selectTutorial(tut){
+  activeTut = tut;
+  setTheme(tut);
+  document.getElementById('app').classList.remove('intro-mode');
+  document.body.classList.remove('intro-mode');
+  buildSidebar();
+  goTo(0);                                   // Materials page
+}
+
+function showIntro(){
+  if(activeTut) positions[activeTut] = current;
+  activeTut = null;
+  setTheme(null);
+  document.getElementById('app').classList.add('intro-mode');
+  document.body.classList.add('intro-mode');
+  buildSidebar();
+  render();
+}
+
+function startOver(){
+  // Fresh walkthrough of the same tutorial: reset its photos/dropdowns, back to Materials
+  document.querySelectorAll(`.step-content[data-tut="${activeTut}"]`).forEach(sec => {
+    sec.querySelectorAll('.carousel').forEach(resetCarousel);
+    sec.querySelectorAll('.dropdown.open').forEach(dd => {
+      dd.classList.remove('open');
+      dd.querySelector('.dropdown-toggle').setAttribute('aria-expanded', 'false');
+    });
+  });
+  positions[activeTut] = 0;
+  goTo(0);
+}
+
+// ── Navigation ───────────────────────────────────
+function goTo(idx){
+  if(!activeTut) return;
+  if(idx < 0 || idx >= PAGES().length) return;
+  current = idx;
+  positions[activeTut] = idx;
+  render();
+}
+function nextStep(){ goTo(current + 1); }
+function prevStep(){ goTo(current - 1); }
+
+function render(){
+  document.querySelectorAll('.step-content').forEach(el => {
+    const show = activeTut
+      ? (el.dataset.tut === activeTut && +el.dataset.index === current)
+      : el.dataset.tut === 'intro';
+    el.classList.toggle('visible', show);
+  });
+
+  document.getElementById('mainContent').scrollTop = 0;
+  if(!activeTut) return;
+
+  const total = PAGES().length;            // Materials + steps + Finish
+  document.querySelectorAll('.step-item').forEach((el, i) => {
+    el.classList.remove('completed', 'active', 'upcoming');
+    if(i < current) el.classList.add('completed');
+    else if(i === current) el.classList.add('active');
+    else el.classList.add('upcoming');
+  });
+
+  const activeItem = document.querySelector('.step-item.active');
+  if(activeItem) activeItem.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+
+  const pct = Math.round((current / (total - 1)) * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressText').textContent = current + ' / ' + (total - 1) + ' completed';
+
+  document.getElementById('prevBtn').classList.toggle('disabled', current === 0);
+  document.getElementById('nextBtn').classList.toggle('disabled', current === total - 1);
+}
+
+// ── Login dropdown ─────────────────────────────────
+function closeDropdown() {
+  document.getElementById('userDropdown').classList.remove('show');
+  document.getElementById('userArrow').classList.remove('open');
+  document.getElementById('userBtn').setAttribute('aria-expanded', 'false');
+}
+
+function toggleDropdown() {
+  const dropdown = document.getElementById('userDropdown');
+  const isOpen = dropdown.classList.toggle('show');
+
+  document.getElementById('userArrow').classList.toggle('open', isOpen);
+  document.getElementById('userBtn').setAttribute('aria-expanded', String(isOpen));
+}
+
+document.addEventListener('click', event => {
+  if (!event.target.closest('.user-btn-wrapper')) {
+    closeDropdown();
+  }
+});
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') {
+    closeDropdown();
+  }
+});
+
+async function updateLoginDropdown() {
+  const userLabel = document.getElementById('userLabel');
+  const loggedOutOptions = document.getElementById('loggedOutOptions');
+  const loggedInOptions = document.getElementById('loggedInOptions');
+  const dashboardLink = document.getElementById('teacherDashboardLink');
+
+  function showLoggedOut() {
+    userLabel.textContent = 'Log In';
+    loggedOutOptions.style.display = '';
+    loggedInOptions.style.display = 'none';
+    dashboardLink.style.display = 'none';
+  }
+
+  function showLoggedIn(name, isTeacher) {
+    userLabel.textContent = name;
+    loggedOutOptions.style.display = 'none';
+    loggedInOptions.style.display = '';
+    dashboardLink.style.display = isTeacher ? 'block' : 'none';
+  }
+
+  if (sessionStorage.getItem('aaic_guest') === 'true') {
+    showLoggedIn('Guest', false);
+    return;
+  }
+
+  try {
+    if (typeof _supabase === 'undefined' || !_supabase) {
+      throw new Error('Supabase client is not available.');
+    }
+
+    const { data, error } = await _supabase.auth.getSession();
+    if (error) throw error;
+
+    if (!data.session) {
+      showLoggedOut();
+      return;
+    }
+
+    const { data: profile, error: profileError } = await _supabase
+      .from('profiles')
+      .select('username, role')
+      .eq('id', data.session.user.id)
+      .single();
+
+    if (profileError) throw profileError;
+    if (!profile) throw new Error('Could not find the user profile.');
+
+    showLoggedIn(profile.username, profile.role === 'teacher');
+  } catch (error) {
+    console.error('Error checking tutorial navbar auth state:', error);
+    showLoggedOut();
+  }
+}
+
+updateLoginDropdown();
+
+if (typeof _supabase !== 'undefined' && _supabase) {
+  _supabase.auth.onAuthStateChange(function() {
+    setTimeout(updateLoginDropdown, 0);
+  });
+}
+
+document.getElementById('logoutLink').addEventListener('click', async function(event) {
+  event.preventDefault();
+
+  const isGuest = sessionStorage.getItem('aaic_guest') === 'true';
+
+  try {
+    if (!isGuest) {
+      if (typeof _supabase === 'undefined' || !_supabase) {
+        throw new Error('Supabase client is not available.');
+      }
+
+      const { error } = await _supabase.auth.signOut();
+      if (error) throw error;
+    }
+
+    sessionStorage.removeItem('aaic_guest');
+    window.location.href = '/';
+  } catch (error) {
+    console.error('Error logging out:', error);
+    window.alert('Unable to log out. Please try again.');
+  }
+});
+
+// ── Keyboard nav ─────────────────────────────────
+document.addEventListener('keydown', e => {
+  if(e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+  if(e.key === 'ArrowRight') nextStep();
+  if(e.key === 'ArrowLeft') prevStep();
+});
+
+// ── Init ─────────────────────────────────────────
+buildSidebar();
+buildContent();
+render();
+
+</script>
+```
