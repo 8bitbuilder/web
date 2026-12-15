@@ -3,3 +3,29 @@
 /.quarto/
 
 **/*.quarto_ipynb
+
+# Secrets and local env files
+.env
+.env.*
+*.env
+supabase/.env
+supabase/.env.*
+supabase/.temp/
+supabase/.branches/
+
+# Local copies of setup files that contain real secrets
+*.local.sql
+*-secrets.*
+secrets/
+
+# Google credentials, in case you ever use a service account
+*service-account*.json
+credentials.json
+token.json
+
+# Build output and editor/OS junk
+_site/
+.quarto/
+node_modules/
+.DS_Store
+Thumbs.db
