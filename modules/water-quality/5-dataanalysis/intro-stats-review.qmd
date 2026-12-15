@@ -4,7 +4,7 @@ crossref:
   lst-title: "🎯 Checkpoint 2."
   lst-labels: alpha a
 format: live-html
-body-classes: gray-sides
+body-classes: gray-sides wb-page lesson-5
 ---
 
 {{< include _lesson-nav.qmd >}}
@@ -19,7 +19,6 @@ body-classes: gray-sides
 - [**Checkpoint 2.e:** Understand Boxplots](#lst-knoxboxplot)
 
 :::
-<hr>
 
 ```{pyodide}
 #| include: false
@@ -62,7 +61,7 @@ print("Knoxville (Second Creek) Nitrate values:", knox_nitrate)
 print("Greene County (Cove Creek) Nitrite values:", greene_nitrate)
 ```
 
-Import the buoy data!
+Import Buoy Data
 :::
 
 ## 💻 Calculate Min, Max, & Length
@@ -75,7 +74,7 @@ No code edits needed!
 Click the ▶️ Run Code button to run the block.
 :::
 
-### Knoxville Data (Second Creek)
+### 🏙️ Knoxville Data (Second Creek)
 
 ```{pyodide}
 #| persist: true
@@ -89,7 +88,7 @@ print("Maximum of Knoxville nitrate:", max_knox)
 print("Length of Knoxville nitrate:", len_knox)
 ```
 
-### Greene County Data (Cove Creek)
+### 🌾 Greene County Data (Cove Creek)
 
 ```{pyodide}
 #| persist: true
@@ -103,7 +102,7 @@ print("Maximum of Greene nitrate:", max_greene)
 print("Length of Greene nitrate:", len_greene)
 ```
 
-Find the minimum, maximum, and length of the buoy data.
+Calculate Minimum and Maximum
 :::
 
 ## 💻 Calculate Measures of Center (Mean & Median)
@@ -116,7 +115,7 @@ No code edits needed!
 Click the ▶️ Run Code button to run the block.
 :::
 
-### Knoxville Data (Second Creek)
+### 🏙️ Knoxville Data (Second Creek)
 
 ```{pyodide}
 #| persist: true
@@ -128,7 +127,7 @@ print("Mean of Knoxville nitrate:", mean_knox)
 print("Median of Knoxville nitrate:", median_knox)
 ```
 
-### Greene County Data (Cove Creek)
+### 🌾 Greene County Data (Cove Creek)
 
 ```{pyodide}
 #| persist: true
@@ -140,7 +139,7 @@ print("Mean of Greene nitrate:", mean_greene)
 print("Median of Greene nitrate:", median_greene)
 ```
 
-Find the mean and median of the buoy data.
+Calculate Mean and Median
 :::
 
 ## 💻 Calculate Measures of Spread (Range)
@@ -153,7 +152,7 @@ No code edits needed!
 Click the ▶️ Run Code button to run the block.
 :::
 
-### Knoxville Data (Second Creek)
+### 🏙️ Knoxville Data (Second Creek)
 
 ```{pyodide}    
 #| persist: true
@@ -163,7 +162,7 @@ knox_range = max(knox_nitrate) - min(knox_nitrate)
 print("Range of Knoxville nitrate:", knox_range)
 ```
 
-### Greene County Data (Cove Creek)
+### 🌾 Greene County Data (Cove Creek)
 
 ```{pyodide}
 #| persist: true
@@ -173,16 +172,18 @@ greene_range = max(greene_nitrate) - min(greene_nitrate)
 print("Range of Greene nitrate:", greene_range)
 ```
 
-Find the range of the buoy data.
+Calculate Range
 :::
 
 ## 💻 Understanding Boxplots
 
+::: {.wb-lead}
 Boxplots are a great way to visualize the spread of data. They show the min, max, and median of the data.
+:::
 
 :::{#lst-knoxboxplot}
 
-### Box and Whisker Plot
+### 📦 Box and Whisker Plot
 
 :::{.dkorange-container}
 No code edits needed! 
@@ -202,12 +203,14 @@ plt.grid(True, alpha=0.3, axis='y')
 plt.show()
 ```
 
-Create a boxplot for the Knoxville nitrate data.
+Understand Boxplots
 :::
 
-## Modified Boxplot
+## 💻 Modified Boxplot
 
-- Shows outliers!
+::: {.wb-tip}
+🔎 Shows outliers!
+:::
 
 :::{.dkorange-container}
 No code edits needed! 

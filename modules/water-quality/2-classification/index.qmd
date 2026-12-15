@@ -1,35 +1,65 @@
 ---
-title: "Classification and Color"
+pagetitle: "Lesson 2: Classification and Color"
 crossref:
   lst-title: "🎯 Checkpoint 1."
   lst-labels: alpha a
 format: live-html
-body-classes: gray-sides
+body-classes: gray-sides wb-page lesson-2
 ---
 
 {{< include _lesson-nav.qmd >}}
 
-**This module is designed to be used in conjunction with the Lesson 2 slide deck and other resources located in the facilitator's guide.**
+```{=html}
+<section class="wb-cover" aria-labelledby="wb-title">
+  <div class="wb-binding" aria-hidden="true"></div>
+  <div class="wb-inner">
+    <div class="wb-topline">
+      <span class="wb-kicker">Appalachian A.I. Corps &middot; Water Quality</span>
+      <span class="wb-badge">Lesson 2</span>
+    </div>
 
-::: {.gray-container}
+    <div class="wb-cover-body">
+      <div>
+        <p id="wb-title" class="wb-title" role="heading" aria-level="1">Classification &amp; Color</p>
+        <p class="wb-sub">Student Workbook</p>
+      </div>
+      <figure class="wb-art">
+        <svg id="wb-pixel-art" data-scene="orchard" viewBox="0 0 48 28" shape-rendering="crispEdges"
+             role="img" aria-label="Pixel-art orchard: apple and orange trees, a camera frame around one apple, and the fruit sorted into two baskets"></svg>
+      </figure>
+    </div>
+  </div>
+</section>
 
-**Lesson Objective:** In this lesson, you will learn about and apply ideas around image classification, neural nets, color, as well as how they can be used to monitor water quality..
+<div class="wb-panels">
+  <div class="wb-panel">
+    <h2 class="wb-panel-heading">Getting Started</h2>
+    <p><strong>Objective:</strong> In this lesson, you will learn about and apply ideas around image classification, neural nets, color, as well as how they can be used to monitor water quality.</p>
+    <p><strong>You'll need:</strong> a computer with a webcam and a web browser (Chrome, Firefox, or Safari).</p>
+    <p class="wb-howto"><strong>How to use this workbook:</strong> This module is designed to be used in conjunction with the Lesson 2 slide deck and other resources located in the facilitator's guide. Go through the sections in order, completing each 🎯 <strong>Checkpoint</strong>.</p>
+    <p class="wb-start">
+      <a class="btn wb-start-btn" id="wb-start" href="#lesson-start">Start Lesson 2 &rarr;</a>
+    </p>
+  </div>
+  <div class="wb-panel">
+    <h2 class="wb-panel-heading">What's Inside</h2>
+    <ol class="wb-toc" id="wb-toc"></ol>
+  </div>
+</div>
+```
 
-**Materials Needed:**  
-- A computer  with a webcam  
-- A web browser (Chrome, Firefox, or Safari)
-:::
+{{< include ../_wb-cover.qmd >}}
+
+[]{#lesson-start}
 
 :::{.ltblue-container}
 **Checkpoints on this Page:**
 
 - [**Checkpoint 1.a:** Recalling Workshop #1](#lst-review)
 - [**Checkpoint 1.b:** Compare/Contrast Human vs. Buoy Water Quality Testing](#lst-computerizedtesting)
-
 :::
-<br>
 
-## 🔬💧 Welcome Back, Scientists!  
+## 🔬💧 Welcome Back, Scientists!
 
 :::{#lst-review}
 - Let's remember what we learned during workshop #1:
@@ -41,9 +71,11 @@ body-classes: gray-sides
 Review—Looking back to Workshop #1
 :::
 
-## Meet the Buoy!
+## 🛟 Meet the Buoy!
 
-- This is Smokey Buoy!
+::: {.wb-lead}
+This is **Smokey Buoy**!
+:::
 
 ![](images/buoy_diagram_modified.png){width="50%"}
 

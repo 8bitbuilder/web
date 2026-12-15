@@ -4,19 +4,17 @@ crossref:
   lst-title: "🎯 Checkpoint 3."
   lst-labels: alpha a
 format: live-html
-body-classes: gray-sides
+body-classes: gray-sides wb-page lesson-6
 ---
 
 {{< include _lesson-nav.qmd >}}
 
-For this station, you will use the AI Chatbot [AgriGPT](https://chatgpt.com/g/g-yyNCmhyYL-agrigpt){target="_blank" rel="nofollow"} and prompt engineering to brainstorm possible solutions around a common horticultural problem.
-<br>
-<br>
+::: {.wb-lead}
+💬 For this station, you will use the AI Chatbot [AgriGPT](https://chatgpt.com/g/g-yyNCmhyYL-agrigpt){target="_blank" rel="nofollow"} and prompt engineering to brainstorm possible solutions around a common horticultural problem.
+:::
 
-<center>
-
-### [**AgriGPT**](https://chatgpt.com/g/g-yyNCmhyYL-agrigpt){target="_blank" rel="nofollow"}
-
+::: {.wb-tool style="text-align:center;"}
 [![](images/AgriGPT_Image.png){width=50%}](https://chatgpt.com/g/g-yyNCmhyYL-agrigpt){target="_blank" rel="nofollow"}
 
-</center>
+[🌱 Open **AgriGPT**](https://chatgpt.com/g/g-yyNCmhyYL-agrigpt){.wb-link-btn target="_blank" rel="nofollow"}
+:::

@@ -6,14 +6,14 @@ crossref:
 format:
   live-html: 
     copy-code: true
-body-classes: gray-sides
+body-classes: gray-sides wb-page lesson-5
 ---
 
 {{< include _lesson-nav.qmd >}}
 
-:::{.ltblue-container}
-## **What Question Do You Want to Ask of the Data?**
+## 🤔 What Question Do You Want to Ask of the Data?
 
+:::{.wb-question-menu}
 [1. How does nitrate in a Knoxville creek (Second Creek) change over time?](#knoxville-explorers)
 
 [2. How does nitrtate in a Greene County (Cove Creek) change over time?](#greene-county-explorers)
@@ -40,12 +40,15 @@ pre code {
   padding: 3px 8px;
   font-size: 0.75rem;
   cursor: pointer;
-  background: #e2e8f0;
-  border: none;
+  font-weight: 700;
+  color: #1f3a44;
+  background: #FFFFFF;
+  border: 1.5px solid #1f3a44;
   border-radius: 4px;
+  box-shadow: 2px 2px 0 #1f3a44;
 }
 
-.copy-btn:hover { background: #cbd5e1; }
+.copy-btn:hover { background: #F0EDE3; }
 </style>
 
 <script>
@@ -70,16 +73,21 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 </script>
 ```
-:::{.ltgray-container}
+
+## 📋 Data for Today
+
+:::{.wb-copy}
+[CSV link for data-formulator.ai]{.wb-copy-label}
+
 ```
 https://docs.google.com/spreadsheets/d/e/2PACX-1vSYCmPoxd222OlgfyWYIeUps7Mp4dnrWDDRTCs5PeOCMYp1HrEDKoNwg7mn8Tl0uh-lTBwvAwuIA2eK/pub?gid=0&single=true&output=csv
 ```
 :::
 
-## Knoxville Explorers
+## 🏙️ Knoxville Explorers
 ***How does nitrate in Second Creek change over time?***
 
-:::{.ltorange-container}
+:::{.wb-link-pills}
 [Group 1 Slides](https://docs.google.com/presentation/d/1h0T4IRykOtky7Iv_pf9aAddzjFgDEg0igcYMwfBoKh4/edit?usp=sharing)   
 [Group 2 Slides](https://docs.google.com/presentation/d/1GpcQni-Wo-TvYKGee2VjFfc_qIVsaz-kfR16popk4hw/edit?usp=sharing)  
 [Group 3 Slides](https://docs.google.com/presentation/d/1y5XSYbBj33W-iER2kuVrhxSaPkaUOQF8UdtC6VTx8uw/edit?usp=sharing)  
@@ -87,18 +95,18 @@ https://docs.google.com/spreadsheets/d/e/2PACX-1vSYCmPoxd222OlgfyWYIeUps7Mp4dnrW
 [Group 5 Slides](https://docs.google.com/presentation/d/1PdOmozmeQCIeMQ2A8azDGB92rljRLf0mKCeRW0uDyqU/edit?usp=sharing)  
 :::
 
-#### Prompt for data-formulator.ai
+#### 💬 Prompt for data-formulator.ai
 
-:::{.ltgray-container}
+:::{.wb-copy}
 ```
 Create a line graph using the data from the CSV. Use only the data whose nitrate source is Knox creek. The X-Axis should be time. The Y-Axis should be nitrate levels (ppm). Show trends clearly and label the graph.
 ```
 :::
 
-## Greene County Explorers
+## 🌾 Greene County Explorers
 ***How does nitrate in Cove Creek change over time?***
 
-:::{.ltorange-container}
+:::{.wb-link-pills}
 [Group 1 Slides](https://docs.google.com/presentation/d/1ruHVgrUvOyuf28x2hmXAO6s5jqASRiArH1AxD4Oc96I/edit?usp=sharing)  
 [Group 2 Slides](https://docs.google.com/presentation/d/1gddZhKpL9ku4CqokB32fYTPRMJ0_JOVkqDWOiEPMQqE/edit?usp=sharing)  
 [Group 3 Slides](https://docs.google.com/presentation/d/1v2NC82svA8wX_JuN367S33hhQysuTgcUoSV-y7D7x_A/edit?usp=sharing)  
@@ -106,18 +114,18 @@ Create a line graph using the data from the CSV. Use only the data whose nitrate
 [Group 5 Slides](https://docs.google.com/presentation/d/1Y5LZNWrDH-VPHEiFvpe2bGxhHwzXaftllcm1k8sPwgs/edit?usp=sharing)  
 :::
 
-#### Prompt for data-formulator.ai
+#### 💬 Prompt for data-formulator.ai
 
-:::{.ltgray-container}
+:::{.wb-copy}
 ```
 Create a line graph using the data from the CSV. Use only the data whose nitrate source is Greene Creek. The X-Axis should be time. The Y-Axis should be nitrate levels (ppm). Show trends clearly and label the graph.
 ```
 :::
 
-## Creek Comparers
+## ⚖️ Creek Comparers
 ***Which creek between Knoxville (Second Creek) and Greeneville (Cove Creek) has higher nitrate levels?***
 
-:::{.ltorange-container}
+:::{.wb-link-pills}
 [Group 1 Slides](https://docs.google.com/presentation/d/15W9LS0vDYyljoSiF6EaAb4ucUdRQGJj0sBJYSJV6x_E/edit?usp=sharing)  
 [Group 2 Slides](https://docs.google.com/presentation/d/19Q6NFIKJcef5AgObZ82ai1ELfmEc89JQ8NwAnwP8T8w/edit?usp=sharing)  
 [Group 3 Slides](https://docs.google.com/presentation/d/1FNWBmPAGPpYyE-DsS3l1GYa9TmdxHcsG0SFRSMCmnDQ/edit?usp=sharing)  
@@ -125,9 +133,9 @@ Create a line graph using the data from the CSV. Use only the data whose nitrate
 [Group 5 Slides](https://docs.google.com/presentation/d/1uTCw-waQERuXU6MnSRQH5gXZpDph6kqa6nfZljRDCmg/edit?usp=sharing)  
 :::
 
-#### Prompt for data-formulator.ai
+#### 💬 Prompt for data-formulator.ai
 
-:::{.ltgray-container}
+:::{.wb-copy}
 ```
 Create a parallel box plot using the data from the CSV. Compare the nitrate source from each location to the nitrate_ppm. Label the graph.
 ```

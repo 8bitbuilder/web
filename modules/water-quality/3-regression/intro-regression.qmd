@@ -4,14 +4,17 @@ crossref:
   lst-title: "🎯 Checkpoint 3."
   lst-labels: alpha a
 format: live-html
-body-classes: gray-sides
+body-classes: gray-sides wb-page lesson-3
 ---
 
 {{< include _lesson-nav.qmd >}}
 
-## The Case for Regression
+## 📈 The Case for Regression
+
+::: {.wb-lead}
 - Bob's cubes saved us money, but now the heights of our towers are all over the place.
 - We need to predict the heights of our towers.
+:::
 
 :::{.columns}
 
@@ -29,7 +32,7 @@ body-classes: gray-sides
 
 :::
 
-### Question: How do we fit our line to the data?
+### 🤔 Question: How do we fit our line to the data?
 
 :::{.columns}
 
@@ -42,7 +45,9 @@ body-classes: gray-sides
 :::
 :::
 
-## Smokey Buoy: Regression
+## 🛟 Smokey Buoy: Regression
 
+::: {.wb-finish}
 - The buoy also uses regression to predict nitrate levels.
 - Let's learn a bit more about this!
+:::

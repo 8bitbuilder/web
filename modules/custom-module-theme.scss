@@ -1,8 +1,41 @@
 /*-- scss:rules --*/
 
+/* ==========================================================================
+   Lesson theme colors. Lesson 1 (blue) is the default; each other lesson
+   sets `body-classes: … lesson-N` in its pages' front matter to swap the
+   primary color used by the navbar, links, covers, checkpoint cards, etc.
+   ========================================================================== */
+:root {
+  --wb-primary: #006C93;        /* Lesson 1 – river blue */
+  --wb-primary-dark: #00597a;
+  --wb-primary-bg: #f1f7f8;
+  --wb-primary-bg2: #e2eff3;
+  --wb-primary-border: #b9cfd5;
+}
+body.lesson-2 {                 /* Classification & Color – grape purple */
+  --wb-primary: #6b4fa0; --wb-primary-dark: #573f86;
+  --wb-primary-bg: #f4f1f9; --wb-primary-bg2: #e8e2f3; --wb-primary-border: #cdc2e2;
+}
+body.lesson-3 {                 /* Regression – forest green */
+  --wb-primary: #2f7a62; --wb-primary-dark: #246150;
+  --wb-primary-bg: #eff6f3; --wb-primary-bg2: #dfeee8; --wb-primary-border: #b7d4c9;
+}
+body.lesson-4 {                 /* Physical Computing – circuit amber */
+  --wb-primary: #9a6400; --wb-primary-dark: #7d5100;
+  --wb-primary-bg: #fbf5ea; --wb-primary-bg2: #f5e9d2; --wb-primary-border: #e0cba3;
+}
+body.lesson-5 {                 /* Data Analysis – raspberry */
+  --wb-primary: #a8325e; --wb-primary-dark: #8a284d;
+  --wb-primary-bg: #faf0f4; --wb-primary-bg2: #f3e0e8; --wb-primary-border: #e0b8c8;
+}
+body.lesson-6 {                 /* AI Careers – indigo */
+  --wb-primary: #3e4aa3; --wb-primary-dark: #323c87;
+  --wb-primary-bg: #f0f1fa; --wb-primary-bg2: #e1e3f4; --wb-primary-border: #bfc4e6;
+}
+
 /* Override navbar background color only */
 .navbar {
-  background-color: #006C93 !important;  /* Globe */
+  background-color: #006C93 !important;  /* Globe – site-wide brand color; does not change per lesson */
 }
 
 .navbar .navbar-brand,
@@ -43,7 +76,7 @@ body.gray-sides #quarto-content {
 
 /* Link colors */
 a {
-  color: #006C93;  /* Globe - default link color */
+  color: var(--wb-primary);  /* Globe - default link color */
 }
 
 /* Sidebar navigation links */
@@ -85,7 +118,7 @@ h1, h2, h3, h4, h5, h6 {
 .ltblue-container {
   width: 100%;
   margin: 10px auto;
-  background-color: #f1f9f9;
+  background-color: var(--wb-primary-bg);
   padding: 15px 10px 5px 10px;
   border-radius: 5px;
   border-width: 1px;
@@ -119,14 +152,14 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .checkpoint-box {
-  background-color: #f1f9f9;
+  background-color: var(--wb-primary-bg);
   padding: 10px 15px;
   border-radius: 5px;
   margin-bottom: 15px;
 }
 
 .callout-style-default {
-  border-left: 5px solid #006C93 !important;
+  border-left: 5px solid var(--wb-primary) !important;
   background-color: #FFFFFF;
 }
 
@@ -135,11 +168,11 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .quarto-float-lst figcaption {
-  background-color: #f1f9f9;
+  background-color: var(--wb-primary-bg);
   padding: 10px 15px;
   border-radius: 5px;
   border-width: 1px;
-  border-color: #016d94;
+  border-color: var(--wb-primary);
   margin-bottom: 10px;
 }
 /* Lesson navigation dropdown (replaces floating sidebar) */
@@ -148,21 +181,21 @@ h1, h2, h3, h4, h5, h6 {
   align-items: center;
   gap: 0.75rem;
   text-align: left;
-  color: #006C93;
-  background-color: #f1f9f9;   /* same light blue as .ltblue-container */
+  color: var(--wb-primary);
+  background-color: var(--wb-primary-bg);   /* same light blue as .ltblue-container */
   border-color: #dcdcdc;
   font-family: 'Montserrat', Helvetica, Arial, sans-serif;
 }
 .lesson-nav .btn-outline-primary:hover,
 .lesson-nav .btn-outline-primary:focus,
 .lesson-nav .btn-outline-primary.show {
-  color: #006C93;
-  background-color: #e2f1f1;   /* a touch darker on hover/open */
-  border-color: #006C93;
+  color: var(--wb-primary);
+  background-color: var(--wb-primary-bg2);   /* a touch darker on hover/open */
+  border-color: var(--wb-primary);
 }
 /* On gray-sides pages, give the button a stronger edge so it stands out */
 body.gray-sides .lesson-nav .btn-outline-primary {
-  border: 1.5px solid #006C93;
+  border: 1.5px solid var(--wb-primary);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
 }
 body.gray-sides .lesson-nav .btn-outline-primary:hover,
@@ -227,7 +260,7 @@ body.gray-sides .lesson-nav .btn-outline-primary.show {
   background: #fffdf8;
   border: 2px solid #1f3a44;
   border-radius: 6px 14px 14px 6px;
-  box-shadow: 5px 5px 0 #006C93, 0 8px 20px rgba(0, 0, 0, 0.1);
+  box-shadow: 5px 5px 0 var(--wb-primary), 0 8px 20px rgba(0, 0, 0, 0.1);
   overflow: hidden;
 }
 /* spiral-binding strip down the left edge */
@@ -235,7 +268,7 @@ body.gray-sides .lesson-nav .btn-outline-primary.show {
   flex: 0 0 28px;
   background:
     radial-gradient(circle at 50% 50%, #ececec 0 4px, #1f3a44 4px 5.5px, transparent 6px) 0 4px / 100% 22px repeat-y,
-    #006C93;
+    var(--wb-primary);
   border-right: 2px solid #1f3a44;
 }
 .wb-inner {
@@ -288,7 +321,7 @@ body.gray-sides .lesson-nav .btn-outline-primary.show {
 .wb-sub {
   font-family: 'Press Start 2P', ui-monospace, monospace;
   font-size: 0.7rem;
-  color: #006C93;
+  color: var(--wb-primary);
   margin: 0.6rem 0 0;
 }
 .wb-art {
@@ -344,7 +377,7 @@ body.gray-sides .lesson-nav .btn-outline-primary.show {
   color: #1f3a44;
 }
 .wb-howto {
-  background: #f1f9f9;
+  background: var(--wb-primary-bg);
   border: 1px solid #dcdcdc;
   border-radius: 5px;
   padding: 0.5rem 0.65rem;
@@ -371,7 +404,7 @@ body.gray-sides .lesson-nav .btn-outline-primary.show {
   flex: 0 0 1.6rem;
   font-family: 'Press Start 2P', ui-monospace, monospace;
   font-size: 0.6rem;
-  color: #006C93;
+  color: var(--wb-primary);
 }
 .wb-toc-name { font-weight: 600; }
 .wb-toc-dots {
@@ -407,7 +440,7 @@ body.wb-page #title-block-header {
   background: #fffdf8;
   border: 2px solid #1f3a44;
   border-radius: 6px 14px 14px 6px;
-  box-shadow: 5px 5px 0 #006C93, 0 8px 20px rgba(0, 0, 0, 0.1);
+  box-shadow: 5px 5px 0 var(--wb-primary), 0 8px 20px rgba(0, 0, 0, 0.1);
   overflow: hidden;
 }
 body.wb-page #title-block-header::before {
@@ -417,9 +450,11 @@ body.wb-page #title-block-header::before {
   width: 28px;
   background:
     radial-gradient(circle at 50% 50%, #ececec 0 4px, #1f3a44 4px 5.5px, transparent 7px) 0 4px / 100% 22px repeat-y,
-    #006C93;
+    var(--wb-primary);
   border-right: 2px solid #1f3a44;
 }
+/* Cover pages have no title, so Quarto leaves an empty header: hide it */
+body.wb-page #title-block-header:empty { display: none; }
 body.wb-page #title-block-header .quarto-title { margin: 0; }
 body.wb-page #title-block-header h1.title {
   margin: 0;
@@ -439,9 +474,9 @@ body.wb-page #title-block-header h1.title {
 body.wb-page div.listing.quarto-float {
   margin: 2.25rem 0;
   padding: 1rem 1.15rem 0.6rem;
-  background: #f1f7f8;
-  border: 1.5px solid #b9cfd5;
-  border-left: 7px solid #006C93;
+  background: var(--wb-primary-bg);
+  border: 1.5px solid var(--wb-primary-border);
+  border-left: 7px solid var(--wb-primary);
   border-radius: 6px 12px 12px 6px;
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
 }
@@ -508,7 +543,7 @@ a.wb-link-btn {
   font-weight: 700;
   font-size: 0.95rem;
   color: #FFFFFF !important;
-  background: #006C93;
+  background: var(--wb-primary);
   border: 2px solid #1f3a44;
   border-radius: 4px;
   box-shadow: 3px 3px 0 #1f3a44;
@@ -517,7 +552,7 @@ a.wb-link-btn {
 }
 a.wb-link-btn:hover,
 a.wb-link-btn:focus-visible {
-  background: #00597a;   /* color change only; no movement on hover */
+  background: var(--wb-primary-dark);   /* color change only; no movement on hover */
 }
 a.wb-link-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #1f3a44; }
 /* white version of Quarto's external-link icon */
@@ -862,7 +897,7 @@ a.wb-link-btn.external::after {
   padding: 0.45rem 0.75rem;
   text-align: center;
   font-size: 1.1rem;
-  background: #f1f7f8;
+  background: var(--wb-primary-bg);
 }
 .wb-concept > p:last-child { margin: auto 0 0; }
 
@@ -885,7 +920,7 @@ table.wb-calc-grid td {
 }
 table.wb-calc-grid thead th {
   font-family: 'Montserrat', Helvetica, Arial, sans-serif;
-  color: #006C93;
+  color: var(--wb-primary);
 }
 table.wb-calc-grid tbody td:not(:first-child) {
   background: #FFFFFF;
@@ -906,3 +941,145 @@ table.wb-calc-grid tbody td:not(:first-child) {
 
 /* Show an image in grayscale: ![](img.png){.wb-grayscale} */
 img.wb-grayscale { filter: grayscale(1); }
+
+/* ==========================================================================
+   Extra workbook blocks (Lessons 2–6)
+   ========================================================================== */
+/* Steps lists that continue numbering (markdown list starting at "6.") */
+@for $i from 2 through 20 {
+  .wb-steps > ol[start="#{$i}"] { counter-reset: wb-step #{$i - 1}; }
+}
+
+/* Video embeds: rounded frame with the workbook's offset shadow.
+   <div class="wb-video-frame"><iframe …></iframe></div>   (YouTube, 16:9)
+   <video class="wb-video" controls>…</video>               (local file)  */
+.wb-video-frame,
+video.wb-video {
+  display: block;
+  width: 100%;
+  margin: 0.75rem 0 1.75rem;
+  border: 2px solid #1f3a44;
+  border-radius: 8px;
+  box-shadow: 4px 4px 0 var(--wb-primary);
+  background: #1f3a44;
+}
+.wb-video-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+.wb-video-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Interactive tool card (sliders, drag-and-drop, applets) */
+.wb-tool {
+  margin: 1rem 0 2rem;
+  padding: 1rem 1.15rem 0.75rem;
+  background: #fffdf8;
+  border: 2px solid #1f3a44;
+  border-radius: 10px;
+  box-shadow: 4px 4px 0 #e8542e;
+}
+.wb-tool > p:last-child { margin-bottom: 0; }
+.wb-tool-title {
+  margin: 0 0 0.75rem !important;
+  font-size: 1.1rem !important;
+  color: #1f3a44;
+}
+
+/* Workbook table: header in brand blue, soft row stripes
+   (markdown table followed by  : {.wb-table}) */
+table.wb-table {
+  margin: 0.75rem 0 1.5rem;
+  border: 2px solid #1f3a44 !important;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+table.wb-table thead th {
+  background: #1f3a44;
+  color: #FFFFFF;
+  font-family: 'Montserrat', Helvetica, Arial, sans-serif;
+  border: 0 !important;
+}
+table.wb-table td { border-color: #e2e8ea !important; }
+table.wb-table tbody tr:nth-child(even) td { background: var(--wb-primary-bg); }
+
+/* Group link pills (e.g., Group 1 Slides … Group 5 Slides) */
+.wb-link-pills p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.25rem 0 1.25rem;
+}
+.wb-link-pills br { display: none; }
+.wb-link-pills a {
+  display: inline-block;
+  padding: 0.4rem 0.9rem;
+  font-family: 'Montserrat', Helvetica, Arial, sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #1f3a44 !important;
+  background: #FFFFFF;
+  border: 2px solid #1f3a44;
+  border-radius: 999px;
+  box-shadow: 2px 2px 0 var(--wb-primary);
+  text-decoration: none;
+}
+.wb-link-pills a:hover,
+.wb-link-pills a:focus-visible { background: #F0EDE3; }
+
+/* Copy-and-paste block (CSV links, prompts) */
+.wb-copy {
+  margin: 0.5rem 0 1.5rem;
+  padding: 0.6rem 0.75rem 0.1rem;
+  background: var(--wb-primary-bg);
+  border: 1.5px dashed #8fa7ae;
+  border-radius: 8px;
+}
+.wb-copy-label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #5a6a72;
+}
+
+/* Question cards for a menu of choices (link-menu "What question…?") */
+.wb-question-menu p { margin: 0 0 0.5rem; }
+.wb-question-menu a {
+  display: block;
+  padding: 0.65rem 0.9rem;
+  font-weight: 600;
+  color: #1f3a44 !important;
+  background: #FFFFFF;
+  border: 2px solid #1f3a44;
+  border-left: 7px solid #e8542e;
+  border-radius: 6px;
+  text-decoration: none;
+}
+.wb-question-menu a:hover,
+.wb-question-menu a:focus-visible { background: #F0EDE3; }
+
+/* Disabled Start button on covers with no pages yet */
+.wb-start-btn.disabled { opacity: 0.55; pointer-events: none; }
+
+.wb-tip p + p { margin-top: 0.5rem; }
+
+/* Blinking pixels in cover art (LEDs, signal dots, scanner brackets) */
+.wb-blink { animation: wb-blink 1.6s steps(1, end) infinite; }
+@keyframes wb-blink {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wb-blink { animation: none; }
+}
