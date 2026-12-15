@@ -1,0 +1,287 @@
+```{=html}
+<!-- Shared workbook-cover script for lesson overview pages (Lessons 2+).
+     Include it AFTER the cover markup on a lesson's index.qmd:
+       (include ../_wb-cover.qmd with the Quarto include shortcode)
+     It (1) builds the "What's Inside" list (#wb-toc) from the lesson's
+     _lesson-nav.qmd dropdown, (2) points the Start button (#wb-start) at the
+     first real page, and (3) draws the pixel-art scene into #wb-pixel-art.
+     Lesson 1 keeps its own inline copy of this script in 1-statistics/index.qmd. -->
+<script>
+(function (run) {
+  // Wait for the full page so #lesson-start (below the cover) exists.
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
+  else run();
+})(function () {
+  /* ---------- Table of contents: built from the lesson nav dropdown ---------- */
+  var toc = document.getElementById("wb-toc");
+  var startBtn = document.getElementById("wb-start");
+  var items = document.querySelectorAll(".lesson-nav .dropdown-menu > li");
+  var first = null;
+  if (toc) items.forEach(function (li) {
+    if (li.querySelector(".dropdown-divider")) {
+      if (toc.lastElementChild) toc.lastElementChild.classList.add("wb-toc-break");
+      return;
+    }
+    var a = li.querySelector("a.dropdown-item");
+    if (!a) return;
+    var href = a.getAttribute("href");
+    var text = a.textContent.trim();
+    var m = text.match(/^(\d+)\.\s*(.*)$/);
+    if (href === "index.html") {
+      // An un-numbered "Overview" entry is this cover page: leave it out.
+      // A numbered entry means this page also holds lesson content, which
+      // starts just below the cover at #lesson-start.
+      if (!m || !document.getElementById("lesson-start")) return;
+      href = "#lesson-start";
+    }
+    var row = document.createElement("li");
+    var link = document.createElement("a");
+    link.href = href;
+    if (a.target) { link.target = a.target; link.rel = "noopener"; }
+    link.innerHTML =
+      '<span class="wb-toc-num">' + (m ? m[1] : "&#9733;") + '</span>' +
+      '<span class="wb-toc-name"></span><span class="wb-toc-dots"></span>';
+    link.querySelector(".wb-toc-name").textContent = m ? m[2] : text;
+    if (href === "#") { link.classList.add("wb-toc-soon"); link.title = "Coming soon"; }
+    row.appendChild(link);
+    toc.appendChild(row);
+    if (!first && href !== "#") first = href;
+  });
+  if (startBtn) {
+    if (first) startBtn.href = first;
+    else { startBtn.removeAttribute("href"); startBtn.classList.add("disabled"); startBtn.textContent = "Coming soon"; }
+  }
+
+  /* ---------- Pixel art: one scene per lesson ----------
+     Pick a scene with data-scene on the svg: river (default), orchard,
+     graph, circuit, buoy, sunrise. 48 x 28 pixel grid. */
+  var svg = document.getElementById("wb-pixel-art");
+  if (!svg) return;
+  var W = 48, H = 28, NS = "http://www.w3.org/2000/svg";
+  var g = [], fx = {};            // fx["x,y"] = {cls, phase} for animated pixels
+  for (var y = 0; y < H; y++) { g.push([]); for (var x = 0; x < W; x++) g[y].push("#ffffff"); }
+  function put(x, y, c) { x = Math.round(x); y = Math.round(y); if (x >= 0 && x < W && y >= 0 && y < H) g[y][x] = c; }
+  function rect(x, y, w, h, c) { for (var j = 0; j < h; j++) for (var i = 0; i < w; i++) put(x + i, y + j, c); }
+  function anim(x, y, c, cls, phase) {   // remembers the color underneath, so a fade shows the scene
+    var under = (y >= 0 && y < H && x >= 0 && x < W) ? g[y][x] : null;
+    put(x, y, c); fx[x + "," + y] = { cls: cls, phase: phase || 0, under: under };
+  }
+  function ridge(peaks, slope, x) {
+    return Math.min.apply(null, peaks.map(function (p) { return p[1] + Math.abs(x - p[0]) * slope; }));
+  }
+  function sky(c1, c2, c3, b1, b2) {        // three bands with a dithered edge
+    for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) {
+      var c = y < b1 ? c1 : y < b2 ? c2 : c3;
+      if ((y === b1 - 1 || y === b2 - 1) && (x + y) % 2 === 0) c = y === b1 - 1 ? c2 : c3;
+      put(x, y, c);
+    }
+  }
+  function disc(cx, cy, r, c, halo, rh) {
+    for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) {
+      var d = Math.hypot(x - cx, y - cy);
+      if (d <= r) put(x, y, c);
+      else if (halo && d <= rh && (x + y) % 2 === 0) put(x, y, halo);
+    }
+  }
+  function clouds(runs) { runs.forEach(function (r) { for (var i = 0; i < r[2]; i++) put(r[0] + i, r[1], "#ffffff"); }); }
+  function line(x0, y0, x1, y1, c) {      // simple stepped line
+    var n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0));
+    for (var i = 0; i <= n; i++) put(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n, c);
+  }
+
+  var scenes = {
+    /* Lesson 1: mountains, river, sampling flag */
+    river: function () {
+      sky("#bfe3ee", "#d8eff5", "#eef8fa", 6, 12);
+      disc(37, 6, 3.2, "#e8542e", "#f4a259", 4.6);
+      clouds([[7,3,3],[5,4,7],[4,5,10],[23,7,4],[21,8,8],[44,3,3],[42,4,6]]);
+      var far = [[6,9],[19,7],[31,10],[44,9]];
+      for (var x = 0; x < W; x++) for (var y = Math.round(ridge(far, 0.9, x)); y < 22; y++) put(x, y, y <= 9 ? "#f0ede3" : "#8dbfb4");
+      var near = [[1,14],[14,13],[27,15],[39,12],[50,14]];
+      for (x = 0; x < W; x++) {
+        var r2 = Math.round(ridge(near, 0.55, x));
+        for (y = r2; y < 22; y++) put(x, y, "#2f7a62");
+        if (x % 2 === 0) put(x, r2 - 1, "#1d5443");
+        if (x % 6 === 0) put(x, r2 - 2, "#1d5443");
+      }
+      for (y = 20; y < H; y++) for (x = 0; x < W; x++) put(x, y, (x * 7 + y * 3) % 11 === 0 ? "#5e9e45" : "#7cb85c");
+      for (y = 16; y < H; y++) {
+        var cx = 22 + 5 * Math.sin(y * 0.45), half = 0.6 + (y - 16) * 0.42;
+        for (x = 0; x < W; x++) {
+          var dx = Math.abs(x - cx);
+          if (dx <= half) {
+            put(x, y, "#006C93");
+            if ((x * 13 + y * 7) % 9 === 0 && y > 17) anim(x, y, "#5cc0e6", "wb-sparkle", (x + y) % 4);
+          } else if (dx <= half + 1 && y >= 20) put(x, y, "#d9b77a");
+        }
+      }
+      rect(34, 20, 1, 5, "#5a3e2b");
+      rect(35, 20, 2, 2, "#e8542e"); put(37, 21, "#e8542e");
+    },
+
+    /* Lesson 2: orchard, a scanner frame on one apple, fruit sorted into two baskets */
+    orchard: function () {
+      sky("#cfe2f3", "#e2eef8", "#f1f6fb", 5, 11);
+      disc(42, 5, 2.6, "#f6c343", "#fbe08a", 4);
+      clouds([[3,2,4],[2,3,7],[28,4,4],[26,5,8]]);
+      for (var x = 0; x < W; x++) {                         // rolling hill
+        var top = Math.round(15 + 2 * Math.sin(x * 0.18));
+        for (var y = top; y < H; y++) put(x, y, y > 20 && (x * 5 + y * 3) % 9 === 0 ? "#5e9e45" : "#7cb85c");
+      }
+      function tree(cx, cy, fruit) {
+        rect(cx - 1, cy + 4, 2, 7, "#6b4423");
+        disc(cx, cy, 5.2, "#2f7a3a");
+        for (var y = cy - 5; y <= cy + 5; y++) for (var x = cx - 5; x <= cx + 5; x++)
+          if (Math.hypot(x - cx, y - cy) <= 4.6 && (x * 3 + y * 5) % 7 === 0) put(x, y, "#3f9447");
+        fruit.forEach(function (f) { put(cx + f[0], cy + f[1], f[2]); });
+      }
+      var R = "#d7263d", O = "#f28c28";
+      tree(9, 8, [[-3,-1,R],[1,-3,R],[3,1,R],[-1,2,R],[2,-1,R]]);
+      tree(24, 9, [[-3,0,O],[0,-3,O],[3,-1,O],[1,2,O],[-2,3,O]]);
+      // scanner brackets around one apple (the "camera" classifying it)
+      [[9,5],[10,5],[9,6],[13,5],[12,5],[13,6],[9,9],[10,9],[9,8],[13,9],[12,9],[13,8]]
+        .forEach(function (p) { anim(p[0], p[1], "#ffffff", "wb-blink", 0); });
+      put(11, 7, R); put(11, 6, "#f7a1ab");
+      function basket(x0, fruit) {
+        rect(x0, 21, 8, 5, "#8b5a2b");
+        for (var x = x0; x < x0 + 8; x++) for (var y = 21; y < 26; y++) if ((x + y) % 2 === 0) put(x, y, "#a8733d");
+        rect(x0 - 1, 20, 10, 1, "#6b4423");
+        for (var i = 0; i < 4; i++) { put(x0 + 1 + i * 2, 19, fruit); put(x0 + 1 + i * 2, 18, i % 2 ? fruit : "#7cb85c"); }
+        put(x0 + 2, 19, fruit); put(x0 + 4, 18, fruit);
+      }
+      basket(29, R);
+      basket(38, O);
+    },
+
+    /* Lesson 3: graph paper, scatterplot, regression line, cube tower */
+    graph: function () {
+      for (var y = 0; y < H; y++) for (var x = 0; x < W; x++)
+        put(x, y, (x % 4 === 0 || y % 4 === 0) ? "#d6e8e0" : "#fbfdf9");
+      rect(6, 2, 1, 23, "#1f3a44");                         // y-axis
+      rect(6, 24, 40, 1, "#1f3a44");                        // x-axis
+      for (var t = 10; t <= 42; t += 8) put(t, 25, "#1f3a44");
+      for (t = 4; t <= 20; t += 8) put(5, t, "#1f3a44");
+      function ly(x) { return 22 - (x - 8) * 17 / 36; }
+      for (x = 8; x <= 44; x++) put(x, ly(x), "#e8542e");   // regression line
+      var xs = [10, 13, 17, 20, 24, 27, 30, 34, 39, 43], off = [1, -2, 1, -2, 2, -1, 2, -2, -2, 1];
+      xs.forEach(function (x, i) {
+        var y = Math.round(ly(x) + off[i]);
+        anim(x, y, "#2f7a62", "wb-blink", i % 4);
+        put(x + 1, y, "#2f7a62"); put(x, y + 1, "#2f7a62"); put(x + 1, y + 1, "#2f7a62");
+      });
+      for (var k = 0; k < 3; k++) {                          // stack of 1-inch cubes
+        var cy = 20 - k * 4;
+        rect(36, cy, 4, 4, "#5cb85c");
+        rect(36, cy, 4, 1, "#8fd48f"); rect(36, cy, 1, 4, "#8fd48f");
+        rect(39, cy, 1, 4, "#2f7a62"); rect(36, cy + 3, 4, 1, "#2f7a62");
+      }
+    },
+
+    /* Lesson 4: circuit board with a chip, traces and blinking LEDs */
+    circuit: function () {
+      for (var y = 0; y < H; y++) for (var x = 0; x < W; x++)
+        put(x, y, (x * 7 + y * 11) % 13 === 0 ? "#237553" : "#1f6b4a");
+      var T = "#7cc47f", P = "#e0b54f";
+      [[[0,7],[12,7],[12,10],[17,10]], [[0,21],[10,21],[10,16],[17,16]],
+       [[31,8],[40,8],[40,3],[47,3]], [[31,13],[47,13]], [[31,18],[36,18],[36,24],[47,24]],
+       [[24,0],[24,4]], [[22,21],[22,27]], [[26,21],[26,25],[33,25]]]
+      .forEach(function (path) {
+        for (var i = 0; i < path.length - 1; i++) line(path[i][0], path[i][1], path[i + 1][0], path[i + 1][1], T);
+        var e = path[path.length - 1], s0 = path[0];
+        [s0, e].forEach(function (q) { if (q[0] > 0 && q[0] < 47 && q[1] > 0 && q[1] < 27) put(q[0], q[1], P); });
+      });
+      rect(18, 5, 13, 15, "#22252a");                       // chip
+      rect(18, 5, 13, 1, "#3a3e45");
+      put(20, 7, "#5a5f68");
+      for (y = 6; y <= 18; y += 2) { put(17, y, "#c9ccd1"); put(31, y, "#c9ccd1"); }
+      for (x = 20; x <= 28; x += 2) { put(x, 4, "#c9ccd1"); put(x, 20, "#c9ccd1"); }
+      rect(0, 11, 3, 4, "#c9ccd1"); rect(0, 12, 2, 2, "#8a8f98");          // USB port
+      function led(x, y, c, phase) {
+        rect(x, y, 2, 2, c);
+        anim(x, y, "#ffffff", "wb-blink", phase);
+        put(x, y + 2, "#c9ccd1"); put(x + 1, y + 2, "#c9ccd1");
+      }
+      led(4, 2, "#e8542e", 0); led(8, 2, "#f6c343", 1); led(12, 2, "#5cc0e6", 2);
+      led(41, 18, "#7cff7c", 3);
+      rect(4, 24, 5, 2, "#d9b77a"); put(5, 24, "#e8542e"); put(7, 24, "#6b4fa0");  // resistor
+      rect(13, 24, 3, 3, "#1f3a44"); rect(14, 25, 1, 1, "#c9ccd1");          // button
+    },
+
+    /* Lesson 5: Smokey Buoy on a creek, sending data to a line chart */
+    buoy: function () {
+      sky("#bfe3ee", "#d8eff5", "#eef8fa", 6, 12);
+      var far = [[10,12],[26,10],[40,12]];
+      for (var x = 0; x < W; x++) for (var y = Math.round(ridge(far, 0.6, x)); y < 17; y++) put(x, y, "#8dbfb4");
+      for (x = 0; x < W; x++) put(x, 16, x % 2 ? "#2f7a62" : "#1d5443");
+      for (y = 17; y < H; y++) for (x = 0; x < W; x++) {
+        put(x, y, "#006C93");
+        if ((x * 13 + y * 7) % 11 === 0 && y > 18) anim(x, y, "#5cc0e6", "wb-sparkle", (x + y) % 4);
+      }
+      rect(2, 1, 19, 11, "#1f3a44"); rect(3, 2, 17, 9, "#fffdf8");          // chart card
+      rect(5, 3, 1, 7, "#8a8f98"); rect(5, 9, 14, 1, "#8a8f98");
+      var ys = [8, 7, 7, 6, 7, 5, 6, 4, 5, 4, 3, 4, 3];
+      for (var i = 0; i < ys.length - 1; i++) line(6 + i, ys[i], 7 + i, ys[i + 1], "#a8325e");
+      [[23,7],[25,6],[27,5]].forEach(function (p, k) { anim(p[0], p[1], "#ffffff", "wb-blink", k); });
+      rect(30, 6, 1, 8, "#1f3a44");                         // mast
+      anim(30, 5, "#e8542e", "wb-blink", 0);
+      rect(28, 12, 5, 2, "#f0ede3");                        // electronics dome
+      rect(25, 14, 11, 4, "#f6c343");                       // float
+      rect(25, 16, 11, 1, "#e8542e");
+      rect(26, 18, 9, 1, "#00597a");                        // shadow in water
+      rect(27, 19, 7, 1, "#00597a");
+    },
+
+    /* Lesson 6: sunrise over farm fields, a barn, a road toward town */
+    sunrise: function () {
+      sky("#9cc3e6", "#f6c9a0", "#fbe3bd", 5, 11);
+      disc(24, 16, 5.5, "#f6a23a", "#fbd06b", 7);
+      [[24,7],[17,10],[31,10],[14,15],[34,15]].forEach(function (p, k) { anim(p[0], p[1], "#fff3c4", "wb-blink", k % 4); });
+      [[8,3],[9,2],[10,3],[38,4],[39,3],[40,4]].forEach(function (p) { put(p[0], p[1], "#3a3e45"); });
+      for (var y = 16; y < H; y++) for (var x = 0; x < W; x++) put(x, y, y % 2 ? "#5e9e45" : "#7cb85c");
+      for (y = 16; y < H; y++) {                            // road
+        var half = 0.5 + (y - 16) * 0.75;
+        for (x = 0; x < W; x++) if (Math.abs(x - 24) <= half) put(x, y, "#c9b48a");
+        if (y % 3 === 0) put(24, y, "#ffffff");
+      }
+      rect(3, 11, 9, 6, "#b23a2e");                         // barn
+      for (var r = 0; r < 3; r++) rect(3 + r, 10 - r, 9 - 2 * r, 1, "#7a2620");
+      rect(6, 13, 3, 4, "#f0ede3"); line(6, 13, 8, 16, "#b23a2e"); line(8, 13, 6, 16, "#b23a2e");
+      rect(12, 8, 3, 9, "#c9ccd1"); rect(12, 7, 3, 1, "#8a8f98");          // silo
+      rect(34, 9, 5, 8, "#3e4aa3");                         // town building
+      [[35,10],[37,10],[35,12],[37,12],[35,14],[37,14]].forEach(function (p, k) {
+        if (k % 2) anim(p[0], p[1], "#f6c343", "wb-blink", k % 4); else put(p[0], p[1], "#f6c343");
+      });
+      rect(40, 11, 6, 6, "#f0ede3");                        // clinic
+      rect(42, 12, 2, 4, "#d7263d"); rect(41, 13, 4, 2, "#d7263d");
+    }
+  };
+  (scenes[svg.getAttribute("data-scene")] || scenes.river)();
+
+  // draw: merge horizontal runs of the same color; animated pixels get their own rects
+  for (y = 0; y < H; y++) {
+    for (x = 0; x < W; ) {
+      var col = g[y][x], len = 1, key = x + "," + y;
+      if (!(key in fx))
+        while (x + len < W && g[y][x + len] === col && !((x + len) + "," + y in fx)) len++;
+      var rect_ = document.createElementNS(NS, "rect");
+      rect_.setAttribute("x", x); rect_.setAttribute("y", y);
+      rect_.setAttribute("width", len); rect_.setAttribute("height", 1);
+      rect_.setAttribute("fill", col);
+      if (key in fx) {
+        if (fx[key].cls === "wb-blink" && fx[key].under) {
+          var base = document.createElementNS(NS, "rect");
+          base.setAttribute("x", x); base.setAttribute("y", y);
+          base.setAttribute("width", 1); base.setAttribute("height", 1);
+          base.setAttribute("fill", fx[key].under);
+          svg.appendChild(base);
+        }
+        rect_.setAttribute("class", fx[key].cls);
+        rect_.style.animationDelay = (fx[key].phase * 0.4) + "s";
+      }
+      svg.appendChild(rect_);
+      x += len;
+    }
+  }
+});
+</script>
+```

@@ -1,34 +1,64 @@
 ---
-title: "Regression"
+pagetitle: "Lesson 3: Regression"
 crossref:
   lst-title: "🎯 Checkpoint 1."
   lst-labels: alpha a
 format: live-html
-body-classes: gray-sides
+body-classes: gray-sides wb-page lesson-3
 ---
 
 {{< include _lesson-nav.qmd >}}
 
-**This module is designed to be used in conjunction with the Lesson 3 slide deck and other resources located in the facilitator's guide.**
+```{=html}
+<section class="wb-cover" aria-labelledby="wb-title">
+  <div class="wb-binding" aria-hidden="true"></div>
+  <div class="wb-inner">
+    <div class="wb-topline">
+      <span class="wb-kicker">Appalachian A.I. Corps &middot; Water Quality</span>
+      <span class="wb-badge">Lesson 3</span>
+    </div>
 
-::: {.gray-container}
+    <div class="wb-cover-body">
+      <div>
+        <p id="wb-title" class="wb-title" role="heading" aria-level="1">Regression</p>
+        <p class="wb-sub">Student Workbook</p>
+      </div>
+      <figure class="wb-art">
+        <svg id="wb-pixel-art" data-scene="graph" viewBox="0 0 48 28" shape-rendering="crispEdges"
+             role="img" aria-label="Pixel-art scatterplot on graph paper with a regression line and a stack of green cubes"></svg>
+      </figure>
+    </div>
+  </div>
+</section>
 
-**Lesson Objective:** In this lesson, you will learn how to use scatterplots and regression lines in Python to predict nitrate levels from RGB color values on test strips.
+<div class="wb-panels">
+  <div class="wb-panel">
+    <h2 class="wb-panel-heading">Getting Started</h2>
+    <p><strong>Objective:</strong> In this lesson, you will learn how to use scatterplots and regression lines in Python to predict nitrate levels from RGB color values on test strips.</p>
+    <p><strong>You'll need:</strong> a computer with a webcam and a web browser (Chrome, Firefox, or Safari).</p>
+    <p class="wb-howto"><strong>How to use this workbook:</strong> This module is designed to be used in conjunction with the Lesson 3 slide deck and other resources located in the facilitator's guide. Go through the sections in order, completing each 🎯 <strong>Checkpoint</strong>.</p>
+    <p class="wb-start">
+      <a class="btn wb-start-btn" id="wb-start" href="#lesson-start">Start Lesson 3 &rarr;</a>
+    </p>
+  </div>
+  <div class="wb-panel">
+    <h2 class="wb-panel-heading">What's Inside</h2>
+    <ol class="wb-toc" id="wb-toc"></ol>
+  </div>
+</div>
+```
 
-**Materials Needed:**  
-- A computer  with a webcam  
-- A web browser (Chrome, Firefox, or Safari)
-:::
+{{< include ../_wb-cover.qmd >}}
+
+[]{#lesson-start}
 
 :::{.ltblue-container}
 **Checkpoints on this Page:**
 
 - [**Checkpoint 1.a:** Recalling Workshop #2](#lst-review)
-
 :::
-<br>
 
-## 🔬💧 Welcome Back, Scientists!  
+## 🔬💧 Welcome Back, Scientists!
 
 :::{#lst-review}
 - Let's remember what we learned during workshop #2:
@@ -41,25 +71,33 @@ body-classes: gray-sides
 Review—Looking back to Workshop #2
 :::
 
-## Remember Me, Smokey Buoy!?
-We met Smokey Buoy last workshop and learned a bit about how it works.
+## 🛟 Remember Me, Smokey Buoy!?
+
+::: {.wb-lead}
+We met **Smokey Buoy** last workshop and learned a bit about how it works.
+:::
 
 ![](images/smokey_buoy.png)
 
-### Smokey Buoy: Components
+### 🧩 Smokey Buoy: Components
 
-Let's recall Smokey's components and how they work together:    
+Let's recall Smokey's components and how they work together:
+
 ![](images/buoy_diagram_modified_fullylabeled.png){width=60%}
 
-### Smokey Buoy: 🎥 Camera
+### 🎥 Smokey Buoy: Camera
+
 :::: {.columns}
 
 ::: {.column width="50%"}
-- Specifically, Smokey Buoy's camera has two jobs:
-  - Watch for a test pad
-    - We talked about this last workshop!
-  - When pad is present, take a picture
-    - We'll discuss what happens with the picture today!
+::: {.wb-tip}
+Specifically, Smokey Buoy's camera has two jobs:
+
+- **Watch for a test pad**
+  - We talked about this last workshop!
+- **When pad is present, take a picture**
+  - We'll discuss what happens with the picture today!
+:::
 :::
 
 ::: {.column width="50%"}

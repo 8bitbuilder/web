@@ -4,7 +4,7 @@ crossref:
   lst-title: "🎯 Checkpoint 4."
   lst-labels: alpha a
 format: live-html
-body-classes: gray-sides
+body-classes: gray-sides wb-page lesson-3
 ---
 
 {{< include _lesson-nav.qmd >}}
@@ -17,9 +17,11 @@ body-classes: gray-sides
 
 :::
 
-# Meaning RGB
+## 🎨 Meaning RGB
 
+::: {.wb-lead}
 In workshop #2, we learned how computers "see" color - through RBG values! But the buoy does more. Did you notice that there were lots of little pixels on the screen in the applet we used last time? Which one is best? The buoy takes all of the pixels for each test pad and calculates their mean, which results in a mean Red, mean Green, and mean Blue value for each pad.
+:::
 
 :::{.columns}
 :::{.column}
@@ -31,27 +33,28 @@ In workshop #2, we learned how computers "see" color - through RBG values! But t
 :::
 
 
-## RGB and Scatterplots
+## 📊 RGB and Scatterplots
 
 During this activity, we'll learn a bit more about linear regression and how the buoy can use regression to predict nitrate values.
 
-:::{.gray-container}
-**Materials Needed:**  
-- [RGB Applet V2](https://appalachianaicorps.org/modules/water-quality/RGB-Applet-2.html){target="_blank"}  
-- Deck of Purple "Nitrate Test Pad" Cards  
-- Pencil  
-- Highlighter (optional but helpful)  
-- Handout  
-- Dot Stickers  
-- Large Graph Paper  
-- Poster Markers  
-:::
-<br>
+### 🧰 Materials
 
-## RGB Activity (Part 1)
+::: {.wb-materials}
+- 💻 **[RGB Applet V2](https://appalachianaicorps.org/modules/water-quality/RGB-Applet-2.html){target="_blank"}**
+- 🟪 **Deck of Purple "Nitrate Test Pad" Cards**
+- ✏️ **Pencil**
+- 🖍️ **Highlighter** (optional but helpful)
+- 📄 **Handout**
+- 🔵 **Dot Stickers**
+- 📋 **Large Graph Paper**
+- 🖊️ **Poster Markers**
+:::
+
+## 🧪 RGB Activity (Part 1)
 
 :::{#lst-activityI}
-### Instructions
+
+::: {.wb-steps}
 1. Open the [RGB Applet V3](https://appalachianaicorps.org/modules/water-quality/RGB-Applet-3.html){target="_blank"}. 
 2. Find the completely white card (card #1) in your deck. Hold it 1 to 2 inches in front of your webcam. 
 3. Click the "Calibrate (point at white)" button to calibrate your camera.
@@ -59,37 +62,37 @@ During this activity, we'll learn a bit more about linear regression and how the
 5. Click the "Compute Nitrate" button.
 6. Record the value displayed for your handout. 
 7. Repeat this process for all other numbered cards in your deck.  Make sure you hold each card the same distance away from your webcam.
+:::
 
-Read water quality test data like a computer!
+RGB Values from Test Pads
 :::
 
 
 
-## Scatterplots Activity (Part 2)
-### Instructions
+## 📈 Scatterplots Activity (Part 2)
 
 ```{=html}
-<br>
-<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%;">
+<div class="wb-video-frame">
   <iframe 
     src="https://www.youtube.com/embed/b_Au4Ngm9pE?start=8&end=86" 
     frameborder="0" 
-    allowfullscreen
-    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;">
+    allowfullscreen>
   </iframe>
 </div>
-<br>
 ```
 
-:::{.ltorange-container}
-This portion of the activity will be completed with your group.<br>Each group will be assigned either to **red**, **green**, or **blue**.
+:::{.wb-tip}
+👥 This portion of the activity will be completed with your group. Each group will be assigned either to **red**, **green**, or **blue**.
 :::
 
 :::{#lst-activityII}
-1. Using the round stickies and graph paper, create a scatterplot.  
-2. Place the color values (either red, green or blue, depending on your group assignment) on the x-axis and the nitrate concentrations on the y-axis.  
 
-Plotting R, G or B values against nitrate concentrations.
+::: {.wb-steps}
+1. Using the round stickies and graph paper, create a scatterplot.  
+2. Place the color values (either red, green or blue, depending on your group assignment) on the x-axis and the nitrate concentrations on the y-axis.
+:::
+
+Creating Scatterplots
 :::
 
 

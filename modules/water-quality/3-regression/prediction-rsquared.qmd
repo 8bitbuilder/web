@@ -4,7 +4,7 @@ crossref:
   lst-title: "🎯 Checkpoint 6."
   lst-labels: alpha a
 format: live-html
-body-classes: gray-sides
+body-classes: gray-sides wb-page lesson-3
 ---
 
 {{< include _lesson-nav.qmd >}}
@@ -19,7 +19,7 @@ body-classes: gray-sides
 - [**Checkpoint 6.e:** Agriculture Scenario](#lst-ag-mult-reg)
 :::
 
-### Making Predictions
+## 🔮 Making Predictions
 
 :::{#lst-lists}
 :::{.dkorange-container}
@@ -119,10 +119,12 @@ slope, intercept = linear_regression(color_data, nitrate_ppm)
 print(f"Slope: {slope:.2f}, Intercept: {intercept:.2f}")
 ```
 
-Storing your team's data in lists (again)!
+Putting Data in Lists (Again)
 :::
 
+::: {.wb-lead}
 Now that we have our regression model, we can use it to **predict** nitrate concentrations for new color values — even ones we didn't measure!
+:::
 
 :::{#lst-predictions}
 :::{.dkorange-container}
@@ -134,27 +136,30 @@ Click the ▶️ Run Code button to generate an interactive scatterplot with reg
 ```{pyodide}
 show_prediction_plot(color_data, nitrate_ppm, slope, intercept)
 ```
-### Predict The Nitrate Concentrations for New Test Pads
 
-:::{.gray-container}
-**Materials Needed:**  
-- [RGB Applet V2](https://appalachianaicorps.org/modules/water-quality/RGB-Applet-2.html){target="_blank"}   
-- Three Additional "Nitrate Test Pad" Cards  
-- Handout  
-- Pencil  
+### 🟪 Predict The Nitrate Concentrations for New Test Pads
+
+::: {.wb-materials}
+- 💻 **[RGB Applet V2](https://appalachianaicorps.org/modules/water-quality/RGB-Applet-2.html){target="_blank"}**
+- 🟪 **Three Additional "Nitrate Test Pad" Cards**
+- 📄 **Handout**
+- ✏️ **Pencil**
 :::
 
+::: {.wb-steps}
 1. Use the applet linked above to find either the R, G, or B value (depending on your group's assignment) for the new cards.
 2. Then, use the graphing tool above to predict the nitrate concentration (ppm) the strip pad is reporting.
 3. Record these predictions on your handout.
-
-Predicting nitrate concentrations from your regression model (like the buoy)!
 :::
-<hr>
 
-### How Good Is Our Model? R²
+Making Predictions from Regression Model
+:::
 
+## 🏅 How Good Is Our Model? R²
+
+::: {.wb-lead}
 Our regression line doesn't pass through every data point perfectly — and that's okay! But how do we know if our model is *good enough* to trust?
+:::
 
 That's where **R²** (pronounced "R-squared") comes in. R² tells us how well our regression line fits the data. It's reported between 0% and 100%, like a report card or grade:
 
@@ -163,6 +168,8 @@ That's where **R²** (pronounced "R-squared") comes in. R² tells us how well ou
 | Close to **100%** | The line fits the data very well — predictions will be accurate |
 | Close to **0%** | The line barely fits — predictions won't be reliable |
 | Around **70–90%** | A reasonably strong fit |
+
+: {.wb-table}
 
 :::{#lst-r-squared}
 :::{.dkorange-container}
@@ -177,30 +184,32 @@ r_squared = calculate_rsquared(color_data, nitrate_ppm, slope, intercept)
 print(f"R² = {r_squared * 100:.1f}%")
 ```
 
-Calculate your model's R-squared value
+Calculating Model Fit
 :::
 
 :::{#lst-r-squared-paper}
-:::{.gray-container}
-**Materials Needed:**  
-- Poster Marker  
+::: {.wb-materials}
+- 🖊️ **Poster Marker**
 :::
 
 **Write your group's R squared model on the poster at the front of the room.** Compare your group's R squared value with the values of the other groups. What do you notice?
 
-Recording your model's R-squared on paper
+Adding R² to Paper Scatterplot
 :::
 
-**How might we improve our model and, therefore, prediction?**
+::: {.wb-repeat}
+🤔 **How might we improve our model and, therefore, prediction?**
+:::
 
-### Applying to Another Agriculture Scenario
+## 🍓 Applying to Another Agriculture Scenario
 
-:::{.gray-container}
-**Materials Needed:** Handout, Pencil
+::: {.wb-materials}
+- 📄 **Handout**
+- ✏️ **Pencil**
 :::
 
 :::{#lst-ag-mult-reg}
 **Scenario:** A local strawberry farm sells berries at small stands around town. They want to sell out every day! Some days are slower than others, so they're thinking about offering discounts to sell more. What makes a day slow or busy? What clues could help them predict when to offer a discount?
 
-Stop and Jot: An agriculture scenario
+Agriculture Scenario
 :::
