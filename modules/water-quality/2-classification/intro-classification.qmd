@@ -4,7 +4,7 @@ crossref:
   lst-title: "🎯 Checkpoint 2."
   lst-labels: alpha a
 format: live-html
-body-classes: gray-sides
+body-classes: gray-sides wb-page lesson-2
 ---
 
 {{< include _lesson-nav.qmd >}}
@@ -14,10 +14,11 @@ body-classes: gray-sides
 
 - [**Checkpoint 2.a:** Banana Ripeness](#lst-whenripe)
 - [**Checkpoint 2.b:** Strawberry Classification](#lst-strawberry-ripeness-classifier)
-- [**Checkpoint 2.c:** Discussion - Data Rights](#lst-discussion1)
-- [**Checkpoint 2.d:** Discussion - Economics of AI](#lst-discussion2)
+- [**Checkpoint 2.c:** Discussion - Data Rights](#lst-strawberry-discussion1)
+- [**Checkpoint 2.d:** Discussion - Economics of AI](#lst-strawberry-discussion2)
 :::
-<hr>
+
+## 🍌 Is It Ripe?
 
 :::{#lst-whenripe}
 
@@ -28,14 +29,16 @@ body-classes: gray-sides
 ```
 
 Which banana(s) would you eat?
+
+Banana Ripeness
 :::
 
 ![Source: [US Department of Agriculture](https://www.ams.usda.gov/sites/default/files/media/Bananas_Visual_Aid%5B1%5D.pdf)](images/banana_ripeness_scale_usda.png)
 
-<br><br><br>
-
-## Classification of Ripeness (Ripe / Not)
-We can now use AI technology to identify exactly which crops in a field are ripe and ready to be picked. See the graphic below from the University of Maryland [^1] to understand how this technology works.
+## 🍓 Classification of Ripeness (Ripe / Not)
+::: {.wb-lead}
+🤖 We can now use AI technology to identify exactly which crops in a field are ripe and ready to be picked. See the graphic below from the University of Maryland [^1] to understand how this technology works.
+:::
 
 ![](images/ripe_strawberry_detection_umd.png)
 
@@ -48,11 +51,11 @@ We can now use AI technology to identify exactly which crops in a field are ripe
 ```
 
 Review the figure above. In image (b), what do you think the yellow represents? The green?
+
+Strawberry Classification
 :::
 
-<br><br><br>
-
-## Data Ownership
+## 🔐 Data Ownership
 :::{#lst-strawberry-discussion1}
 
 ```{pyodide}
@@ -62,6 +65,8 @@ Review the figure above. In image (b), what do you think the yellow represents? 
 ```
 
 If farmers use a certain company to train and decide when to pluck or harvest fruits/veggies, who gets to own that data? why?
+
+Discussion - Data Rights
 :::
 
 :::{#lst-strawberry-discussion2}
@@ -73,6 +78,8 @@ If farmers use a certain company to train and decide when to pluck or harvest fr
 ```
 
 Let’s say the company becomes better at identifying ripe fruits because they used data from your farm. Now, they want to up their subscription fees for farmers to use their model. Is that fair? Do you have any suggestions or solutions?
+
+Discussion - Economics of AI
 :::
 
 [^1]: Liu, T., Chopra, N., & Samtani, J. (2022). Information system for detecting strawberry fruit locations and ripeness conditions in a farm. *Biology and Life Science Forum, 16* (1), https://doi.org/10.3390/IECHo2022-12488. 

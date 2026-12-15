@@ -28,6 +28,8 @@ website:
             href: 4-physical-computing/index
           - text: "L5: Sensor Data"
             href: 5-dataanalysis/index
+          - text: "L6: Review & AI Careers"
+            href: 6-careers/index
     right:
       - text: "AAIC Home"
         href: ../../

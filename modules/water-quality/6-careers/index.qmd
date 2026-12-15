@@ -1,30 +1,59 @@
 ---
-title: "Lesson 6: Reflecting & Exploring AI Careers"
-crossref:
-  lst-title: "🎯 Checkpoint 1."
-  lst-labels: alpha a
+pagetitle: "Lesson 6: Review & AI Careers"
 format: live-html
-body-classes: gray-sides
+body-classes: gray-sides lesson-6
 ---
 
 {{< include _lesson-nav.qmd >}}
 
-**This module is designed to be used in conjunction with the resources located in the Lesson 6 facilitator's guide.**
+```{=html}
+<section class="wb-cover" aria-labelledby="wb-title">
+  <div class="wb-binding" aria-hidden="true"></div>
+  <div class="wb-inner">
+    <div class="wb-topline">
+      <span class="wb-kicker">Appalachian A.I. Corps &middot; Water Quality</span>
+      <span class="wb-badge">Lesson 6</span>
+    </div>
 
-::: {.gray-container}
+    <div class="wb-cover-body">
+      <div>
+        <p id="wb-title" class="wb-title" role="heading" aria-level="1">Review &amp; AI Careers</p>
+        <p class="wb-sub">Student Workbook</p>
+      </div>
+      <figure class="wb-art">
+        <svg id="wb-pixel-art" data-scene="sunrise" viewBox="0 0 48 28" shape-rendering="crispEdges"
+             role="img" aria-label="Pixel-art sunrise over farm fields with a barn, a road, and a small town"></svg>
+      </figure>
+    </div>
+  </div>
+</section>
 
-**Lesson Objective:** In this final lesson, you will reflect on all five workshops, explore how AI is used in real-world careers, and rotate through five hands-on stations that revisit classification, regression, and AI prompting skills.
+<div class="wb-panels">
+  <div class="wb-panel">
+    <h2 class="wb-panel-heading">Getting Started</h2>
+    <p><strong>Objective:</strong> In this final lesson, you will reflect on all five workshops, explore how AI is used in real-world careers, and rotate through five hands-on stations that revisit classification, regression, and AI prompting skills.</p>
+    <p><strong>You'll need:</strong> your computer, a web browser (Chrome is recommended), a packet (from your teacher), and a pencil.</p>
+    <p class="wb-howto"><strong>How to use this workbook:</strong> This module is designed to be used in conjunction with the resources located in the Lesson 6 facilitator's guide.</p>
+    <p class="wb-start">
+      <a class="btn wb-start-btn" id="wb-start" href="#lesson-start">Start Lesson 6 &rarr;</a>
+    </p>
+  </div>
+  <div class="wb-panel">
+    <h2 class="wb-panel-heading">What's Inside</h2>
+    <ol class="wb-toc" id="wb-toc"></ol>
+  </div>
+</div>
+```
 
-**Materials Needed:**  
-- Your computer  
-- A web browser (Chrome is recommended)  
-- A packet (from your teacher)  
-- Pencil  
+{{< include ../_wb-cover.qmd >}}
+
+[]{#lesson-start}
+
+## 🔄 Today: Five Stations!
+
+::: {.wb-lead}
+Today's lesson is organized into **five stations**. You'll rotate through each one with your group.
 :::
-
-## Today: Five Stations!
-
-Today's lesson is organized into **five stations**. You'll rotate through each one with your group:
 
 | Station | Topic |
 |---|---|
@@ -34,7 +63,8 @@ Today's lesson is organized into **five stations**. You'll rotate through each o
 | 📈 **Station 4** | Review: Regression |
 | 🏢 **Station 5** | AI Careers |
 
-<br>
-We will use a timer to let you know when to rotate. Let's get started!
+: {.wb-table}
 
-
+::: {.wb-repeat}
+⏱️ **We will use a timer to let you know when to rotate.** Let's get started!
+:::

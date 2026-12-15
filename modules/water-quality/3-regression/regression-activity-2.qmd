@@ -4,7 +4,7 @@ crossref:
   lst-title: "🎯 Checkpoint 5."
   lst-labels: alpha a
 format: live-html
-body-classes: gray-sides
+body-classes: gray-sides wb-page lesson-3
 ---
 
 {{< include _lesson-nav.qmd >}}
@@ -15,26 +15,25 @@ body-classes: gray-sides
 - [**Checkpoint 5.b:** Scatterplots in Python](#lst-scatterplots)
 - [**Checkpoint 5.c:** Regression in Python](#lst-regression)
 - [**Checkpoint 5.d:** Regression Equation in Python](#lst-regression-equation)
-- [**Checkpoint 5.e:** Plotting Regression Line in Python](#lst-regression-line-python)
-- [**Checkpoint 5.f:** Transferring Regression Line to Paper](#lst-regression-line-paper)
+- [**Checkpoint 5.e:** Plotting Regression Line in Python](#lst-plotting-line-python)
+- [**Checkpoint 5.f:** Transferring Regression Line to Paper](#lst-plotting-line-paper)
 :::
 
-## Regression Modeling
+## 📈 Regression Modeling
 
 ```{=html}
-<br>
-<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%;">
+<div class="wb-video-frame">
   <iframe 
     src="https://www.youtube.com/embed/e18KM681cmg?start=8&end=74" 
     frameborder="0" 
-    allowfullscreen
-    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;">
+    allowfullscreen>
   </iframe>
 </div>
-<br>
 ```
 
+::: {.wb-lead}
 There are a few ways to create a line of best fit, but we will use Python to run a linear regression for us! It will generate our line of best fit.
+:::
 
 :::{#lst-lists}
 
@@ -46,7 +45,7 @@ Replace the `??` placeholder with the color values and nitrate concentrations fr
 Click the ▶️ Run Code button to run the block and store your data.
 :::
 
-### Storing Your Data
+### 💾 Storing Your Data
 
 ```{pyodide}
 #| include: false
@@ -89,7 +88,7 @@ df = process_df(color_data, nitrate_ppm)
 Storing your team's data in lists!
 :::
 
-### Recreating Your Team's Scatterplot
+### 📊 Recreating Your Team's Scatterplot
 
 :::{#lst-scatterplots}
 :::{.dkorange-container}
@@ -112,7 +111,7 @@ plt.show()
 Scatterplots in Python!
 :::
 
-### Running the Linear Regression
+### 🧮 Running the Linear Regression
 
 :::{#lst-regression}
 :::{.dkorange-container}
@@ -133,10 +132,11 @@ print("intercept (b):",intercept)
 Running a regression in Python
 :::
 
-**NOTE:** The linear regression produces the equation for the line of best fit. After we know the equation, we can graph it.
+::: {.wb-tip}
+💡 **NOTE:** The linear regression produces the equation for the line of best fit. After we know the equation, we can graph it.
 
-Remember ***y = mx + b***?  
-We can just substitute!
+Remember ***y = mx + b***? We can just substitute!
+:::
 
 :::{#lst-regression-equation}
 :::{.dkorange-container}
@@ -152,7 +152,7 @@ print(f"y = {slope:.2f}x + {intercept:.2f}")
 Printing the Regression Equation
 :::
 
-### Plotting the Regression Line
+### 📉 Plotting the Regression Line
 
 :::{#lst-plotting-line-python}
 :::{.dkorange-container}
@@ -185,14 +185,13 @@ plt.show()
 Plotting regression line in Python
 :::
 
-## Activity - Draw your line of best fit on your group's scatterplot
+## ✏️ Activity - Draw your line of best fit on your group's scatterplot
 
 :::{#lst-plotting-line-paper}
-:::{.gray-container}
-**Materials Needed:**  
-- Poster Markers  
-- Scatterplot  
-- Yardstick  
+::: {.wb-materials}
+- 🖊️ **Poster Markers**
+- 📊 **Scatterplot**
+- 📏 **Yardstick**
 :::
 
 Using the exact positioning the line of best fit python generated, copy that line onto your group's scatterplot. When finished, bring your group's plot to the front of the class.

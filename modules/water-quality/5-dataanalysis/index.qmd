@@ -1,35 +1,67 @@
 ---
-title: "Analyzing Water Quality Data"
-crossref:
-  lst-title: "🎯 Checkpoint 1."
-  lst-labels: alpha a
+pagetitle: "Lesson 5: Analyzing Water Quality Data"
 format: live-html
-body-classes: gray-sides
+body-classes: gray-sides lesson-5
 ---
 
 {{< include _lesson-nav.qmd >}}
 
-**This module is designed to be used in conjunction with the Lesson 5 slide deck and other resources located in the facilitator's guide.**
+```{=html}
+<section class="wb-cover" aria-labelledby="wb-title">
+  <div class="wb-binding" aria-hidden="true"></div>
+  <div class="wb-inner">
+    <div class="wb-topline">
+      <span class="wb-kicker">Appalachian A.I. Corps &middot; Water Quality</span>
+      <span class="wb-badge">Lesson 5</span>
+    </div>
 
-::: {.gray-container}
+    <div class="wb-cover-body">
+      <div>
+        <p id="wb-title" class="wb-title" role="heading" aria-level="1">Analyzing Water Quality Data</p>
+        <p class="wb-sub">Student Workbook</p>
+      </div>
+      <figure class="wb-art">
+        <svg id="wb-pixel-art" data-scene="buoy" viewBox="0 0 48 28" shape-rendering="crispEdges"
+             role="img" aria-label="Pixel-art buoy floating in a creek, sending data to a line chart"></svg>
+      </figure>
+    </div>
+  </div>
+</section>
 
-**Lesson Objective:** In this lesson, you will use AI to ask questions of and analyze water quality data.
+<div class="wb-panels">
+  <div class="wb-panel">
+    <h2 class="wb-panel-heading">Getting Started</h2>
+    <p><strong>Objective:</strong> In this lesson, you will use AI to ask questions of and analyze water quality data.</p>
+    <p><strong>You'll need:</strong> your computer and a web browser (Chrome, Firefox, or Safari).</p>
+    <p class="wb-howto"><strong>How to use this workbook:</strong> This module is designed to be used in conjunction with the Lesson 5 slide deck and other resources located in the facilitator's guide. Go through the sections in order, completing each 🎯 <strong>Checkpoint</strong>.</p>
+    <p class="wb-start">
+      <a class="btn wb-start-btn" id="wb-start" href="#lesson-start">Start Lesson 5 &rarr;</a>
+    </p>
+  </div>
+  <div class="wb-panel">
+    <h2 class="wb-panel-heading">What's Inside</h2>
+    <ol class="wb-toc" id="wb-toc"></ol>
+  </div>
+</div>
+```
 
-**Materials Needed:**  
-- Your computer  
-- A web browser (Chrome, Firefox, or Safari)    
+{{< include ../_wb-cover.qmd >}}
+
+[]{#lesson-start}
+
+## 🔁 Recalling Previous Workshops
+
+::: {.wb-materials}
+- In workshop #1, we learned about introductory statistics and the Python programming language
+- In workshop #2, we learned how to use an AI classification model and how the buoy uses this kind of model to check for new test pads!
+- In workshop #3, we learned about how to use an AI regression model to predict nitrate levels from RGB color values on test strips.
+- In workshop #4, we learned about physical computing and how tiny computers, other physical components, and computer code can come together to make really great things—like marshmellow sorters!
 :::
 
-## Recalling Previous Workshops
- - In workshop #1, we learned about introductory statistics and the Python programming language 
- - In workshop #2, we learned how to use an AI classification model and how the buoy uses this kind of model to check for new test pads!
- - In workshop #3, we learned about how to use an AI regression model to predict nitrate levels from RGB color values on test strips.
- - In workshop #4, we learned about physical computing and how tiny computers, other physical components, and computer code can come together to make really great things—like marshmellow sorters!
-
-## Today: We'll put all this together and analyze the data from Smokey Buoy!
+## 🛟 Today: We'll put all this together and analyze the data from Smokey Buoy!
 
 ![](images/smokey_buoy.png){fig-align="center"}
 
-Let's get started!
-
-
+::: {.wb-finish}
+🎉 **Let's get started!**
+:::

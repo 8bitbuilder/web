@@ -4,7 +4,7 @@ crossref:
   lst-title: "🎯 Checkpoint 6."
   lst-labels: alpha a
 format: live-html
-body-classes: gray-sides
+body-classes: gray-sides wb-page lesson-6
 ---
 
 {{< include _lesson-nav.qmd >}}
@@ -27,47 +27,39 @@ h2 + p {
 
 /* h3 headings inside callouts */
 .callout-body h3 {
-  color: #00746f;
+  color: #006C93;
   font-size: 1rem;
-  border-bottom: 1px solid #d0ece9;
+  border-bottom: 1px dashed #c9d6da;
   padding-bottom: 3px;
   margin-top: 1.3rem;
 }
 
-/* Pill-style jump links */
-.ltorange-container {
-  width: 100%;
-  margin-left: 0;
-  margin-right: 0;
+/* Career cards: workbook border + offset shadow on each collapsible callout */
+.callout.callout-style-default.callout-tip {
+  border: 2px solid #1f3a44 !important;
+  border-left: 7px solid #e8542e !important;
+  border-radius: 6px 12px 12px 6px;
+  box-shadow: 4px 4px 0 #1f3a44;
+}
+.callout.callout-tip .callout-header {
+  background: #F0EDE3 !important;
+  font-family: 'Montserrat', Helvetica, Arial, sans-serif;
 }
 
-.ltorange-container h3 {
-  margin-top: 0;
+/* Jump-to-a-career pills */
+.wb-jump {
+  padding: 0.9rem 1.1rem 0.25rem;
+  margin-bottom: 1.5rem;
+  background: #F0EDE3;
+  border-radius: 8px;
 }
-
-/* Pill-style jump links */
-.ltorange-container a {
-  display: inline-block;
-  background: #e8f5f4;
-  border: 1px solid #00746f;
-  border-radius: 20px;
-  padding: 3px 11px;
-  margin: 3px 4px;
-  text-decoration: none;
-  font-size: 0.9em;
-  color: #00746f !important;
-  line-height: 1.8;
-}
-.ltorange-container a:hover {
-  background: #00746f;
-  color: white !important;
-}
+.wb-jump h3 { margin: 0 0 0.5rem; font-size: 1rem; }
 </style>
 ```
 
-## How can you use AI in your future career?
+## 🚀 How can you use AI in your future career?
 
-::: {.ltorange-container}
+::: {.wb-link-pills .wb-jump}
 ### **Jump to a Career**
 [🐄 Animal Agriculture](#animal-agriculture)
 [⚡ Electrician](#electrician)
@@ -93,8 +85,8 @@ The AI watches breathing patterns, movement, and feeding behavior around the clo
 
 **Regression** — the AI predicts a number (example: body temperature estimate or weight gain trend).
 
-:::{.ltorange-container}
-**See how AI is reshaping work in animal agriculture.**
+:::{.wb-tip}
+📰 **See how AI is reshaping work in animal agriculture.**
 
 ["AI isn't likely to wipe out all farming jobs—but it is changing who bears the risks"](https://theconversation.com/ai-isnt-likely-to-wipe-out-all-farming-jobs-but-it-is-changing-who-bears-the-risks-275227)  
 *We suggest watching the video.*
@@ -140,8 +132,8 @@ AI watches voltage, current, and temperature data continuously and flags conditi
 
 **Regression** — the AI predicts a number (example: temperature estimate, load estimate, or failure risk score).
 
-:::{.ltorange-container}
-**See how AI is reshaping work in the electrical industry.**
+:::{.wb-tip}
+📰 **See how AI is reshaping work in the electrical industry.**
 
 ["Artificial Intelligence in the Electrical Industry"](https://www.rogerselectric.com/resources/artifical-intelligence-electrical-industry/)  
 
@@ -190,8 +182,8 @@ In clinical settings, AI acts as a second set of eyes. It reviews images, flags 
 | **Classification** | a label | "fracture" vs "no fracture" |
 | **Regression** | a number | estimated healing time, complication risk score |
 
-:::{.ltorange-container}
-**See how AI is reshaping work in healthcare.**
+:::{.wb-tip}
+📰 **See how AI is reshaping work in healthcare.**
 
 🎥 ["How AI is transforming healthcare across the country"](https://www.nbcnews.com/video/how-ai-is-transforming-healthcare-across-the-country-251919941722)  
 
@@ -244,8 +236,8 @@ By watching temperature readings, airflow rates, and energy consumption over tim
 
 **Regression** — the AI predicts a number (example: expected temperature drop, energy use, or time-to-failure estimate).
 
-:::{.ltorange-container}
-**See how AI is reshaping work in the HVAC Industry.**
+:::{.wb-tip}
+📰 **See how AI is reshaping work in the HVAC Industry.**
 
 🎥 ["Meet the Next-Gen Nest Learning Thermostat"](https://youtu.be/iJ7ZZ1Xy5HU?si=x90mxPteENUIZbl6)  
 
@@ -291,8 +283,8 @@ AI systems trained on images of healthy and diseased crops can scan photos faste
 
 **Regression** — the AI predicts a number (example: disease severity score, expected yield, or days until harvest).
 
-:::{.ltorange-container}
-**See how AI is reshaping work in plant agriculture.**
+:::{.wb-tip}
+📰 **See how AI is reshaping work in plant agriculture.**
 
 ["How AI Can Impact Agriculture"](https://www.ffa.org/technology/how-ai-can-impact-agriculture/)  
 
@@ -338,8 +330,8 @@ Sensors measuring flow rate, pressure, and acoustic signatures can detect the ea
 
 **Regression** — the AI predicts a number (example: estimated leak rate, pressure drop amount, or probability of failure over the next 30–90 days).
 
-:::{.ltorange-container}
-**See how AI is reshaping work in plumbing.**
+:::{.wb-tip}
+📰 **See how AI is reshaping work in plumbing.**
 
 ["Your plumber has a new favorite tool: ChatGPT"](https://www.cnn.com/2025/10/10/tech/ai-chatgpt-blue-collar-jobs)  
 
@@ -385,8 +377,8 @@ Veterinary clinics generate a lot of data — records, images, lab panels, weigh
 
 **Regression** — the AI predicts a number (example: recovery time estimate, weight-change trend, or risk score).
 
-:::{.ltorange-container}
-**See how AI is reshaping work in veterinary medicine.**
+:::{.wb-tip}
+📰 **See how AI is reshaping work in veterinary medicine.**
 
 🎥 ["AI helps vets pinpoint X-ray abnormalities"](https://youtu.be/KkjgmZP8DFs?si=3jusBBpkyv3WwK2_)  
 
@@ -430,8 +422,8 @@ Sensors in rivers, lakes, and distribution systems collect continuous readings o
 
 **Regression** — the AI predicts a number (example: predicted pH, turbidity, nitrate level, or contamination risk score).
 
-:::{.ltorange-container}
-**See how AI is reshaping work in hydrology.**
+:::{.wb-tip}
+📰 **See how AI is reshaping work in hydrology.**
 
 ["Applying Machine Learning to Harmful Algal Blooms"](https://www.earthdata.nasa.gov/news/blog/applying-machine-learning-harmful-algal-blooms)  
 
