@@ -89,25 +89,6 @@ In this lesson, you will use the Python programming language to calculate summar
 This lesson briefly touches on mean, median, range, and standard deviation. It assumes that students have seen these basic statistical concepts in the past and focuses on recalling them and using them in Python.
 :::
 
-<!-- # Workshop Structure
-
-## Workshop Structure
-<hr>
-
-
-
-:::{.fourtyeightpt-font}
-💻 **Navigate to:** [https://appalachianaicorps.org/](https://appalachianaicorps.org/) > Modules > Water Quality Monitoring > Lesson 1
-
-
-
-**Note:** If you see a 💻 laptop 💻  icon in the slides, that means there is a corresponding activity in the module to complete!
-
-:::notes
-We suggest having the link available to students in the LMS or as a tinyURL. Appalachian can be difficult to spell!
-:::
-::: -->
-
 # Workbook Structure
 
 ## Workbook Structure
@@ -118,7 +99,7 @@ We suggest having the link available to students in the LMS or as a tinyURL. App
 **In the student workbook, pages can be changed by clicking the dropdown toolbar.**
 ::: 
 
-![](images/Dropdown_Toolbar.png){width="20%" fig-alt="Image of dropdown toolbar on left side of student workbooks"}
+![](images/Dropdown_Toolbar.png){.nostretch width="60%" fig-alt="Image of dropdown toolbar on left side of student workbooks"}
 
 :::notes
 This is the left-hand sidebar and how students will access different pages in the interactive module. Just click!
@@ -129,41 +110,11 @@ This is the left-hand sidebar and how students will access different pages in th
 
 :::{.fourtyeightpt-font}
 **When a slide has a corresponding checkpoint for students to complete, a workbook page number and checkpoint letter will be provided, like this:**
-::: 
+:::
 
-
+::: {style="margin-top: 1.5em;"}
 [3]{.page-num} [A]{.cp-letter}
-
-<!-- ## Workshop Structure
-<hr>
-- Each page contains **checkpoints**. The checkpoints are linked at the top of the page and include code blocks to run and questions to answer.  
-- They are numbered by the page they are on (number) and the order they are within each page (letter).
-
-
-:::{.columns}
-:::{.column}
-![](images/module-page-navigation-pg-2.png)
 :::
-:::{.column}
-:::{.ltblue-container .twentyeightpt-font}
-**Checkpoints on this Page:**
-
-- [**Checkpoint 2.a:** Role of Nitrogen](javascript:void(0))
-- [**Checkpoint 2.b:** Nitrogen in Your Water](javascript:void(0))
-- [**Checkpoint 2.c:** Nitrogen Summary](javascript:void(0))
-
-:::
-:::
-::: -->
-
-
-<!-- ## Workshop Structure
-<hr>
-The checkpoints will also be highlighted in the body of the module. When you come across one, that means there is something new to complete there!
-
-:::{.ltblue-container .twentyeightpt-font}
-[🎯]{.big-emoji} **Checkpoint 2.a**: Role of Nitrogen
-::: -->
 
 # Let's Get Started! 🔬💧
 
@@ -243,22 +194,21 @@ print("Hello, Water Scientist!")
 Note that strings are always surrounded by quotation marks.
 :::
 
-## 💻 Python Does Math!
+## 🎯 Mathematical Operators
 <hr>
 
 ::: {.slide-corner}
-[1]{.page-num} [A]{.cp-letter}
+[1]{.page-num} [B]{.cp-letter}
 :::
 
+::: {.thirtyfourpt-font}
 - Python can do math problems way faster than we can!
-
-:::{.ltblue-container .twentyeightpt-font}
-[🎯]{.big-emoji} **Checkpoint 1.b**: Mathematical Operators
 :::
 
-:::{.dkorange-container}
+:::{.dkorange-container .twentyeightpt-font}
 Click the ▶️ Run Code button to run the blocks.
 :::
+
 ➕ **Addition:**
 ```python
 2 + 3
@@ -269,20 +219,40 @@ Click the ▶️ Run Code button to run the blocks.
 3 - 2
 ```
 
-## 💻 Python Does Math!
+## 🎯 Mathematical Operators
 <hr>
 
 ::: {.slide-corner}
 [1]{.page-num} [B]{.cp-letter}
 :::
 
-- Python can do math problems way faster than we can!
-
-:::{.ltblue-container .twentyeightpt-font}
-[🎯]{.big-emoji} **Checkpoint 1.b**: Mathematical Operators
+:::{.dkorange-container .twentyeightpt-font}
+Click the ▶️ Run Code button to run the blocks.
 :::
 
-:::{.dkorange-container}
+➕ **Addition:**
+```{python}
+2 + 3
+```
+
+➖ **Subtraction:**
+```{python}
+3 - 2
+```
+
+
+## 🎯 Mathematical Operators
+<hr>
+
+::: {.slide-corner}
+[1]{.page-num} [B]{.cp-letter}
+:::
+
+::: {.thirtyfourpt-font}
+- Python can do math problems way faster than we can!
+:::
+
+:::{.dkorange-container .twentyeightpt-font}
 Click the ▶️ Run Code button to run the blocks.
 :::
 
@@ -301,42 +271,14 @@ This is the one that doesn't render well.
 :::
 
 
-## 💻 Python Does Math!
+## 🎯 Mathematical Operators
 <hr>
 
 ::: {.slide-corner}
 [1]{.page-num} [B]{.cp-letter}
 :::
 
-:::{.ltblue-container .twentyeightpt-font}
-[🎯]{.big-emoji} **Checkpoint 1.b**: Mathematical Operators
-:::
-
-:::{.dkorange-container}
-Click the ▶️ Run Code button to run the blocks.
-:::
-➕ **Addition:**
-```{python}
-2 + 3
-```
-
-➖ **Subtraction:**
-```{python}
-3 - 2
-```
-
-## 💻 Python Does Math!
-<hr>
-
-::: {.slide-corner}
-[1]{.page-num} [B]{.cp-letter}
-:::
-
-:::{.ltblue-container .twentyeightpt-font}
-[🎯]{.big-emoji} **Checkpoint 1.b**: Mathematical Operators
-:::
-
-:::{.dkorange-container}
+:::{.dkorange-container .twentyeightpt-font}
 Click the ▶️ Run Code button to run the blocks.
 :::
 
@@ -354,7 +296,10 @@ Click the ▶️ Run Code button to run the blocks.
 
 ## 💻 Combining Math & Strings
 <hr>
+
+::: {.thirtyfourpt-font}
 - You can combine strings and math!
+:::
 
 :::{.ltblue-container .twentyeightpt-font}
 [🎯]{.big-emoji} **Checkpoint 1.d**: Print Statements with Math
