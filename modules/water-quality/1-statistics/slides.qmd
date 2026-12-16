@@ -187,7 +187,7 @@ The goal of this slide is to activate prior knowledge. What do students already 
 [1]{.page-num} [A]{.cp-letter}
 :::
 
-::: {.fourtyeightpt-font}
+::: {.thirtyfourpt-font}
 - Python will print text. In programming, we call text **strings**.
 :::
 
@@ -210,24 +210,23 @@ Click the ▶️ Run Code button to run the block.
 print("Hello, Water Scientist!")
 ```
 
-
+::: {.thirtyfourpt-font}
 **What happens?**
 :::
+:::
 
-## 💻 Let’s Try Python Right Now!
+## 🎯 Print Statements
 <hr>
 
 ::: {.slide-corner}
 [1]{.page-num} [A]{.cp-letter}
 :::
 
+::: {.thirtyfourpt-font}
 - Python will print text. In programming, we call text **strings**.
-
-:::{.ltblue-container .twentyeightpt-font}
-[🎯]{.big-emoji} **Checkpoint 1.a**: Print Statements
 :::
 
-::: {.dkorange-container}
+::: {.dkorange-container .twentyeightpt-font}
 Click the ▶️ Run Code button to run the block.
 :::
 
@@ -238,8 +237,8 @@ Click the ▶️ Run Code button to run the block.
 print("Hello, Water Scientist!")
 ```
 
-:::{.fragment}
-**🎉 You just ran Python code!** The output is right below the block! See how it printed Hello, Water Scientist!
+:::{.fragment .thirtyfourpt-font}
+**🎉 You just ran Python code!** The output is right below the block! See how it printed `Hello, Water Scientist!`?
 
 Note that strings are always surrounded by quotation marks.
 :::
