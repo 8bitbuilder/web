@@ -180,7 +180,7 @@ The checkpoints will also be highlighted in the body of the module. When you com
 The goal of this slide is to activate prior knowledge. What do students already know about computer science/Python? Importantly, our lessons assume no formal background.
 :::
 
-## 💻 Let’s Try Python Right Now!
+## 🎯 Print Statements
 <hr>
 
 ::: {.slide-corner}
@@ -189,11 +189,11 @@ The goal of this slide is to activate prior knowledge. What do students already 
 
 - Python will print text. In programming, we call text **strings**.
 
-:::{.fragment}
+<!-- :::{.fragment}
 :::{.ltblue-container .twentyeightpt-font}
 [🎯]{.big-emoji} **Checkpoint 1.a**: Print Statements
 :::
-:::
+::: -->
 
 :::{.fragment}
 
