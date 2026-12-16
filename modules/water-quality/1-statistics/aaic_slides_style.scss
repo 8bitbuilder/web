@@ -313,3 +313,16 @@ figcaption {
   display: flex;
   align-items: center;
 }
+
+// Checkpoint slides (any slide with a .slide-corner block; class added by big-emoji.lua):
+// light-blue band behind the title, with the page/letter markers inside it.
+.reveal .slides section.checkpoint-slide > h2 {
+  background-color: #f1f9f9;
+  border: 1px solid #dcdcdc;
+  border-radius: 5px;
+  padding: 0.2em 4.5em 0.2em 0.4em;   // right padding leaves room for the markers
+}
+.reveal .slides section.checkpoint-slide .slide-corner {
+  top: 0.35em;
+  right: 0.6em;
+}

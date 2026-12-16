@@ -17,6 +17,11 @@
 --   :::
 -- pins the markers to the upper-right corner of the slide. In PPTX they become
 -- real positioned shapes (true border + shadow, number on top of the 📄).
+-- A slide that has a .slide-corner block is treated as a checkpoint slide: its
+-- title gets the light-blue (.ltblue-container) band behind it. HTML: the
+-- heading gets .checkpoint-slide (styled in aaic_slides_style.scss). PPTX: the
+-- normal title is replaced by a drawn band shape holding the title text, since
+-- added shapes can only sit on top of the template's title, never behind it.
 
 local ORANGE   = "E8542E"
 local DARK     = "1F3A44"
@@ -33,6 +38,7 @@ local function run(text, opts)
   if opts.bold then table.insert(attrs, 'b="1"') end
   if opts.baseline then table.insert(attrs, string.format('baseline="%d"', opts.baseline)) end
   local inner = ""
+  if opts.scheme then inner = inner .. '<a:solidFill><a:schemeClr val="' .. opts.scheme .. '"/></a:solidFill>' end
   if opts.color then inner = inner .. '<a:solidFill><a:srgbClr val="' .. opts.color .. '"/></a:solidFill>' end
   if opts.highlight then inner = inner .. '<a:highlight><a:srgbClr val="' .. opts.highlight .. '"/></a:highlight>' end
   if opts.font then inner = inner .. '<a:latin typeface="' .. opts.font .. '"/>' end
@@ -96,6 +102,7 @@ end
 -- Slide size is 16:9 = 9144000 x 5143500 EMU (914400 EMU per inch).
 local EMU = 914400
 local SLIDE_W = 9144000
+local TITLE = { x = 457200, y = 182880, w = 8229600, h = 640080 }
 local shape_id = 900
 
 local function next_id()
@@ -103,7 +110,8 @@ local function next_id()
   return shape_id
 end
 
--- A text box at (x, y) of size (w, h) in EMU. opts: fill, border, shadow
+-- A text box at (x, y) of size (w, h) in EMU.
+-- opts: fill, border, border_w (EMU), shadow, align ("l"/"ctr"), inset (EMU)
 local function shape(name, x, y, w, h, runs, opts)
   local sppr = ""
   if opts.fill then
@@ -112,7 +120,7 @@ local function shape(name, x, y, w, h, runs, opts)
     sppr = sppr .. '<a:noFill/>'
   end
   if opts.border then
-    sppr = sppr .. '<a:ln w="25400"><a:solidFill><a:srgbClr val="' .. opts.border .. '"/></a:solidFill></a:ln>'
+    sppr = sppr .. '<a:ln w="' .. (opts.border_w or 25400) .. '"><a:solidFill><a:srgbClr val="' .. opts.border .. '"/></a:solidFill></a:ln>'
   end
   if opts.shadow then
     sppr = sppr .. '<a:effectLst><a:outerShdw blurRad="0" dist="38100" dir="2700000" algn="tl" rotWithShape="0">'
@@ -122,9 +130,10 @@ local function shape(name, x, y, w, h, runs, opts)
     '<p:sp><p:nvSpPr><p:cNvPr id="%d" name="%s"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr>'
     .. '<p:spPr><a:xfrm><a:off x="%d" y="%d"/><a:ext cx="%d" cy="%d"/></a:xfrm>'
     .. '<a:prstGeom prst="rect"><a:avLst/></a:prstGeom>%s</p:spPr>'
-    .. '<p:txBody><a:bodyPr wrap="none" lIns="0" tIns="0" rIns="0" bIns="0" anchor="ctr"><a:noAutofit/></a:bodyPr>'
-    .. '<a:lstStyle/><a:p><a:pPr algn="ctr"/>%s</a:p></p:txBody></p:sp>',
-    next_id(), name, math.floor(x), math.floor(y), math.floor(w), math.floor(h), sppr, runs)
+    .. '<p:txBody><a:bodyPr wrap="none" lIns="%d" tIns="0" rIns="0" bIns="0" anchor="ctr"><a:noAutofit/></a:bodyPr>'
+    .. '<a:lstStyle/><a:p><a:pPr algn="%s"/>%s</a:p></p:txBody></p:sp>',
+    next_id(), name, math.floor(x), math.floor(y), math.floor(w), math.floor(h), sppr,
+    math.floor(opts.inset or 0), opts.align or "ctr", runs)
 end
 
 local function find_class(div, class)
@@ -141,9 +150,9 @@ local function corner(div)
   if quarto.doc.is_format("html") then
     return div   -- positioned by .slide-corner in aaic_slides_style.scss
   elseif quarto.doc.is_format("pptx") then
-    local margin = 0.25 * EMU
-    local top    = 0.2 * EMU
-    local x      = SLIDE_W - margin   -- right edge; shapes are laid out right-to-left
+    -- Laid out right-to-left, vertically centred in the title band.
+    local x      = TITLE.x + TITLE.w - 0.12 * EMU
+    local top    = TITLE.y + (TITLE.h - 0.55 * EMU) / 2
     local xml    = ""
 
     local letter = find_class(div, "cp-letter")
@@ -173,8 +182,39 @@ local function corner(div)
   return div
 end
 
--- Corners first (they need the original spans), then the inline markers.
+-- Checkpoint slides: a level-2 heading whose slide contains a .slide-corner block.
+-- Title placeholder geometry from templates/aaic-slides-template.pptx (slide master).
+local function checkpoint_titles(doc)
+  local blocks = doc.blocks
+  for i, b in ipairs(blocks) do
+    if b.t == "Header" and b.level == 2 then
+      local has_corner = false
+      for j = i + 1, #blocks do
+        local nb = blocks[j]
+        if nb.t == "Header" and nb.level <= 2 then break end
+        if nb.t == "Div" and nb.classes:includes("slide-corner") then has_corner = true; break end
+      end
+      if has_corner then
+        if quarto.doc.is_format("html") then
+          b.classes:insert("checkpoint-slide")
+        elseif quarto.doc.is_format("pptx") then
+          local title = pandoc.utils.stringify(b.content)
+          b.content = {}   -- empty heading: new slide, no template title box
+          local band = shape("Checkpoint title", TITLE.x, TITLE.y, TITLE.w, TITLE.h,
+            run(title, { sz = 32, scheme = "tx2", font = "+mj-lt" }),
+            { fill = "F1F9F9", border = "DCDCDC", border_w = 12700, align = "l", inset = 0.12 * EMU })
+          blocks:insert(i + 1, pandoc.RawBlock("openxml", band))
+        end
+      end
+    end
+  end
+  return doc
+end
+
+-- Checkpoint titles and corners first (they need the original headings and
+-- spans), then the inline markers.
 return {
+  { Pandoc = checkpoint_titles },
   { Div = corner },
   { Span = Span },
 }
