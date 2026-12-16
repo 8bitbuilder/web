@@ -58,6 +58,8 @@ format:
         \setbeamercolor{palette quaternary}{bg=mycolor, fg=white}
         \setbeamertemplate{footline}{}
         \setbeamercolor{section title}{fg=white}
+filters:
+  - big-emoji.lua
 jupyter: python3
 execute:
   echo: true
@@ -67,11 +69,11 @@ execute:
 ---
 
 
-# Think about the water you drink. Where is it from? What do you know about it?
+# How can we use computational tools, summary statistics, and data visualizations to investigate water quality?
 
 ## Lesson Objective
 <hr>
-In this lesson, you will learn how to use the Python programming language to calculate summary statistics and investigate nitrates and nitrates in water samples.
+In this lesson, you will use the Python programming language to calculate summary statistics and investigate nitrates and nitrates in water samples.
 
 
 :::notes
@@ -81,11 +83,14 @@ This lesson briefly touches on mean, median, range, and standard deviation. It a
 :::{.gray-container .thirtyfourpt-font}
 **Materials Needed:**  
 - 💻 Your computer  
-- A web browser (Chrome, Firefox, or Safari)  
-- A calculator 
+- A web browser  
+- A calculator
+- (Optional) Group name tent
+- Handout
+- ✏️ Pencil 
 :::
 
-# Workshop Structure
+<!-- # Workshop Structure
 
 ## Workshop Structure
 <hr>
@@ -102,21 +107,37 @@ This lesson briefly touches on mean, median, range, and standard deviation. It a
 :::notes
 We suggest having the link available to students in the LMS or as a tinyURL. Appalachian can be difficult to spell!
 :::
-:::
+::: -->
 
-## Workshop Structure
+# Workbook Structure
+
+## Workbook Structure
 <hr>
 
 
 :::{sixtypt-font}
-**You move pages by clicking on this left-hand sidebar**
+**You change pages by clicking the dropdown toolbar**
 ::: 
 
-![](images/module-page-navigation.png)
+![](images/Dropdown_Toolbar.png)
 
 :::notes
 This is the left-hand sidebar and how students will access different pages in the interactive module. Just click!
 :::
+
+## Workbook Structure
+<hr>
+
+
+:::{sixtypt-font}
+**When students have a checkpoint to complete, a target will appear on that slide**
+::: 
+
+[🎯]{.big-emoji size="48"}
+
+The workbook page number and checkpoint letter will also be provided, like this:
+
+[3]{.page-num} [A]{.cp-letter}
 
 <!-- ## Workshop Structure
 <hr>
@@ -146,7 +167,7 @@ This is the left-hand sidebar and how students will access different pages in th
 The checkpoints will also be highlighted in the body of the module. When you come across one, that means there is something new to complete there!
 
 :::{.ltblue-container .twentyfourpt-font}
-🎯 **Checkpoint 2.a**: Role of Nitrogen
+[🎯]{.big-emoji} **Checkpoint 2.a**: Role of Nitrogen
 ::: -->
 
 # Let's Get Started! 🔬💧
@@ -170,7 +191,7 @@ The goal of this slide is to activate prior knowledge. What do students already 
 
 :::{.fragment}
 :::{.ltblue-container .thirtyfourpt-font}
-🎯 **Checkpoint 1.a**: Print Statements
+[🎯]{.big-emoji} **Checkpoint 1.a**: Print Statements
 :::
 :::
 
@@ -196,7 +217,7 @@ print("Hello, Water Scientist!")
 - Python will print text. In programming, we call text **strings**.
 
 :::{.ltblue-container .twentyfourpt-font}
-🎯 **Checkpoint 1.a**: Print Statements
+[🎯]{.big-emoji} **Checkpoint 1.a**: Print Statements
 :::
 
 ::: {.dkorange-container}
@@ -221,7 +242,7 @@ Note that strings are always surrounded by quotation marks.
 - Python can do math problems way faster than we can!
 
 :::{.ltblue-container .twentyfourpt-font}
-🎯 **Checkpoint 1.b**: Mathematical Operators
+[🎯]{.big-emoji} **Checkpoint 1.b**: Mathematical Operators
 :::
 
 :::{.dkorange-container}
@@ -242,7 +263,7 @@ Click the ▶️ Run Code button to run the blocks.
 - Python can do math problems way faster than we can!
 
 :::{.ltblue-container .twentyfourpt-font}
-🎯 **Checkpoint 1.b**: Mathematical Operators
+[🎯]{.big-emoji} **Checkpoint 1.b**: Mathematical Operators
 :::
 
 :::{.dkorange-container}
@@ -268,7 +289,7 @@ This is the one that doesn't render well.
 <hr>
 
 :::{.ltblue-container .twentyfourpt-font}
-🎯 **Checkpoint 1.b**: Mathematical Operators
+[🎯]{.big-emoji} **Checkpoint 1.b**: Mathematical Operators
 :::
 
 :::{.dkorange-container}
@@ -288,7 +309,7 @@ Click the ▶️ Run Code button to run the blocks.
 <hr>
 
 :::{.ltblue-container .twentyfourpt-font}
-🎯 **Checkpoint 1.b**: Mathematical Operators
+[🎯]{.big-emoji} **Checkpoint 1.b**: Mathematical Operators
 :::
 
 :::{.dkorange-container}
@@ -312,7 +333,7 @@ Click the ▶️ Run Code button to run the blocks.
 - You can combine strings and math!
 
 :::{.ltblue-container .twentyfourpt-font}
-🎯 **Checkpoint 1.d**: Print Statements with Math
+[🎯]{.big-emoji} **Checkpoint 1.d**: Print Statements with Math
 :::
 
 :::{.dkorange-container}
@@ -339,7 +360,7 @@ print("2 + 3 =", 2 + 3)
 - Your turn! Edit the code in the block.
 
 :::{.ltblue-container .twentyfourpt-font}
-🎯 **Checkpoint 1.e**: Edit the print statements!
+[🎯]{.big-emoji} **Checkpoint 1.e**: Edit the print statements!
 :::
 
 :::{.dkorange-container}
@@ -625,7 +646,7 @@ $\large 1, 1, 2, 5, 6$
 
 
 :::{.ltblue-container .twentyfourpt-font}
-🎯 **Checkpoint 4.a**: Calculations—Mean & Median
+[🎯]{.big-emoji} **Checkpoint 4.a**: Calculations—Mean & Median
 :::
 
 Find the mean and median of your team's lab data:  
@@ -668,7 +689,7 @@ print("Our sample data:", sample_data)
 In Python, we store multiple numbers in something called a **list**.
 
 :::{.ltblue-container .twentyfourpt-font}
-🎯 **Checkpoint 5.a**: Storing data as lists!
+[🎯]{.big-emoji} **Checkpoint 5.a**: Storing data as lists!
 :::
 
 :::{.dkorange-container}
@@ -691,7 +712,7 @@ print("My group's nitrite readings:", group_nitrite)
 <hr>
 
 :::{.ltblue-container .twentyfourpt-font}
-🎯 **Checkpoint 5.b**: Basic functions with lists.
+[🎯]{.big-emoji} **Checkpoint 5.b**: Basic functions with lists.
 :::
 
 #### len()
@@ -816,7 +837,7 @@ print("mean of sample data:", mean_sample)
 
 #### Mean: Your Turn!
 :::{.ltblue-container .twentyfourpt-font}
-🎯 **Checkpoint 6.a**: Calculating group mean nitrate.
+[🎯]{.big-emoji} **Checkpoint 6.a**: Calculating group mean nitrate.
 :::
 
 :::{.dkorange-container}
@@ -849,7 +870,7 @@ On average, do you think your water is safe in terms of nitrate and nitrite conc
 <hr>
 
 :::{.ltblue-container .twentyfourpt-font}
-🎯 **Checkpoint 6.b**: Import class data.
+[🎯]{.big-emoji} **Checkpoint 6.b**: Import class data.
 :::
 
 :::{.dkorange-container}
@@ -906,7 +927,7 @@ print("Nitrite values:", class_nitrite)
 <hr>
 
 :::{.ltblue-container .twentyfourpt-font}
-🎯 **Checkpoint 6.c**: Calculate means for class data.
+[🎯]{.big-emoji} **Checkpoint 6.c**: Calculate means for class data.
 :::
 
 :::{.dkorange-container}
@@ -928,7 +949,7 @@ mean_nitrite = (???)
 <hr>
 
 :::{.ltblue-container .twentyfourpt-font}
-🎯 **Checkpoint 6.c**: Calculate means for class data.
+[🎯]{.big-emoji} **Checkpoint 6.c**: Calculate means for class data.
 :::
 
 :::{.dkorange-container}
@@ -956,7 +977,7 @@ print(mean_nitrite)
 <hr>
 
 :::{.ltblue-container .twentyfourpt-font}
-🎯 **Checkpoint 6.d**: Calculate medians for class data.
+[🎯]{.big-emoji} **Checkpoint 6.d**: Calculate medians for class data.
 :::
 
 :::{.dkorange-container}
@@ -977,7 +998,7 @@ median_nitrite = median(???)
 <hr>
 
 :::{.ltblue-container .twentyfourpt-font}
-🎯 **Checkpoint 6.d**: Calculate medians for class data.
+[🎯]{.big-emoji} **Checkpoint 6.d**: Calculate medians for class data.
 :::
 
 :::{.dkorange-container}
@@ -1025,7 +1046,7 @@ max(sample_data) - min(sample_data)
 #### Range: Your Turn!
 
 :::{.ltblue-container .twentyfourpt-font}
-🎯 **Checkpoint 6.e**: Calculate ranges for class data.
+[🎯]{.big-emoji} **Checkpoint 6.e**: Calculate ranges for class data.
 :::
 :::{.dkorange-container}
 Replace `???` with the correct variable names to calculate the ranges of the data.
@@ -1044,7 +1065,7 @@ nitrite_range = max(???) - min(???)
 #### Range: Your Turn!
 
 :::{.ltblue-container .twentyfourpt-font}
-🎯 **Checkpoint 6.e**: Calculate ranges for class data.
+[🎯]{.big-emoji} **Checkpoint 6.e**: Calculate ranges for class data.
 :::
 :::{.dkorange-container}
 Replace `???` with the correct variable names to calculate the ranges of the data.
@@ -1082,7 +1103,7 @@ stdev(sample_data)
 #### Standard Deviation: Your Turn!
 
 :::{.ltblue-container .twentyfourpt-font}
-🎯 **Checkpoint 6.f**: Calculate standard deviations for class data.
+[🎯]{.big-emoji} **Checkpoint 6.f**: Calculate standard deviations for class data.
 :::
 :::{.dkorange-container}
 Replace `???` with the correct variable names to calculate the standard deviations of the data.
@@ -1101,7 +1122,7 @@ nitrate_stdev = stdev(???)
 #### Standard Deviation: Your Turn!
 
 :::{.ltblue-container .twentyfourpt-font}
-🎯 **Checkpoint 6.f**: Calculate standard deviations for class data.
+[🎯]{.big-emoji} **Checkpoint 6.f**: Calculate standard deviations for class data.
 :::
 :::{.dkorange-container}
 Replace `???` with the correct variable names to calculate the standard deviations of the data.
@@ -1141,7 +1162,7 @@ A boxplot is built from **five numbers**:
 <hr>
 
 :::{.ltblue-container .twentyfourpt-font}
-🎯 **Checkpoint 7.a**: Create Boxplots by Hand
+[🎯]{.big-emoji} **Checkpoint 7.a**: Create Boxplots by Hand
 :::
 
 Before we let Python draw boxplots for us, your group will build one by hand using the sticky notes from the Nitrates Lab.
@@ -1234,7 +1255,7 @@ Next Page 👉
 Whew! That was a lot of work. Wouldn't it be great if Python could do it for us? Good news. It can! But first, let's re-import our data on this page.  
 
 :::{.ltblue-container .twentyfourpt-font}
-🎯 **Checkpoint 8.a**: Import Class Data.
+[🎯]{.big-emoji} **Checkpoint 8.a**: Import Class Data.
 :::
 
 :::{.dkorange-container}
@@ -1257,7 +1278,7 @@ class_nitrate, class_nitrite = load_class_data(csv_url)
 <hr>
 
 :::{.ltblue-container .twentyfourpt-font}
-🎯 **Checkpoint 8.b**: Create a boxplot for the class nitrate data.
+[🎯]{.big-emoji} **Checkpoint 8.b**: Create a boxplot for the class nitrate data.
 :::
 
 :::{.dkorange-container}
@@ -1283,7 +1304,7 @@ plt.show()
 <hr>
 
 :::{.ltblue-container .twentyfourpt-font}
-🎯 **Checkpoint 8.b**: Create a boxplot for the class nitrate data.
+[🎯]{.big-emoji} **Checkpoint 8.b**: Create a boxplot for the class nitrate data.
 :::
 
 :::{.dkorange-container}
@@ -1332,7 +1353,7 @@ plt.show()
 Now, let's create a boxplot for the class nitrite data.
 
 :::{.ltblue-container .twentyfourpt-font}
-🎯 **Checkpoint 8.c**: Create a boxplot for the class nitrite data.
+[🎯]{.big-emoji} **Checkpoint 8.c**: Create a boxplot for the class nitrite data.
 :::
 
 :::{.dkorange-container}
@@ -1356,7 +1377,7 @@ plt.show()
 Now, let's create a boxplot for the class nitrite data.
 
 :::{.ltblue-container .twentyfourpt-font}
-🎯 **Checkpoint 8.c**: Create a boxplot for the class nitrite data.
+[🎯]{.big-emoji} **Checkpoint 8.c**: Create a boxplot for the class nitrite data.
 :::
 
 :::{.dkorange-container}
