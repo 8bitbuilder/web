@@ -114,7 +114,7 @@ We suggest having the link available to students in the LMS or as a tinyURL. App
 <hr>
 
 
-:::{.sixtypt-font}
+:::{.fourtyeightpt-font}
 **In the student workbook, pages can be changed by clicking the dropdown toolbar.**
 ::: 
 
@@ -127,7 +127,7 @@ This is the left-hand sidebar and how students will access different pages in th
 ## Workbook Structure
 <hr>
 
-:::{.sixtypt-font}
+:::{.fourtyeightpt-font}
 **When a slide has a corresponding checkpoint for students to complete, a workbook page number and checkpoint letter will be provided, like this:**
 ::: 
 
@@ -187,7 +187,9 @@ The goal of this slide is to activate prior knowledge. What do students already 
 [1]{.page-num} [A]{.cp-letter}
 :::
 
+::: {.fourtyeightpt-font}
 - Python will print text. In programming, we call text **strings**.
+:::
 
 <!-- :::{.fragment}
 :::{.ltblue-container .twentyeightpt-font}
@@ -197,7 +199,7 @@ The goal of this slide is to activate prior knowledge. What do students already 
 
 :::{.fragment}
 
-::: {.dkorange-container}
+::: {.dkorange-container .twentyeightpt-font}
 Click the ▶️ Run Code button to run the block.
 :::
 
