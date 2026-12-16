@@ -594,65 +594,6 @@ Read the procedure on your lab sheet. Make sure everyone in your group understan
 :::
 ::::
 
-# Intro to Statistics
-
-## What is Statistics?
-<hr>
-
-:::{.fourtyeightpt-font}
-- How can we make sense of the data we just collected during the nitrates lab?  
-    - We can use statistics!  
-- What do you know about statistics?
-:::
-
-
-## Measures of Center
-<hr>
-
-:::{.thirtyfourpt-font}
-We use **measures of center** to find the central value of a group of numbers.
-
-
-:::{.ltorange-container .center}
-**Sample Dataset:**
- 1, 2, 6, 5, 1
-:::
-:::
-
-### Mean
-
-:::{.thirtyfourpt-font}
-The *mean* is often called the "average".
-
-:::{.ltorange-container .center}    
-$\Large \frac{1 + 2 + 6 + 5 + 1}{5} = 3$
-::: 
-The mean value of this sample dataset is **3**.
-:::
-
-## Measures of Center
-<hr>
-:::{.thirtyfourpt-font}
-We use **measures of center** to find the central value of a group of numbers.
-
-
-:::{.ltorange-container .center}
-**Sample Dataset:**
- 1, 2, 6, 5, 1
-:::
-:::
-
-### Median
-
-:::{.thirtyfourpt-font}
-The *median* is a different kind of measure of center.
-
-:::{.ltorange-container}
-$\large 1, 1, 2, 5, 6$  
-![](images/vertical-arrow-torch.png){width="15%"}
-:::
-:::
-
 # 🐍 Python: Lists!
 
 ## 🎯 Python: Data as Lists!
@@ -757,6 +698,65 @@ if max_nitrate <= ??:
 else:
     print("✗ Nitrate concentration is outside the safe range!")
 ```
+# Intro to Statistics
+
+## What is Statistics?
+<hr>
+
+:::{.fourtyeightpt-font}
+- How can we make sense of the data we just collected during the nitrates lab?  
+    - We can use statistics!  
+- What do you know about statistics?
+:::
+
+
+## Measures of Center
+<hr>
+
+:::{.thirtyfourpt-font}
+We use **measures of center** to find the central value of a group of numbers.
+
+
+:::{.ltorange-container .center}
+**Sample Dataset:**
+ 1, 2, 6, 5, 1
+:::
+:::
+
+### Mean
+
+:::{.thirtyfourpt-font}
+The *mean* is often called the "average".
+
+:::{.ltorange-container .center}    
+$\Large \frac{1 + 2 + 6 + 5 + 1}{5} = 3$
+::: 
+The mean value of this sample dataset is **3**.
+:::
+
+## Measures of Center
+<hr>
+:::{.thirtyfourpt-font}
+We use **measures of center** to find the central value of a group of numbers.
+
+
+:::{.ltorange-container .center}
+**Sample Dataset:**
+ 1, 2, 6, 5, 1
+:::
+:::
+
+### Median
+
+:::{.thirtyfourpt-font}
+The *median* is a different kind of measure of center.
+
+:::{.ltorange-container}
+$\large 1, 1, 2, 5, 6$  
+![](images/vertical-arrow-torch.png){width="15%"}
+:::
+:::
+
 
 # Importing Class Data
 
@@ -955,12 +955,15 @@ print(median_nitrite)
 
 ## Python: Measures of Spread
 <hr>
+
+:::{.thirtyfourpt-font}
 - Spread is a second type of statistical measure.
 - Like it sounds, it tells us how spread out our data are.
+:::
 
-#### Range
+### Range
 
-:::{.ltorange-container}
+:::{.ltorange-container .thirtyfourpt-font}
 **max()** - **min()**
 :::
 
@@ -971,18 +974,16 @@ sample_data = [1, 2, 6, 5, 1]
 max(sample_data) - min(sample_data)
 ```
 
-## 💻 Class Data: Range
+## 🎯 Class Data: Range
 <hr>
 
-#### Range: Your Turn!
-
-:::{.ltblue-container .twentyeightpt-font}
-[🎯]{.big-emoji} **Checkpoint 6.e**: Calculate ranges for class data.
+::: {.slide-corner}
+[4]{.page-num} [D]{.cp-letter}
 :::
-:::{.dkorange-container}
-Replace `???` with the correct variable names to calculate the ranges of the data.
 
-Click the ▶️ Run Code button to run the block.
+:::{.dkorange-container .twentyeightpt-font}
+- Replace `???` with the correct variable names to calculate the ranges of the data.  
+- Click the ▶️ Run Code button to run the block.  
 :::
 
 ```python
@@ -990,18 +991,16 @@ nitrate_range = max(???) - min(???)
 nitrite_range = max(???) - min(???)
 ```
 
-## 💻 Class Data: Range
+## 🎯 Class Data: Range
 <hr>
 
-#### Range: Your Turn!
-
-:::{.ltblue-container .twentyeightpt-font}
-[🎯]{.big-emoji} **Checkpoint 6.e**: Calculate ranges for class data.
+::: {.slide-corner}
+[4]{.page-num} [D]{.cp-letter}
 :::
-:::{.dkorange-container}
-Replace `???` with the correct variable names to calculate the ranges of the data.
 
-Click the ▶️ Run Code button to run the block.
+:::{.dkorange-container .twentyeightpt-font}
+- Replace `???` with the correct variable names to calculate the ranges of the data.  
+- Click the ▶️ Run Code button to run the block.  
 :::
 
 ```{python}
@@ -1010,16 +1009,17 @@ nitrite_range = max(class_nitrite) - min(class_nitrite)
 
 print(nitrate_range)
 print(nitrite_range)
-
 ```
+
 **Your answers will differ. This is example data.**
 
-## Class Data: Standard Deviation
+## Standard Deviation
 <hr>
 
-#### Standard Deviation
+:::{.thirtyfourpt-font}
 - The standard deviation is another measure of spread.
 - It tell us the average distance the data in the dataset is from the mean.
+:::
 
 ```{python}
 # Same sample dataset
@@ -1028,18 +1028,16 @@ sample_data = [1, 2, 6, 5, 1]
 stdev(sample_data)
 ```
 
-## 💻 Class Data: Standard Deviation
+## 🎯 CD: Standard Deviation
 <hr>
 
-#### Standard Deviation: Your Turn!
-
-:::{.ltblue-container .twentyeightpt-font}
-[🎯]{.big-emoji} **Checkpoint 6.f**: Calculate standard deviations for class data.
+::: {.slide-corner}
+[4]{.page-num} [E]{.cp-letter}
 :::
-:::{.dkorange-container}
-Replace `???` with the correct variable names to calculate the standard deviations of the data.
 
-Click the ▶️ Run Code button to run the block.
+:::{.dkorange-container .twentyeightpt-font}
+- Replace `???` with the correct variable names to calculate the standard deviations of the data.  
+- Click the ▶️ Run Code button to run the block.  
 :::
 
 ```python
@@ -1047,18 +1045,16 @@ nitrite_stdev = stdev(???)
 nitrate_stdev = stdev(???)
 ```
 
-## 💻 Class Data: Standard Deviation
+## 🎯 CD: Standard Deviation
 <hr>
 
-#### Standard Deviation: Your Turn!
-
-:::{.ltblue-container .twentyeightpt-font}
-[🎯]{.big-emoji} **Checkpoint 6.f**: Calculate standard deviations for class data.
+::: {.slide-corner}
+[4]{.page-num} [E]{.cp-letter}
 :::
-:::{.dkorange-container}
-Replace `???` with the correct variable names to calculate the standard deviations of the data.
 
-Click the ▶️ Run Code button to run the block.
+:::{.dkorange-container .twentyeightpt-font}
+- Replace `???` with the correct variable names to calculate the standard deviations of the data.  
+- Click the ▶️ Run Code button to run the block.  
 :::
 
 ```{python}
@@ -1073,13 +1069,16 @@ print(nitrite_stdev)
 
 
 
-# 📦 Boxplots by Hand (Optional)
+# Boxplots by Hand (Optional) {.optional-section}
 
 ## 🤔 What Is a Boxplot?
 <hr>
+
+::: {.thirtyfourpt-font}
 A **boxplot** (sometimes called a *box-and-whisker plot*) is a picture of how data is spread out. To draw one, we put the data in order and split it into four groups with the same number of values in each. These groups are called **quartiles**.
 
 A boxplot is built from **five numbers**:
+:::
 
 | Number | What it means |
 |:--|:--|
@@ -1089,16 +1088,18 @@ A boxplot is built from **five numbers**:
 | **Quartile 3 (Q3)** | the middle of the upper half |
 | **Maximum** | the largest value |
 
-## 📦 Boxplots by Hand (Optional)
+## Boxplots by Hand (Optional) {.small-title}
 <hr>
 
-:::{.ltblue-container .twentyeightpt-font}
-[🎯]{.big-emoji} **Checkpoint 7.a**: Create Boxplots by Hand
+::: {.slide-corner}
+[5]{.page-num} [A]{.cp-letter}
 :::
 
+::: {.thirtyfourpt-font}
 Before we let Python draw boxplots for us, your group will build one by hand using the sticky notes from the Nitrates Lab.
+:::
 
-:::{.gray-container}
+:::{.gray-container .twentyfourpt-font style="border: 1px solid #c8c8c8;"}
 **Materials:**
 
 - 🗒️ Your group's full set of nitrate sticky notes, one from every water sample in the class
@@ -1106,29 +1107,29 @@ Before we let Python draw boxplots for us, your group will build one by hand usi
 - 🖊️ 1 poster marker per group
 :::
 
-:::{.dkorange-container}
+:::{.dkorange-container .twentyfourpt-font style="font-weight: 400;"}
 **Data Recorder (Sticky Notes):** Grab the sticky notes from the Nitrates Lab. Sort them by color and give each group the color that matches its name tent. Now every group has one sticky note for **every** water sample tested by the class.
 :::
 
-## 📦 Step 1: Put the Data in Order
+## Step 1: Put the Data in Order
 <hr>
 Line up your nitrate sticky notes on the table from **least to greatest**.
 
 ![](images/ordered_nitrate_stickies.png){fig-alt="Seven pink sticky notes in a row, in order: 1.0, 1.5, 2.0, 3.5, 5.0, 10.0, 20.0."}
 
-## 📦 Step 2: Find the Median
+## Step 2: Find the Median
 <hr>
 The median is the middle sticky note. If you have an even number of notes, the median is halfway between the two middle notes.
 
 ![](images/ordered_nitrate_stickies_median.png){width="60%" fig-alt="The same seven sticky notes with the middle note, 3.5, marked as the median."}
 
-## 📦 Step 3: Draw the Median Line
+## Step 3: Draw the Median Line
 <hr>
 On your grid paper, draw a short **vertical** line above the median on the nitrate axis. This line will be the middle of your box.
 
 ![](images/boxplot_nitrate_medianline.png){fig-alt="A nitrate axis from 0 to 50 ppm with a short vertical line drawn above 3.5."}
 
-## 📦 Step 4: Find the Quartiles
+## Step 4: Find the Quartiles
 <hr>
 Split your sticky notes into a **lower half** and an **upper half**. If you have an odd number of notes, put the median note in **both** halves.
 
@@ -1136,7 +1137,7 @@ Split your sticky notes into a **lower half** and an **upper half**. If you have
 
 ![](images/ordered_nitrate_stickies_q1.png){fig-alt="The lower half of the sticky notes (1.0, 1.5, 2.0, 3.5) is highlighted. Quartile 1 is 1.75, halfway between 1.5 and 2.0."}
 
-## 📦 Step 4: Find the Quartiles
+## Step 4: Find the Quartiles
 <hr>
 Split your sticky notes into a **lower half** and an **upper half**. If you have an odd number of notes, put the median note in **both** halves.
 
@@ -1144,55 +1145,47 @@ Split your sticky notes into a **lower half** and an **upper half**. If you have
 
 ![](images/ordered_nitrate_stickies_q3.png){fig-alt="The upper half of the sticky notes (3.5, 5.0, 10.0, 20.0) is highlighted, with Quartile 3 marked in its middle."}
 
-## 📦 Step 5: Draw the Quartile Lines
+## Step 5: Draw the Quartile Lines
 <hr>
 Draw a vertical line above **Q1** and another above **Q3**, the same height as your median line.
 
 ![](images/boxplot_nitrate_quartiles.png){fig-alt="The nitrate axis now has three vertical lines: Q1, the median, and Q3."}
 
-## 📦 Step 6: Draw the Box
+## Step 6: Draw the Box
 <hr>
 Connect the tops of the Q1 and Q3 lines with a horizontal line. Then connect the bottoms the same way. You now have a box with the median line inside it.
 
 ![](images/boxplot_nitrate_box.png){fig-alt="A box drawn from Q1 to Q3 with the median line inside."}
 
-## 📦 Step 7: Draw the Whiskers
+## Step 7: Draw the Whiskers
 <hr>
 From the middle of the box's left side, draw a horizontal line out to the **minimum** value. From the right side, draw one out to the **maximum** value. Add a short vertical tick at the end of each line. These are the **whiskers**.
 
 ![](images/boxplot_nitrate_whiskers.png){fig-alt="The finished nitrate boxplot: a box from about 1.75 to about 7.5 ppm, with whiskers reaching from 1.0 to 20.0 ppm."}
 
-## 👀 Looking Forward
+## ➡️ Up Next
 <hr>
 
-:::{.fourtyeightpt-font}
-- Is the box closer to the left or the right?
-- Is one whisker much longer than the other?
-- What do you think that means?
-:::
-
+::: {.fourtyeightpt-font}
 Next, we'll have Python draw boxplots of the class data so you can compare them with yours.
-
-<!-- ##  💻 Boxplots & Outliers
-<hr>
-Next Page 👉  
-![](images/sidebar_boxplots_outliers.png){width="40%"} -->
-
+:::
 
 # Boxplots & Outliers
 
-## 💻 Class Data
+## 🎯 Re-Import Class Data
 <hr>
-Whew! That was a lot of work. Wouldn't it be great if Python could do it for us? Good news. It can! But first, let's re-import our data on this page.  
 
-:::{.ltblue-container .twentyeightpt-font}
-[🎯]{.big-emoji} **Checkpoint 8.a**: Import Class Data.
+::: {.slide-corner}
+[6]{.page-num} [A]{.cp-letter}
 :::
 
-:::{.dkorange-container}
-Once more, replace the placeholder (Line 4) with CSV URL from your teacher. Be sure the keep the quotation marks! This will pull the class nitrate and nitrite data from the CSV file so you can use it later down the page.
+::: {.thirtyfourpt-font}
+Constructing boxplots by hand can be a lot of work. Wouldn't it be great if Python could do it for us? Good news. It can! But first, let's re-import our data on this page.  
+:::
 
-Click the ▶️ Run Code button to run the block.
+:::{.dkorange-container .twentyeightpt-font}
+- Once more, replace the placeholder (Line 4) with CSV URL from your teacher. Be sure the keep the quotation marks!  
+- Click the ▶️ Run Code button to run the block.  
 :::
 
 ```python
@@ -1205,18 +1198,16 @@ class_nitrate, class_nitrite = load_class_data(csv_url)
 ```
 
 
-## 💻 Class Data: Boxplots
+## 🎯 Class Data: Boxplots
 <hr>
 
-:::{.ltblue-container .twentyeightpt-font}
-[🎯]{.big-emoji} **Checkpoint 8.b**: Create a boxplot for the class nitrate data.
+::: {.slide-corner}
+[6]{.page-num} [B]{.cp-letter}
 :::
 
-:::{.dkorange-container}
-Click the ▶️ Run Code button to run the block and create a boxplot for the class nitrate data.
+:::{.dkorange-container .twentyeightpt-font}
+Click the ▶️ Run Code button to run the block and create a boxplot for the `class_nitrate` data.
 :::
-
-
 
 ```python
 import matplotlib.pyplot as plt
@@ -1231,15 +1222,15 @@ plt.grid(True, alpha=0.3, axis='y')
 plt.show()
 ```
 
-## 💻 Class Data: Boxplots
+## 🎯 Class Data: Boxplots
 <hr>
 
-:::{.ltblue-container .twentyeightpt-font}
-[🎯]{.big-emoji} **Checkpoint 8.b**: Create a boxplot for the class nitrate data.
+::: {.slide-corner}
+[6]{.page-num} [B]{.cp-letter}
 :::
 
-:::{.dkorange-container}
-Click the ▶️ Run Code button to run the block and create a boxplot for the class nitrate data.
+:::{.dkorange-container .twentyeightpt-font}
+Click the ▶️ Run Code button to run the block and create a boxplot for the `class_nitrate` data.
 :::
 
 :::{.columns}
@@ -1278,17 +1269,15 @@ plt.show()
 :::
 :::
 
-## 💻 Class Data: Boxplots
+## 🎯 Class Data: Boxplots
 <hr>
 
-Now, let's create a boxplot for the class nitrite data.
-
-:::{.ltblue-container .twentyeightpt-font}
-[🎯]{.big-emoji} **Checkpoint 8.c**: Create a boxplot for the class nitrite data.
+::: {.slide-corner}
+[6]{.page-num} [C]{.cp-letter}
 :::
 
-:::{.dkorange-container}
-Click the ▶️ Run Code button to run the block and create a boxplot for the class nitrite data.
+:::{.dkorange-container .twentyeightpt-font}
+Click the ▶️ Run Code button to run the block and create a boxplot for the `class_nitrite` data.
 :::
 
 ```python
@@ -1302,17 +1291,15 @@ plt.grid(True, alpha=0.3, axis='y')
 plt.show()
 ```
 
-## 💻 Class Data: Boxplots
+## 🎯 Class Data: Boxplots
 <hr>
 
-Now, let's create a boxplot for the class nitrite data.
-
-:::{.ltblue-container .twentyeightpt-font}
-[🎯]{.big-emoji} **Checkpoint 8.c**: Create a boxplot for the class nitrite data.
+::: {.slide-corner}
+[6]{.page-num} [C]{.cp-letter}
 :::
 
-:::{.dkorange-container}
-Click the ▶️ Run Code button to run the block and create a boxplot for the class nitrite data.
+:::{.dkorange-container .twentyeightpt-font}
+Click the ▶️ Run Code button to run the block and create a boxplot for the `class_nitrite` data.
 :::
 
 :::{.columns}
@@ -1345,6 +1332,15 @@ plt.subplots_adjust(bottom=0.3)
 plt.show()
 ```
 :::
+:::
+
+## 👀 Looking Forward
+<hr>
+
+:::{.fourtyeightpt-font}
+- Is the median line closer to the left or the right of the box?
+- Is one whisker much longer than the other?
+- What do you think that means?
 :::
 
 <!-- ## Outliers

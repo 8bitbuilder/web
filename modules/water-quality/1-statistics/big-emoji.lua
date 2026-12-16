@@ -211,9 +211,40 @@ local function checkpoint_titles(doc)
   return doc
 end
 
+-- Optional sections: "# Title {.optional-section}" gives that section's divider
+-- slide and every slide after it, up to the next "#" heading, a warm ivory
+-- background (revealjs data-background-color). Override the colour with
+-- {.optional-section bg="#rrggbb"}. PPTX backgrounds come from the template
+-- and cannot be set per slide from Markdown, so PPTX is left unchanged.
+local OPTIONAL_BG = "#FBF7EC"
+
+local function optional_sections(doc)
+  if not quarto.doc.is_format("html") then return nil end
+  local bg = nil
+  for _, b in ipairs(doc.blocks) do
+    if b.t == "Header" and b.level == 1 then
+      if b.classes:includes("optional-section") then
+        bg = b.attributes["bg"] or OPTIONAL_BG
+        b.attributes["bg"] = nil
+      else
+        bg = nil
+      end
+    end
+    if bg and b.t == "Header" and b.level <= 2 and not b.attributes["background-color"] then
+      b.attributes["background-color"] = bg
+      b.classes:insert("optional-bg")   -- lets CSS blend white images into the ivory
+      -- reveal draws data-background on a separate layer, so give the slide
+      -- itself the colour too; images blend (multiply) against this.
+      b.attributes["style"] = "background-color: " .. bg .. ";"
+    end
+  end
+  return doc
+end
+
 -- Checkpoint titles and corners first (they need the original headings and
 -- spans), then the inline markers.
 return {
+  { Pandoc = optional_sections },
   { Pandoc = checkpoint_titles },
   { Div = corner },
   { Span = Span },

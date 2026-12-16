@@ -1,7 +1,7 @@
 ---
 title: "Boxplots Activity (Optional)"
 crossref:
-  lst-title: "🎯 Checkpoint 7."
+  lst-title: "🎯 Checkpoint 5."
   lst-labels: alpha a
 format: live-html
 body-classes: gray-sides wb-page
@@ -12,7 +12,7 @@ body-classes: gray-sides wb-page
 :::{.ltblue-container}
 **Checkpoints on this Page:**
 
-- [**Checkpoint 7.a:** Create Boxplots by Hand](#lst-manualboxplots)
+- [**Checkpoint 5.a:** Create Boxplots by Hand](#lst-manualboxplots)
 :::
 
 ::: {.wb-lead}
@@ -108,8 +108,3 @@ With your group, follow the steps below to build a boxplot of the class nitrate 
     ![](images/boxplot_nitrate_whiskers.png){fig-alt="The finished nitrate boxplot: a box from about 1.75 to about 7.5 ppm, with whiskers reaching from 1.0 to 20.0 ppm."}
 :::
 
-## 👀 Looking Forward
-
-::: {.wb-finish}
-🎉 **Nice work!** Look at your boxplot. Is the box closer to the left or the right? Is one whisker much longer than the other? What do you think that means? Next, we'll have Python draw boxplots of the class data so you can compare them with yours.
-:::

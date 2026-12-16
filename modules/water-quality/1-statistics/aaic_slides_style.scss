@@ -352,3 +352,15 @@ figcaption {
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
   background: #fff;
 }
+
+// Optional sections (# Title {.optional-section}, ivory background set by big-emoji.lua).
+// reveal.js recolours headings on slides with a custom light background; keep the deck's blue.
+.reveal .slides section.has-light-background h1,
+.reveal .slides section.has-light-background h2,
+.reveal .slides section.has-light-background h3 {
+  color: #006C93;
+}
+// White image backgrounds take on the slide's ivory (multiply: white -> background colour)
+.reveal .slides section.optional-bg img {
+  mix-blend-mode: multiply;
+}
