@@ -73,21 +73,20 @@ execute:
 
 ## Lesson Objective
 <hr>
-In this lesson, you will use the Python programming language to calculate summary statistics and investigate nitrates and nitrates in water samples.
-
-
-:::notes
-This lesson briefly touches on mean, median, range, and standard deviation. It assumes that students have seen these basic statistical concepts in the past and focuses on recalling them and using them in Python.
-:::
+In this lesson, you will use the Python programming language to calculate summary statistics and investigate nitrates and nitrites in water samples.
 
 :::{.gray-container .thirtyfourpt-font}
 **Materials Needed:**  
 - 💻 Your computer  
 - A web browser  
-- A calculator
-- (Optional) Group name tent
-- Handout
-- ✏️ Pencil 
+- A calculator (computer version is fine) 
+- (Optional) Group name tent  
+- Handout  
+- ✏️ Pencil  
+:::
+
+:::notes
+This lesson briefly touches on mean, median, range, and standard deviation. It assumes that students have seen these basic statistical concepts in the past and focuses on recalling them and using them in Python.
 :::
 
 <!-- # Workshop Structure
@@ -116,7 +115,7 @@ We suggest having the link available to students in the LMS or as a tinyURL. App
 
 
 :::{sixtypt-font}
-**You change pages by clicking the dropdown toolbar**
+**In the student workbook, you can change pages by clicking the dropdown toolbar.**
 ::: 
 
 ![](images/Dropdown_Toolbar.png)
@@ -130,12 +129,8 @@ This is the left-hand sidebar and how students will access different pages in th
 
 
 :::{sixtypt-font}
-**When students have a checkpoint to complete, a target will appear on that slide**
+**When students have a checkpoint to complete, a workbook page number and checkpoint letter will be provided, like this:**
 ::: 
-
-[🎯]{.big-emoji size="48"}
-
-The workbook page number and checkpoint letter will also be provided, like this:
 
 [3]{.page-num} [A]{.cp-letter}
 

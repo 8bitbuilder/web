@@ -58,7 +58,7 @@ local function page_num(el)
       pandoc.Span(n, { class = "page-num-n" }),
     }, { class = "page-num", title = "Workbook page " .. n })
   elseif quarto.doc.is_format("pptx") then
-    local pt = size_of(el, 40)
+    local pt = size_of(el, 50)
     return pandoc.RawInline("openxml",
       run("📄", { sz = pt }) ..
       run(n, { sz = pt * 0.6, bold = true, color = DARK, font = PIXEL, baseline = 30000 }))
@@ -71,7 +71,7 @@ local function cp_letter(el)
   if quarto.doc.is_format("html") then
     return pandoc.Span(letter, { class = "cp-letter" })
   elseif quarto.doc.is_format("pptx") then
-    local pt = size_of(el, 24)
+    local pt = size_of(el, 30)
     return pandoc.RawInline("openxml",
       run(" " .. letter .. " ", { sz = pt, bold = true, color = "FFFFFF", highlight = ORANGE, font = PIXEL }))
   end
