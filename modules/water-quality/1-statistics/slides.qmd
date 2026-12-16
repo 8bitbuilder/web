@@ -214,6 +214,11 @@ print("Hello, Water Scientist!")
 
 ## 💻 Let’s Try Python Right Now!
 <hr>
+
+::: {.slide-corner}
+[1]{.page-num} [A]{.cp-letter}
+:::
+
 - Python will print text. In programming, we call text **strings**.
 
 :::{.ltblue-container .twentyeightpt-font}
@@ -239,6 +244,11 @@ Note that strings are always surrounded by quotation marks.
 
 ## 💻 Python Does Math!
 <hr>
+
+::: {.slide-corner}
+[1]{.page-num} [A]{.cp-letter}
+:::
+
 - Python can do math problems way faster than we can!
 
 :::{.ltblue-container .twentyeightpt-font}
@@ -260,6 +270,11 @@ Click the ▶️ Run Code button to run the blocks.
 
 ## 💻 Python Does Math!
 <hr>
+
+::: {.slide-corner}
+[1]{.page-num} [B]{.cp-letter}
+:::
+
 - Python can do math problems way faster than we can!
 
 :::{.ltblue-container .twentyeightpt-font}
@@ -288,6 +303,10 @@ This is the one that doesn't render well.
 ## 💻 Python Does Math!
 <hr>
 
+::: {.slide-corner}
+[1]{.page-num} [B]{.cp-letter}
+:::
+
 :::{.ltblue-container .twentyeightpt-font}
 [🎯]{.big-emoji} **Checkpoint 1.b**: Mathematical Operators
 :::
@@ -307,6 +326,10 @@ Click the ▶️ Run Code button to run the blocks.
 
 ## 💻 Python Does Math!
 <hr>
+
+::: {.slide-corner}
+[1]{.page-num} [B]{.cp-letter}
+:::
 
 :::{.ltblue-container .twentyeightpt-font}
 [🎯]{.big-emoji} **Checkpoint 1.b**: Mathematical Operators
