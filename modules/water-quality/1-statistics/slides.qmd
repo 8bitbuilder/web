@@ -79,7 +79,7 @@ In this lesson, you will use the Python programming language to calculate summar
 **Materials Needed:**  
 - 💻 Your computer  
 - A web browser  
-- A calculator (computer version is fine) 
+- A calculator (computer version is fine)  
 - (Optional) Group name tent  
 - Handout  
 - ✏️ Pencil  
@@ -115,10 +115,10 @@ We suggest having the link available to students in the LMS or as a tinyURL. App
 
 
 :::{sixtypt-font}
-**In the student workbook, you can change pages by clicking the dropdown toolbar.**
+**In the student workbook, pages can be changed by clicking the dropdown toolbar.**
 ::: 
 
-![](images/Dropdown_Toolbar.png)
+![](images/Dropdown_Toolbar.png){width="60%" fig-alt="Image of dropdown toolbar on left side of student workbooks"}
 
 :::notes
 This is the left-hand sidebar and how students will access different pages in the interactive module. Just click!
@@ -129,7 +129,7 @@ This is the left-hand sidebar and how students will access different pages in th
 
 
 :::{sixtypt-font}
-**When students have a checkpoint to complete, a workbook page number and checkpoint letter will be provided, like this:**
+**When a slide has a corresponding checkpoint for students to complete, a workbook page number and checkpoint letter will be provided, like this:**
 ::: 
 
 [3]{.page-num} [A]{.cp-letter}
@@ -182,6 +182,11 @@ The goal of this slide is to activate prior knowledge. What do students already 
 
 ## 💻 Let’s Try Python Right Now!
 <hr>
+
+::: {.slide-corner}
+[1]{.page-num} [A]{.cp-letter}
+:::
+
 - Python will print text. In programming, we call text **strings**.
 
 :::{.fragment}

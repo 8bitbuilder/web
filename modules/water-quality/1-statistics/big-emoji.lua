@@ -11,6 +11,12 @@
 --   orange highlight behind white text, and the page number is drawn as a
 --   superscript right after the 📄 icon. Sizes are in points (size="...").
 -- Other formats (e.g. beamer PDF): the plain text is kept.
+--
+--   ::: {.slide-corner}
+--   [3]{.page-num} [A]{.cp-letter}
+--   :::
+-- pins the markers to the upper-right corner of the slide. In PPTX they become
+-- real positioned shapes (true border + shadow, number on top of the 📄).
 
 local ORANGE   = "E8542E"
 local DARK     = "1F3A44"
@@ -78,9 +84,97 @@ local function cp_letter(el)
   return pandoc.Inlines({ pandoc.Str(letter) })
 end
 
-function Span(el)
+local function Span(el)
   if el.classes:includes("big-emoji") then return big_emoji(el) end
   if el.classes:includes("page-num") then return page_num(el) end
   if el.classes:includes("cp-letter") then return cp_letter(el) end
   return nil
 end
+
+-- ---------------------------------------------------------------------------
+-- Upper-right corner markers (::: {.slide-corner})
+-- Slide size is 16:9 = 9144000 x 5143500 EMU (914400 EMU per inch).
+local EMU = 914400
+local SLIDE_W = 9144000
+local shape_id = 900
+
+local function next_id()
+  shape_id = shape_id + 1
+  return shape_id
+end
+
+-- A text box at (x, y) of size (w, h) in EMU. opts: fill, border, shadow
+local function shape(name, x, y, w, h, runs, opts)
+  local sppr = ""
+  if opts.fill then
+    sppr = sppr .. '<a:solidFill><a:srgbClr val="' .. opts.fill .. '"/></a:solidFill>'
+  else
+    sppr = sppr .. '<a:noFill/>'
+  end
+  if opts.border then
+    sppr = sppr .. '<a:ln w="25400"><a:solidFill><a:srgbClr val="' .. opts.border .. '"/></a:solidFill></a:ln>'
+  end
+  if opts.shadow then
+    sppr = sppr .. '<a:effectLst><a:outerShdw blurRad="0" dist="38100" dir="2700000" algn="tl" rotWithShape="0">'
+      .. '<a:srgbClr val="' .. opts.shadow .. '"/></a:outerShdw></a:effectLst>'
+  end
+  return string.format(
+    '<p:sp><p:nvSpPr><p:cNvPr id="%d" name="%s"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr>'
+    .. '<p:spPr><a:xfrm><a:off x="%d" y="%d"/><a:ext cx="%d" cy="%d"/></a:xfrm>'
+    .. '<a:prstGeom prst="rect"><a:avLst/></a:prstGeom>%s</p:spPr>'
+    .. '<p:txBody><a:bodyPr wrap="none" lIns="0" tIns="0" rIns="0" bIns="0" anchor="ctr"><a:noAutofit/></a:bodyPr>'
+    .. '<a:lstStyle/><a:p><a:pPr algn="ctr"/>%s</a:p></p:txBody></p:sp>',
+    next_id(), name, math.floor(x), math.floor(y), math.floor(w), math.floor(h), sppr, runs)
+end
+
+local function find_class(div, class)
+  local found
+  div:walk({ Span = function(sp)
+    if not found and sp.classes:includes(class) then found = sp end
+  end })
+  return found
+end
+
+local function corner(div)
+  if not div.classes:includes("slide-corner") then return nil end
+
+  if quarto.doc.is_format("html") then
+    return div   -- positioned by .slide-corner in aaic_slides_style.scss
+  elseif quarto.doc.is_format("pptx") then
+    local margin = 0.25 * EMU
+    local top    = 0.2 * EMU
+    local x      = SLIDE_W - margin   -- right edge; shapes are laid out right-to-left
+    local xml    = ""
+
+    local letter = find_class(div, "cp-letter")
+    if letter then
+      local side = 0.55 * EMU
+      x = x - side
+      xml = xml .. shape("Checkpoint letter", x, top, side, side,
+        run(pandoc.utils.stringify(letter.content):upper(),
+          { sz = 20, color = "FFFFFF", font = PIXEL }),
+        { fill = ORANGE, border = DARK, shadow = DARK })
+      x = x - 0.12 * EMU
+    end
+
+    local page = find_class(div, "page-num")
+    if page then
+      local w, h = 0.6 * EMU, 0.62 * EMU
+      x = x - w
+      local y = top - 0.04 * EMU
+      xml = xml
+        .. shape("Page icon", x, y, w, h, run("📄", { sz = 38 }), {})
+        .. shape("Page number", x, y + 0.04 * EMU, w, h,
+             run(pandoc.utils.stringify(page.content),
+               { sz = 18, bold = true, color = DARK, font = PIXEL }), {})
+    end
+    return pandoc.RawBlock("openxml", xml)
+  end
+  return div
+end
+
+-- Corners first (they need the original spans), then the inline markers.
+return {
+  { Div = corner },
+  { Span = Span },
+}

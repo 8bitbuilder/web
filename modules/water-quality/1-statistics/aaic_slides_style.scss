@@ -288,3 +288,17 @@ figcaption {
   border: 2px solid #1f3a44;
   box-shadow: 3px 3px 0 #1f3a44;
 }
+
+// Pin markers to the slide's upper-right corner  (::: {.slide-corner})
+.reveal .slides section .slide-corner {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 10;
+  margin: 0;
+}
+.reveal .slides section .slide-corner p {
+  margin: 0;
+  display: flex;
+  align-items: center;
+}
