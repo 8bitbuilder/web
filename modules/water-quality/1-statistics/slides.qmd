@@ -112,8 +112,8 @@ This is the left-hand sidebar and how students will access different pages in th
 **When a slide has a corresponding checkpoint for students to complete, a workbook page number and checkpoint letter will be provided, like this:**
 :::
 
-::: {style="margin-top: 1.5em;"}
-[3]{.page-num} [A]{.cp-letter}
+::: {style="margin-top: 1.5em; font-size: 1.6em;"}
+[3]{.page-num size="80"} [A]{.cp-letter size="48"}
 :::
 
 # Let's Get Started! 🔬💧
@@ -194,7 +194,7 @@ print("Hello, Water Scientist!")
 Note that strings are always surrounded by quotation marks.
 :::
 
-## 🎯 Mathematical Operators
+## 🎯 Math Operators
 <hr>
 
 ::: {.slide-corner}
@@ -219,11 +219,15 @@ Click the ▶️ Run Code button to run the blocks.
 3 - 2
 ```
 
-## 🎯 Mathematical Operators
+## 🎯 Math Operators
 <hr>
 
 ::: {.slide-corner}
 [1]{.page-num} [B]{.cp-letter}
+:::
+
+::: {.thirtyfourpt-font}
+- Python can do math problems way faster than we can!
 :::
 
 :::{.dkorange-container .twentyeightpt-font}
@@ -241,7 +245,7 @@ Click the ▶️ Run Code button to run the blocks.
 ```
 
 
-## 🎯 Mathematical Operators
+## 🎯 Math Operators
 <hr>
 
 ::: {.slide-corner}
@@ -271,11 +275,15 @@ This is the one that doesn't render well.
 :::
 
 
-## 🎯 Mathematical Operators
+## 🎯 Math Operators
 <hr>
 
 ::: {.slide-corner}
 [1]{.page-num} [B]{.cp-letter}
+:::
+
+::: {.thirtyfourpt-font}
+- Python can do math problems way faster than we can!
 :::
 
 :::{.dkorange-container .twentyeightpt-font}
@@ -294,18 +302,18 @@ Click the ▶️ Run Code button to run the blocks.
 
 
 
-## 💻 Combining Math & Strings
+## 🎯 Math & Strings
 <hr>
+
+::: {.slide-corner}
+[1]{.page-num} [C]{.cp-letter}
+:::
 
 ::: {.thirtyfourpt-font}
 - You can combine strings and math!
 :::
 
-:::{.ltblue-container .twentyeightpt-font}
-[🎯]{.big-emoji} **Checkpoint 1.d**: Print Statements with Math
-:::
-
-:::{.dkorange-container}
+:::{.dkorange-container .twentyeightpt-font}
 Click the ▶️ Run Code button to run the block.
 :::
 
@@ -313,29 +321,44 @@ Click the ▶️ Run Code button to run the block.
 print("2 + 3 =", 2 + 3)
 ```
 
-:::{.fragment}
+:::{.fragment .thirtyfourpt-font style="margin-top: 1em;"}
 
 **Make a prediction.** What will Python print?
 :::
 
-:::{.fragment}
+## 🎯 Math & Strings
+<hr>
+
+::: {.slide-corner}
+[1]{.page-num} [C]{.cp-letter}
+:::
+
+::: {.thirtyfourpt-font}
+- You can combine strings and math!
+:::
+
+:::{.dkorange-container .twentyeightpt-font}
+Click the ▶️ Run Code button to run the block.
+:::
+
 ```{python}
 print("2 + 3 =", 2 + 3)
 ```
-:::
 
-## 💻 Your Own Print Statements
+## 🎯 Custom Print Statements {.small-title}
 <hr>
-- Your turn! Edit the code in the block.
 
-:::{.ltblue-container .twentyeightpt-font}
-[🎯]{.big-emoji} **Checkpoint 1.e**: Edit the print statements!
+::: {.slide-corner}
+[1]{.page-num} [D]{.cp-letter}
 :::
 
-:::{.dkorange-container}
-- Change "Student" to your first name.
+::: {.thirtyfourpt-font}
+- Your turn! Edit the code in the block.
+:::
 
-Click the ▶️ Run Code button to run the block.
+:::{.dkorange-container .twentyeightpt-font}
+- Change "Student" to your first name.  
+- Click the ▶️ Run Code button to run the block.  
 :::
 
 ```python
@@ -343,17 +366,13 @@ Click the ▶️ Run Code button to run the block.
 print("My name is Student")
 
 ```
-<!-- ##  💻 Intro to Water Quality
-<hr>
-Next Page 👉  
-![](images/sidebar_intro_water_quality.png){width="40%"} -->
 
 # Intro to Water Quality
 
 ## What is Water? 💧
 <hr>
 
-:::{.fragment}
+:::{.fragment .thirtyfourpt-font}
 - H<sub>2</sub>O is pure water!
     - But water is almost always mixed with other things:
         - minerals
@@ -367,7 +386,7 @@ Next Page 👉
 <hr>
 <div style="position: relative; padding-bottom: 65%; height: 0; overflow: hidden; display: flex; justify-content: center;">
   <iframe 
-    style="position: absolute; top: 0; left: 0; width: 80%; height: 80%;"
+    style="position: absolute; top: 0; left: 10%; width: 80%; height: 80%;"
     src="https://edpuzzle.com/embed/media/695b558ffb53770c2e4fa1bd" 
     frameborder="0" 
     allowfullscreen>
@@ -398,7 +417,7 @@ Next Page 👉
 :::{.fourtyeightpt-font}
 - Nitrogen is naturally occurring.   
 - When it combines with air and water, it forms ions: nitrates (NO<sub>3</sub>) and nitrites (NO<sub>2</sub>).
-- Nitrogen within water is an important part of the nitrogen cycle, an important process necessary for life.
+- Nitrogen dissolved within water is part of the nitrogen cycle, an important process necessary for life.
 :::
 
 ## 🌳 Nitrogen as Nutrient
@@ -406,7 +425,7 @@ Next Page 👉
 
 <div style="position: relative; padding-bottom: 65%; height: 0; overflow: hidden;">
   <iframe 
-    style="position: absolute; top: 0; left: 0; width: 80%; height: 80%;"
+    style="position: absolute; top: 0; left: 10%; width: 80%; height: 80%;"
     src="https://edpuzzle.com/embed/media/695c86636c7ddd288faebc26" 
     frameborder="0" 
     allowfullscreen>
@@ -437,7 +456,7 @@ Next Page 👉
 
 <div style="position: relative; padding-bottom: 65%; height: 0; overflow: hidden;">
   <iframe 
-    style="position: absolute; top: 0; left: 0; width: 80%; height: 80%;"
+    style="position: absolute; top: 0; left: 10%; width: 80%; height: 80%;"
     src="https://edpuzzle.com/embed/media/695c8e7d1b8b4b96f64b0e80" 
     frameborder="0" 
     allowfullscreen>
@@ -456,24 +475,30 @@ Next Page 👉
 
 ## Monitoring Nitrogen: Your Utility 💧
 <hr>
-- The U.S. Environmental Protection Agency (EPA) sets limits on allowable concentrations of nitrates and nitrites in drinking water.
 
-:::{.callout-important}
+:::{.thirtyfourpt-font}
+- The U.S. Environmental Protection Agency (EPA) sets limits on allowable concentrations of nitrates and nitrites in drinking water.
+:::
+
+:::{.callout-important .fourtyeightpt-font}
 ## Nitrate and Nitrite EPA Limits
 
 **Nitrates:** 10 mg/L  
 **Nitrites:** 1 mg/L
 :::
 
-:::{.fourtyeightpt-font}
-**🧠 Using [data from EWG](https://www.ewg.org/tapwater/), what is the most recently reported nitrate concentration by your water utility? Are your's over the limit?**  
+
+:::{.thirtyfourpt-font}
+🧠 Using [data from EWG](https://www.ewg.org/tapwater/), look up the latest nitrate concentration reported by your water utility. Is the concentration over the limit?  
 :::
 
 
 ## Monitoring Nitrogen: YOU! 🔬💧
 <hr>
 
-We can also monitor our own water for nitrogen!
+:::{.fourtyeightpt-font}
+We can also monitor our own water for nitrates and nitrites!
+:::
 
 ::: {.columns align="top"}
 ::: {.column width="33%"}
@@ -491,23 +516,25 @@ We can also monitor our own water for nitrogen!
 :::
 :::
 
-<!-- ##  💻 Nitrates Lab
-<hr>
-Next Page 👉  
-![](images/sidebar_nitrates_lab.png){width="40%"} -->
-
 # Nitrate Lab 🧑🏽‍🔬👨🏻‍🔬👩🏼‍🔬
 
 
 ## Nitrate Lab: Roles
 <hr>
+
+::: {.slide-corner}
+[2]{.page-num}
+:::
+
+:::{.thirtyfourpt-font}
 Assign roles to each person in your group:
+:::
 
 :::{.columns}
 :::{.column width = "50%"}
 **Role 1:** *Data Recorder (Lab Report)*  
 
-:::{.gray-container} 
+:::{.sticky-note} 
 - 1 lab handout  
 - pencil
 :::
@@ -516,50 +543,56 @@ Assign roles to each person in your group:
 
 **Role 2:** *Data Recorder (Computer)*  
 
-:::{.gray-container} 
+:::{.sticky-note} 
 - computer (everyone else can put theirs away temporarily) 
 - submission form pulled up in browser
 :::
 :::
 
 :::{.column width = "50%"}
-**Role 3:** *Data Recorder (Sticky Notes)*  
-[*Optional: only if your class is doing the Boxplots by Hand activity*]{.eighteenpt-font}
+**Role 3:** *Lab Technician*
 
-:::{.gray-container}
-- sticky notes (4+ sets, one per sample)
-- Sharpie marker
-:::
-
-**Role 4:** *Lab Technician*
-
-:::{.gray-container}
+:::{.sticky-note}
 - water samples
 - test strips
+:::
+
+**Role 4:** *Data Recorder (Sticky Notes)*  
+[*Optional: only if doing the Boxplots by Hand activity*]{.eighteenpt-font}
+
+:::{.sticky-note .gray}
+- sticky notes (4+ sets, one per sample)
+- Sharpie marker
 :::
 :::
 :::
 
 :::notes
-Role 3 (Data Recorder: Sticky Notes) is only needed if your class will do the optional Boxplots by Hand activity later in the lesson. If you're skipping that activity, groups can use just Roles 1, 2, and 4.
+Role 4 (Data Recorder: Sticky Notes) is only needed if your class will do the optional Boxplots by Hand activity later in the lesson. If you're skipping that activity, groups can use just Roles 1, 2, and 3.
 :::
 
 ## Nitrate Lab: Procedure
 <hr>
+
+::: {.slide-corner}
+[2]{.page-num}
+:::
+
+:::: {.columns}
+::: {.column width="68%"}
 Read the procedure on your lab sheet. Make sure everyone in your group understands the procedure and has the materials needed for their role.
 
-&nbsp;
-
-
-[🚀 **LET'S BEGIN** 🚀]{.sixtypt-font}
-
+::: {.sixtypt-font style="margin: 0.6em 0;"}
+🚀 **LET'S BEGIN** 🚀
+:::
 
 **When finished:** With the help of the *Data Recorder (Lab Report)*, make sure everyone in your group has a copy of the data table on their own sheet.
+:::
 
-<!-- ##  💻 Intro to Statistics
-<hr>
-Next Page 👉  
-![](images/sidebar_intro_stats.png){width="40%"} -->
+::: {.column width="32%"}
+![](images/student-handout-lesson1.png){.nostretch .handout-thumb fig-alt="Thumbnail of the Nitrates Lab student lab sheet"}
+:::
+::::
 
 # Intro to Statistics
 
@@ -575,6 +608,8 @@ Next Page 👉
 
 ## Measures of Center
 <hr>
+
+:::{.thirtyfourpt-font}
 We use **measures of center** to find the central value of a group of numbers.
 
 
@@ -582,18 +617,22 @@ We use **measures of center** to find the central value of a group of numbers.
 **Sample Dataset:**
  1, 2, 6, 5, 1
 :::
+:::
 
 ### Mean
+
+:::{.thirtyfourpt-font}
 The *mean* is often called the "average".
 
 :::{.ltorange-container .center}    
 $\Large \frac{1 + 2 + 6 + 5 + 1}{5} = 3$
 ::: 
-
 The mean value of this sample dataset is **3**.
+:::
 
 ## Measures of Center
 <hr>
+:::{.thirtyfourpt-font}
 We use **measures of center** to find the central value of a group of numbers.
 
 
@@ -601,71 +640,37 @@ We use **measures of center** to find the central value of a group of numbers.
 **Sample Dataset:**
  1, 2, 6, 5, 1
 :::
+:::
 
 ### Median
+
+:::{.thirtyfourpt-font}
 The *median* is a different kind of measure of center.
 
 :::{.ltorange-container}
 $\large 1, 1, 2, 5, 6$  
 ![](images/vertical-arrow-torch.png){width="15%"}
 :::
-
-<!-- ## Statistics: Your Turn
-<hr>
-
-
-:::{.ltblue-container .twentyeightpt-font}
-[🎯]{.big-emoji} **Checkpoint 4.a**: Calculations—Mean & Median
 :::
-
-Find the mean and median of your team's lab data:  
-
-
-[✏️]{.sixtypt-font} **Record your results on your lab sheet.** -->
-
-<!-- ##  💻 Python: Lists
-<hr>
-Next Page 👉  
-![](images/sidebar_python_lists.png){width="40%"} -->
 
 # 🐍 Python: Lists!
-<!-- 
-## 🐍 Python: Lists!
+
+## 🎯 Python: Data as Lists!
 <hr>
 
-:::{.ltorange-container .center}
-**Sample Dataset:**
- 1, 2, 6, 5, 1
+::: {.slide-corner}
+[3]{.page-num} [A]{.cp-letter}
 :::
 
-### Lists
-In Python, we store multiple numbers in something called a **list**.
-
-```{python}
-# Our sample dataset from above 
-# (the square brackets [ ] make it a list)
-
-sample_data = [1, 2, 6, 5, 1]
-
-print("Our sample data:", sample_data)
-``` 
--->
-
-
-## 💻 Python: Lists!
-<hr>
-
-In Python, we store multiple numbers in something called a **list**.
-
-:::{.ltblue-container .twentyeightpt-font}
-[🎯]{.big-emoji} **Checkpoint 5.a**: Storing data as lists!
+:::{.twentyeightpt-font}
+We can store multiple numbers in something called a **list**.
 :::
 
-:::{.dkorange-container}
-Replace the `10`, `20`, `30`, and `40` placeholders with the nitrate and nitrite readings from your group!
-
-Click the ▶️ Run Code button to run the block.
+:::{.dkorange-container .eighteenpt-font}
+- Replace the `10`, `20`, `30`, and `40` placeholders with the nitrate and nitrite readings from your group!  
+- Click the ▶️ Run Code button to run the block.  
 :::
+
 ```{python}
 # Create a list of your group's nitrate and nitrite readings!
 # Change the 10, 20, 30, 40 to your group's real values
@@ -677,99 +682,85 @@ print("My group's nitrate readings:", group_nitrate)
 print("My group's nitrite readings:", group_nitrite)
 ```
 
-## 💻 Python: Make Your Own Lists!
+## 🎯 Functions With Lists!
 <hr>
 
-:::{.ltblue-container .twentyeightpt-font}
-[🎯]{.big-emoji} **Checkpoint 5.b**: Basic functions with lists.
+::: {.slide-corner}
+[3]{.page-num} [B]{.cp-letter}
 :::
 
-#### len()
+### len()
+
+:::{.thirtyfourpt-font}
 How many items are in a list?
+:::
 
 ```{python}
 print("Number of samples tested:", len(group_nitrate))
 ```
 
-#### min()
+## 🎯 Functions With Lists!
+<hr>
+
+::: {.slide-corner}
+[3]{.page-num} [B]{.cp-letter}
+:::
+
+### min()
+
+:::{.thirtyfourpt-font}
 Smallest number in a list.
+:::
 
 ```{python}
 print("Lowest nitrate:", min(group_nitrate))
 ```
 
-#### max()
+## 🎯 Functions With Lists!
+<hr>
+
+::: {.slide-corner}
+[3]{.page-num} [B]{.cp-letter}
+:::
+
+### max()
+
+:::{.thirtyfourpt-font}
 Biggest number in a list.
+:::
 
 ```{python}
 print("Highest nitrate:", max(group_nitrate))
 ```
 
-<!-- ## 💻 Python: Make Your Own Lists!
+## 🎯 Making Comparisons
 <hr>
 
-::: {.fragment}
-:::{.ltorange-container .center}
-**Sample Datasets:**
- A = [1, 2, 6, 5, 1]
+::: {.slide-corner}
+[3]{.page-num} [C]{.cp-letter}
 :::
 
-#### len()
-How many items are in a list?
+:::{.dkorange-container .twentyeightpt-font}
+- Replace the `??` placeholder with the EPA limit for nitrate!  
+- Click the ▶️ Run Code button to run the blocks.  
+:::
 
 ```python
-print("Number of samples tested:", len(A))
+# Let's check using your group's nitrate readings
+max_nitrate = max(group_nitrate)
+
+print("The water has a max nitrate concentration of", max_nitrate)
+
+# Python can make decisions using 'if' statements!
+if max_nitrate <= ??:
+    print("✓ Nitrate concentration is in the safe range!")
+else:
+    print("✗ Nitrate concentration is outside the safe range!")
 ```
-:::
-
-::: {.fragment}
-Number of samples tested: 5
-:::
-
-::: {.fragment}
-
-#### min()
-Smallest number in a list.
-
-```python
-print("Lowest data point in A:", min(A))
-```
-:::
-
-::: {.fragment}
-Lowest nitrate: 1
-:::
-
-## 💻 Python: Make Your Own Lists!
-<hr>
-
-:::{.ltorange-container .center}
-**Sample Datasets:**
- A = [1, 2, 6, 5, 1]
-:::
-
-::: {.fragment}
-#### max()
-Biggest number in a list.
-
-```python
-print("Highest data point in A:", max(A))
-```
-:::
-
-::: {.fragment}
-Highest nitrate: 6
-:::
- -->
-
 
 # Importing Class Data
 
-<!-- ## Python: Measures of Center
-<hr>
-- We can also use Python to calculate measures of center.
-
-#### Mean
+<!-- Defining Simple Stats Functions
 
 ```{python}
 #| include: false
@@ -790,62 +781,31 @@ def stdev(values):
     variance = sum((x - m) ** 2 for x in values) / len(values)
     return round(variance ** 0.5, 1)
 ```
-
-```{python}
-# Same sample dataset
-sample_data = [1, 2, 6, 5, 1]
-
-# Calculate mean the easy way!
-mean_sample = mean(sample_data)
-
-print("mean of sample data:", mean_sample)
-```
-
-## 💻 Python: Measures of Center
-<hr>
-
-#### Mean: Your Turn!
-:::{.ltblue-container .twentyeightpt-font}
-[🎯]{.big-emoji} **Checkpoint 6.a**: Calculating group mean nitrate.
-:::
-
-:::{.dkorange-container}
-Replace the 10, 20, 30, and 40 placeholders with the nitrate readings from your group!
-
-Click the ▶️ Run Code button to run the block.
-:::
-
-```{python}
-# Recreate the list of your group's nitrate readings below
-
-group_nitrate = [10, 20, 30, 40]
-
-mean_nitrate = mean(group_nitrate)
-```
-
-On average, do you think your water is safe in terms of nitrate and nitrite concentrations? Why or why not? -->
+ -->
 
 ## Class Data
 <hr>
+
+::: {.thirtyfourpt-font}
 * Python can handle large amounts of data with ease!
 * We can consider the nitrate and nitrite data your whole class collected.
 * To do that, paste the .csv link from your teacher in the code to import the Google Form data.
+:::
 
-:::{.callout-important}
+:::{.callout-important .thirtyfourpt-font}
 ## Your teacher will provide the link to the CSV file for you to use.
 :::
 
-## 💻 Class Data
+## 🎯 Import Class Data
 <hr>
 
-:::{.ltblue-container .twentyeightpt-font}
-[🎯]{.big-emoji} **Checkpoint 6.b**: Import class data.
+::: {.slide-corner}
+[4]{.page-num} [A]{.cp-letter}
 :::
 
-:::{.dkorange-container}
-Replace the placeholder (Line 4) with CSV URL from your teacher. Be sure the keep the quotation marks! This will pull the class nitrate and nitrite data from the CSV file so you can use it later down the page.
-
-Click the ▶️ Run Code button to run the block.
+:::{.dkorange-container .twentyeightpt-font}
+- Replace the placeholder (Line 4) with CSV URL from your teacher. Be sure the keep the quotation marks! This will pull the class nitrate and nitrite data from the CSV file so you can use it later down the page.  
+- Click the ▶️ Run Code button to run the block.  
 :::
 
 ```{python}
@@ -886,50 +846,56 @@ csv_url = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQcExgyfklx3OXtLbqLra
 class_nitrate, class_nitrite = load_class_data(csv_url)
 ```
 
-## 💻 Class Data
+## 🎯 Import Class Data
 <hr>
+
+::: {.slide-corner}
+[4]{.page-num} [A]{.cp-letter}
+:::
+
+::: {.thirtyfourpt-font}
+You will get something like the sample data below.
+:::
+
 ```{python}
 print("Nitrate values:", class_nitrate)
 print("Nitrite values:", class_nitrite)
 ```
-## 💻 Class Data: Mean
+
+## 🎯 Class Data: Mean
 <hr>
 
-:::{.ltblue-container .twentyeightpt-font}
-[🎯]{.big-emoji} **Checkpoint 6.c**: Calculate means for class data.
+::: {.slide-corner}
+[4]{.page-num} [B]{.cp-letter}
 :::
 
-:::{.dkorange-container}
-Replace the `???` placeholders (Lines 3 & 4) with the variables that hold the class nitrate and nitrite data. That is, `class_nitrate` and `class_nitrite`, respectively.
-
-Click the ▶️ Run Code button to run the block.
+:::{.dkorange-container .twentyeightpt-font}
+- Replace the `???` placeholders with the variables that hold the class nitrate and nitrite data. That is, `class_nitrate` and `class_nitrite`.  
+- Click the ▶️ Run Code button to run the block.  
 :::
 
 ```python
-# Calculate mean nitrate and nitrite for class data (replace the ???)
-
+# Calculate mean nitrate and nitrite for class data
+# (replace the ???)
 mean_nitrate = mean(???)
-mean_nitrite = (???)
-
-
+mean_nitrite = mean(???)
 ```
 
-## 💻 Class Data: Mean
+## 🎯 Class Data: Mean
 <hr>
 
-:::{.ltblue-container .twentyeightpt-font}
-[🎯]{.big-emoji} **Checkpoint 6.c**: Calculate means for class data.
+::: {.slide-corner}
+[4]{.page-num} [B]{.cp-letter}
 :::
 
-:::{.dkorange-container}
-Replace the `???` placeholders (Lines 3 & 4) with the variables that hold the class nitrate and nitrite data. That is, `class_nitrate` and `class_nitrite`, respectively.
-
-Click the ▶️ Run Code button to run the block.
+:::{.dkorange-container .twentyeightpt-font}
+- Replace the `???` placeholders with the variables that hold the class nitrate and nitrite data. That is, `class_nitrate` and `class_nitrite`.  
+- Click the ▶️ Run Code button to run the block.  
 :::
 
 ```{python}
-# Calculate mean nitrate and nitrite for class data (replace the ???)
-
+# Calculate mean nitrate and nitrite for class data
+# (replace the ???)
 mean_nitrate = mean(class_nitrate)
 mean_nitrite = mean(class_nitrite)
 
@@ -942,49 +908,45 @@ print(mean_nitrite)
 
 **Your answers will differ. This is example data.**
 
-## 💻 Class Data: Median
+## 🎯 Class Data: Median
 <hr>
 
-:::{.ltblue-container .twentyeightpt-font}
-[🎯]{.big-emoji} **Checkpoint 6.d**: Calculate medians for class data.
+::: {.slide-corner}
+[4]{.page-num} [C]{.cp-letter}
 :::
 
-:::{.dkorange-container}
-Similarly, replace ??? with the correct variable names to calculate the median for the class nitrate and nitrite data.
-
-Click the ▶️ Run Code button to run the block.
+:::{.dkorange-container .twentyeightpt-font}
+- Similarly, replace `???` with the correct variable names to calculate the median for the class nitrate and nitrite data.  
+- Click the ▶️ Run Code button to run the block.  
 :::
 
 ```python
-# Calculate median nitrate and nitrite for class data (replace the ???)
-
+# Calculate median nitrate and nitrite for class data
+# (replace the ???)
 median_nitrate = median(???)
 median_nitrite = median(???)
-
 ```
 
-## 💻 Class Data: Median
+## 🎯 Class Data: Median
 <hr>
 
-:::{.ltblue-container .twentyeightpt-font}
-[🎯]{.big-emoji} **Checkpoint 6.d**: Calculate medians for class data.
+::: {.slide-corner}
+[4]{.page-num} [C]{.cp-letter}
 :::
 
-:::{.dkorange-container}
-Similarly, replace ??? with the correct variable names to calculate the median for the class nitrate and nitrite data.
-
-Click the ▶️ Run Code button to run the block.
+:::{.dkorange-container .twentyeightpt-font}
+- Similarly, replace `???` with the correct variable names to calculate the median for the class nitrate and nitrite data.  
+- Click the ▶️ Run Code button to run the block.  
 :::
 
 ```{python}
-# Calculate median nitrate and nitrite for class data (replace the ???)
-
+# Calculate median nitrate and nitrite for class data
+# (replace the ???)
 median_nitrate = median(class_nitrate)
 median_nitrite = median(class_nitrite)
 
 print(median_nitrate)
 print(median_nitrite)
-
 ```
 
 **Your answers will differ. This is example data.**

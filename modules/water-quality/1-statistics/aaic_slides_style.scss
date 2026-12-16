@@ -164,19 +164,19 @@ hr {
 }
 
 .twentyfourpt-font{
-  font-size: 24px;
+  font-size: 24px !important;
 }
 
 .eighteenpt-font{
-  font-size: 18px;
+  font-size: 18px !important;
 }
 
 .twelvept-font{
-  font-size: 12px;
+  font-size: 12px !important;
 }
 
 .tenpt-font{
-  font-size: 10px;
+  font-size: 10px !important;
 }
 
 .date {
@@ -325,4 +325,30 @@ figcaption {
 .reveal .slides section.checkpoint-slide .slide-corner {
   top: 0.35em;
   right: 0.6em;
+}
+
+// Smaller slide title, for titles that would wrap  (## Title {.small-title})
+.reveal .slides section.small-title > h2 {
+  font-size: 59.5px;   // = 1.7 x 35px; px, not em: smaller: true shrinks the section font, so em would come out much smaller (normal titles are 63px)
+}
+
+// Sticky note box  (:::{.sticky-note}  or  :::{.sticky-note .gray})
+.sticky-note {
+  width: 90%;
+  margin: 10px auto 18px;
+  padding: 15px 14px 5px 14px;
+  background-color: #fffbd6;          // faint sticky-note yellow
+  border-radius: 2px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.10);
+}
+.sticky-note.gray {
+  background-color: #f0f0f0;
+}
+
+// Handout shown as a picture of the sheet, not for reading  (![](…){.nostretch .handout-thumb})
+.reveal img.handout-thumb {
+  width: 100%;
+  border: 1px solid #dcdcdc;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  background: #fff;
 }

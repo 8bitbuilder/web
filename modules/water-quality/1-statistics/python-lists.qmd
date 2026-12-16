@@ -1,7 +1,7 @@
 ---
 title: "Python Lists"
 crossref:
-  lst-title: "🎯 Checkpoint 5."
+  lst-title: "🎯 Checkpoint 3."
   lst-labels: alpha a
 format: live-html
 body-classes: gray-sides wb-page
@@ -12,9 +12,9 @@ body-classes: gray-sides wb-page
 :::{.ltblue-container}
 **Checkpoints on this Page:**
 
-- [**Checkpoint 5.a:** Storing Data as Lists](#lst-groupreadings)
-- [**Checkpoint 5.b:** Basic Functions with Lists](#lst-basicfunctions)
-- [**Checkpoint 5.c:** Making Comparisons—EPA Limits](#lst-comparisons)
+- [**Checkpoint 3.a:** Storing Data as Lists](#lst-groupreadings)
+- [**Checkpoint 3.b:** Basic Functions with Lists](#lst-basicfunctions)
+- [**Checkpoint 3.c:** Making Comparisons—EPA Limits](#lst-comparisons)
 :::
 
 ## Let's Analyze Your Data With Python

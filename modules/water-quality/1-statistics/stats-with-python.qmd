@@ -1,7 +1,7 @@
 ---
 title: "Statistics with Python"
 crossref:
-  lst-title: "🎯 Checkpoint 6."
+  lst-title: "🎯 Checkpoint 4."
   lst-labels: alpha a
 format: live-html
 body-classes: gray-sides wb-page
@@ -12,11 +12,11 @@ body-classes: gray-sides wb-page
 **Checkpoints on this Page:**
 
 <!-- - [**Checkpoint 6.a:** Calculating Group Mean Nitrate](#lst-groupmeannitrate) -->
-- [**Checkpoint 6.a:** Import Class Data](#lst-getcsv)
-- [**Checkpoint 6.b:** Calculate Means for Class Data](#lst-classmeannitratenitrite)
-- [**Checkpoint 6.c:** Calculate Medians for Class Data](#lst-classmediannitratenitrite)
-- [**Checkpoint 6.d:** Calculate Ranges for Class Data](#lst-classdatarange)
-- [**Checkpoint 6.e:** Calculate Standard Deviations for Class Data](#lst-classdatastddev)
+- [**Checkpoint 4.a:** Import Class Data](#lst-getcsv)
+- [**Checkpoint 4.b:** Calculate Means for Class Data](#lst-classmeannitratenitrite)
+- [**Checkpoint 4.c:** Calculate Medians for Class Data](#lst-classmediannitratenitrite)
+- [**Checkpoint 4.d:** Calculate Ranges for Class Data](#lst-classdatarange)
+- [**Checkpoint 4.e:** Calculate Standard Deviations for Class Data](#lst-classdatastddev)
 :::
 
 ## Measures of Center With Python

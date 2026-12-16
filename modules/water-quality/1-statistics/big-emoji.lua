@@ -201,7 +201,7 @@ local function checkpoint_titles(doc)
           local title = pandoc.utils.stringify(b.content)
           b.content = {}   -- empty heading: new slide, no template title box
           local band = shape("Checkpoint title", TITLE.x, TITLE.y, TITLE.w, TITLE.h,
-            run(title, { sz = 32, scheme = "tx2", font = "+mj-lt" }),
+            run(title, { sz = b.classes:includes("small-title") and 30 or 32, scheme = "tx2", font = "+mj-lt" }),
             { fill = "F1F9F9", border = "DCDCDC", border_w = 12700, align = "l", inset = 0.12 * EMU })
           blocks:insert(i + 1, pandoc.RawBlock("openxml", band))
         end
