@@ -118,7 +118,7 @@ We suggest having the link available to students in the LMS or as a tinyURL. App
 **In the student workbook, pages can be changed by clicking the dropdown toolbar.**
 ::: 
 
-![](images/Dropdown_Toolbar.png){width="60%" fig-alt="Image of dropdown toolbar on left side of student workbooks"}
+![](images/Dropdown_Toolbar.png){width="40%" fig-alt="Image of dropdown toolbar on left side of student workbooks"}
 
 :::notes
 This is the left-hand sidebar and how students will access different pages in the interactive module. Just click!
@@ -127,10 +127,10 @@ This is the left-hand sidebar and how students will access different pages in th
 ## Workbook Structure
 <hr>
 
-
 :::{sixtypt-font}
 **When a slide has a corresponding checkpoint for students to complete, a workbook page number and checkpoint letter will be provided, like this:**
 ::: 
+
 
 [3]{.page-num} [A]{.cp-letter}
 
