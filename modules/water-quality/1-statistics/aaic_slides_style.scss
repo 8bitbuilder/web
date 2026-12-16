@@ -201,12 +201,23 @@ figcaption {
   width: 100%;
   margin: 10px auto;
   background-color: #f1f9f9;
-  padding: 5px 10px 5px 10px;
+  padding: 2px 10px 2px 10px;
   border-radius: 5px;
   border-width: 1px;
   border-color: #dcdcdc;
   border-style: solid;
   font-size: 0.6em;
+}
+
+// Tighten the paragraph spacing inside the box (most of the vertical space came from <p> margins)
+.reveal .ltblue-container p {
+  margin-top: 0.25em;
+  margin-bottom: 0.25em;
+  line-height: 1.2;
+}
+.reveal .big-emoji {
+  line-height: 1;
+  vertical-align: -0.05em;
 }
 
 .ltorange-container {

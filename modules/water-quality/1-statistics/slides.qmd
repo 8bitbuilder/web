@@ -190,7 +190,7 @@ The goal of this slide is to activate prior knowledge. What do students already 
 - Python will print text. In programming, we call text **strings**.
 
 :::{.fragment}
-:::{.ltblue-container .thirtyfourpt-font}
+:::{.ltblue-container .twentyfourpt-font}
 [🎯]{.big-emoji} **Checkpoint 1.a**: Print Statements
 :::
 :::
