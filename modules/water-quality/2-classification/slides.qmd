@@ -11,7 +11,7 @@ format:
     theme: [simple, aaic_slides_style.scss]
     mainfont: Montserrat
     slide-number: true
-    smaller: false
+    smaller: true
     transition: fade
     background-transition: fade
     highlight-style: tango
@@ -58,6 +58,8 @@ format:
         \setbeamercolor{palette quaternary}{bg=mycolor, fg=white}
         \setbeamertemplate{footline}{}
         \setbeamercolor{section title}{fg=white}
+filters:
+  - big-emoji.lua
 jupyter: python3
 execute:
   echo: true
@@ -66,98 +68,19 @@ execute:
   fig-align: center
 ---
 
+# How can we monitor water quality using image classification, neural networks, and color?
+
 ## Lesson Objective
 <hr>
-In this lesson, you will learn about and apply ideas around image classification, neural nets, color, as well as how they can be used to monitor water quality.
+In this lesson, you will apply ideas around image classification, neural networks, and color to monitor water quality.
 
 
-:::{.gray-container}
+:::{.gray-container .thirtyfourpt-font}
 **Materials Needed:**  
-
-- 💻 A computer with a webcam
-- A web browser (Chrome, Firefox, or Safari)
-
-:::
-
-
-
-## Workshop Structure
-<hr>
-
-::: {.activity-text}
-💻 **Navigate to:**
-
-<center> [**https://tinyurl.com/aaic-wq-2**](https://tinyurl.com/aaic-wq-2){target="_blank"}
-</center>
-
-:::
-
-## Review
-<hr>
-
-:::{.gray-container .fourtyeightpt-font}  
-**Last workshop we learned:**  
-
-:::{.incremental}
-
-- Forms of Nitrogen in Water  
-  - Nitrate  
-  - Nitrite  
-- EPA Limits?   
-:::
-:::
-
-## Review
-<hr>
-
-:::{.gray-container .fourtyeightpt-font .line-height}
-**Last workshop we learned:**
-
-:::{.incremental}
-
-- Roles of Nitrogen in Water:  
-  - Nutrient  
-  - Pollutant  
-    - 🐄 Waste runoff  
-    - 🌧️ Acid rain  
-    - 🌼 Fertilizer  
-:::
-:::
-
-## Review
-<hr>
-
-:::{.gray-container .fourtyeightpt-font .line-height}  
-**Last workshop we learned:**  
-
-:::{.incremental}
-
-- Using Python to store, summarize, and visualize data  
-  - Store data in a list  
-  - Useful functions:  
-    - `len()`  
-    - `min()`  
-    - `max()`  
-
-:::
-:::
-
-## Review
-<hr>
-
-:::{.gray-container .fourtyeightpt-font .line-height}  
-**Last workshop we learned:**  
-
-:::{.incremental}
-
-- Using Statistics to Summarize Data  
-  - Measures of Center
-    - Mean
-    - Median
-  - Measures of Spread
-    - Range
-
-:::
+- 💻 A computer with a webcam  
+- A web browser  
+- Handout  
+- ✏️ Pencil  
 :::
 
 # Meet the Buoy!
@@ -165,7 +88,7 @@ In this lesson, you will learn about and apply ideas around image classification
 ## Meet the Buoy!
 <hr>
 
-Later this semester, we will be deploying these Smokey Buoys!
+Later this semester, we will be deploying these water quality buoys!
 
 ![](images/smokey_buoy.png){fig-align="center"}
 
@@ -320,9 +243,9 @@ The camera acts like the "eyes" of the buoy. It watches for a pad to come into f
 :::{.fourtyeightpt-font}
 Thinking back to the nitrates activity from last week...  
 
-  - What are the **benefits** to using a computerized buoy to conduct water quality tests?  
+  - What could be the **benefits** of using a computerized buoy to conduct water quality tests?  
 
-  - What are the **drawbacks**?  
+  - What could be the **drawbacks**?  
 :::
 
 # Intro to Classification
@@ -330,8 +253,8 @@ Thinking back to the nitrates activity from last week...
 ## Intro to Classification
 <hr>
 
-:::{.ltblue-container .thirtyfourpt-font}
-🎯 Checkpoint 2. a: Which banana(s) would you eat?
+::: {.thirtyfourpt-font}
+**Which banana(s) would you eat?**
 :::
 
 ![Source: [US Department of Agriculture](https://www.ams.usda.gov/sites/default/files/media/Bananas_Visual_Aid%5B1%5D.pdf)](images/banana_ripeness_scale_usda.png)
@@ -339,33 +262,62 @@ Thinking back to the nitrates activity from last week...
 ## Intro to Classification
 <hr>
 
-:::{.fourtyeightpt-font .incremental}
-- People make decisions about ripeness daily: grocery shoppers & farmers alike.
-- These decisions—judging if a fruit/vegetable is ripe—are called **classification**.
-- Classification = sorting items into groups based on appearance or behavior.
+:::{.fourtyeightpt-font}
+- **Consider:** People make decisions about ripeness daily. Who specifically might think about whether a fruit/vegetable is ripe or not?
+:::
+:::{.thirtyfourpt-font .incremental}
+  - Grocery Store Stockers
+  - Grocery Store Customers
+  - Farmers
+:::
+
+## Intro to Classification
+<hr>
+
+:::{.fourtyeightpt-font}
+- Making this decision—judging if a fruit/vegetable is ripe (or not)—is called *classification*.
+:::
+
+:::{.gray-container .fourtyeightpt-font .fragment}
+***Classification*** = sorting items into groups based on appearance or behavior.
 :::
 
 ## Use of Classification in Agriculture
 <hr>
 
-- AI can help make classification decisions, saving time and labor for farmers  
-- Example: At University of Maryland, AI is used to identify ripe crops in fields
+:::: {.columns}
 
-![Source: Liu, T., Chopra, N., & Samtani, J. (2022). Information system for detecting strawberry fruit locations and ripeness conditions in a farm. Biology and Life Science Forum, 16 (1), https://doi.org/10.3390/IECHo2022-12488](images/ripe_strawberry_detection_umd_strawberriesonly.png){fig-align="center" height="450"}
+::: {.column width="45%" .thirtyfourpt-font .incremental}
+- AI can help make classification decisions, saving time and labor for farmers
+- *Example*: At University of Maryland, AI is used to identify ripe crops in fields
+:::
 
-## Use of Classification in Agriculture
+::: {.column width="55%" .fragment}
+![Source: Liu, T., Chopra, N., & Samtani, J. (2022). Information system for detecting strawberry fruit locations and ripeness conditions in a farm. Biology and Life Science Forum, 16 (1), https://doi.org/10.3390/IECHo2022-12488](images/ripe_strawberry_detection_umd_strawberriesonly.png){fig-align="center"}
+:::
+
+::::
+
+## 🗣️ Discuss: Classification in Ag
 <hr>
 
-:::{.ltblue-container .thirtyfourpt-font}
-🎯 Checkpoint 2. b: Review the figure below. In image (b), what do you think the yellow represents? The green?
+:::{.thirtyfourpt-font}
+In image (b), what do you think...  
+:::
+
+:::{.thirtyfourpt-font .incremental}
+- the **yellow** represents?   
+- the **green**?  
 :::
 
 ![](images/ripe_strawberry_detection_umd.png)
 
-## Binary Classification
+## Types of Classification
 <hr>
 
-#### Two possible Outcomes:
+:::{.fourtyeightpt-font}
+- **Binary**: Two possible outcomes
+:::
 
 <table style="width: 75%; margin: 0 auto; border-collapse: collapse;">
   <tr>
@@ -379,30 +331,19 @@ Thinking back to the nitrates activity from last week...
   </tr>
 </table>
 
-
-## Types of Classification
-<hr>
+<div style="height: 1.5em;"></div>
 
 :::{.fourtyeightpt-font}
-**Classification of Strawberries**
-
-- **Binary Classification**: Two possible outcomes (e.g., Ripe vs. Not Ripe)
-- **Multiclass Classification**: More than two possible outcomes (e.g., Underripe, Ripe, Overripe)
+- **Multiclass**: More than two possible outcomes
 :::
-
-
-## Multiclass Classification
-<hr>
-
-#### More than Two Outcomes:
 
 <table style="width: 75%; margin: 0 auto; border-collapse: collapse;">
   <tr>
-    <td style="width: 30%; background-color: #234124; color: white; padding: 20px; text-align: center; font-weight: bold;">
+    <td style="width: 30%; background-color: #fde724; color: black; padding: 20px; text-align: center; font-weight: bold;">
       Underripe
     </td>
     <td style="width: 5%;"></td>
-    <td style="width: 30%; background-color: #f6cf13; color: black; padding: 20px; text-align: center; font-weight: bold;">
+    <td style="width: 30%; background-color: #35b878; color: black; padding: 20px; text-align: center; font-weight: bold;">
       Ripe
     </td>
     <td style="width: 5%;"></td>
@@ -411,7 +352,6 @@ Thinking back to the nitrates activity from last week...
     </td>
   </tr>
 </table>
-
 
 ## Multiclass Classification Example [^1]
 <hr>
@@ -455,41 +395,54 @@ Thinking back to the nitrates activity from last week...
 
 :::
 
-## 🗣️ Discuss: In Your Group 
+## 🗣️ Discuss: Data Ownership 
 <hr>
 
-:::{.ltblue-container .thirtyfourpt-font}
-🎯 **Checkpoint 2. c:**
+:::{.ltblue-container .fourtyeightpt-font}
+If farmers use a certain company to train and decide when to pick or harvest fruits/veggies, who should get to own that data?
 
-If farmers use a certain company to train and decide when to pluck or harvest fruits/veggies, who gets to own that data?
-
+<div style="height: 1.5em;"></div>
 
 Why?
 :::
 
-## 🗣️ Discuss: In Your Group 
+## 🗣️ Discuss: Data Ownership #2 
 <hr>
 
-:::{.ltblue-container .thirtyfourpt-font}
-🎯 **Checkpoint 2. d:**
+:::{.ltblue-container .fourtyeightpt-font}
 
-Let's say the company becomes better at identifying ripe fruits because they used data from your farm. Now, they want to up their subscription fees for farmers (including you) to use their model.
+The company becomes better at identifying ripe fruits because they used data from your farm. Now, they want to up their subscription fees for farmers (including you) to use their model.
+
+<div style="height: 1.0em;"></div>
 
 Is that fair?
+
+<div style="height: 0.5em;"></div>
 
 Do you have any suggestions or solutions?
 :::
 
-# 💻 Classification: Your Turn!
+## 🗣️ Discuss: Data Ownership (Opt.) {.optional-bg background-color="#FBF7EC"}
+<hr>
+
+:::{.ltblue-container .fourtyeightpt-font}
+Read [Who Really Owns Your Farm's Data?](https://www.dairyherd.com/news/business/who-really-owns-your-farms-data)
+:::
+
+# 💻 Classification:<br>Your Turn!
 
 ## Classification Activity - Train
 <hr>
+:::{.fourtyeightpt-font}
+**Materials Needed:** 
+:::
 
 :::{.gray-container .fourtyeightpt-font}
 - Fruit Assortment
   - 🍎 🍏 Apples, 🍊 Orange, 🔴 Ball
-- 💻 Device
+- 💻 Device with webcam
 - Lab sheet
+- Pencil
 :::
 
 
@@ -503,17 +456,23 @@ Do you have any suggestions or solutions?
 :::
 
 
-## 🚀 Let's Go
+## 💻 Teachable Machine
 <hr>
+<div style="height: 1.5em;"></div>
 
-:::{.fourtyeightpt-font}
-**💻 Go to Teachable Machine at:**
-
-
-[tinyurl.com/google-tm](https://tinyurl.com/google-tm){target="_blank"}
+:::{.fourtyeightpt-font style="text-align: center;"}
+**Go to:**
 :::
 
-*** We'll walk through this together!
+:::{.gray-container .fourtyeightpt-font style="text-align: center; padding: 40px 20px; margin: 30px auto;"}
+[teachablemachine.withgoogle.com](https://teachablemachine.withgoogle.com){target="_blank"}
+:::
+
+<div style="height: 0.5em;"></div>
+
+:::{.fourtyeightpt-font style="text-align: center;"}
+Work through the steps in the student workbook.
+:::
 
 # Evaluate Your Model!
 
@@ -534,7 +493,7 @@ Do you have any suggestions or solutions?
 
 ![](images/tm_preview.png){width="60%"}
 :::
-::: {.column width="50%" .fragment}
+::: {.column width="50%" .fragment .thirtyfourpt-font}
 **📝 Now test your model!**
 
 - Hold up each of your objects on your handout to the camera
@@ -573,7 +532,6 @@ Do you have any suggestions or solutions?
 
 ## How Does Your Model Work?
 <hr>
-Prioritize understanding big picture over math
 
 ```{=html}
 <center>

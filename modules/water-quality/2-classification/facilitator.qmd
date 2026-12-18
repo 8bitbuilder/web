@@ -55,7 +55,7 @@ format:
 ::: {.fg-hero}
 <!-- [{{SUBJECT_AREA}}]{.fg-tag .fg-tag-light} [{{GRADE_BAND}}]{.fg-tag .fg-tag-light} [{{CODING_LANGUAGE}}]{.fg-tag .fg-tag-light} -->
 
-[Learn and apply ideas around image classification, neural networks, and color, as well as how they can be used to monitor water quality.]{.lead}
+[How can we monitor water quality using image classification, neural networks, and color?]{.lead}
 
 <!-- [▶ Open Slide Deck](https://appalachianaicorps.org/modules/water-quality/2-classification/slides.html#/title-slide){.fg-btn}
 [📄 Student Handout](https://docs.google.com/document/d/1YlHKArDan-SWoDWpHBdIyw4bPZv3ZG8LF711mCvDTAk/copy){.fg-btn-outline} -->
@@ -705,9 +705,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
 <!-- #whole-class-videos lets other parts of the page link here: [text](#whole-class-videos) -->
 ::: {.fg-card .fg-linklist #whole-class-videos}
-[Whole-Class Videos]{.fg-card-header}
+[Whole-Class Videos & Resources]{.fg-card-header}
 
 - [PBS Convolutional Neural Networks](http://youtube.com/watch?si=ur273VN6VpnoqXoZ&v=oV3ZY6tJiA0&feature=youtu.be) [YouTube]{.fg-tag .fg-tag-torch}
+
+- [Who Really Owns Your Farm's Data?](https://www.dairyherd.com/news/business/who-really-owns-your-farms-data) [Article]{.fg-tag .fg-tag-globe}
+
+- [Ag Data Transparent](https://www.agdatatransparent.com/) [Website]{.fg-tag .fg-tag-globe}
 :::
 
 ::: {.fg-card .fg-linklist #additional-background-resources}

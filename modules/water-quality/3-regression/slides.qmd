@@ -11,7 +11,7 @@ format:
     theme: [simple, aaic_slides_style.scss]
     mainfont: Montserrat
     slide-number: true
-    smaller: false
+    smaller: true
     transition: fade
     background-transition: fade
     highlight-style: tango
@@ -58,6 +58,8 @@ format:
         \setbeamercolor{palette quaternary}{bg=mycolor, fg=white}
         \setbeamertemplate{footline}{}
         \setbeamercolor{section title}{fg=white}
+filters:
+  - big-emoji.lua
 jupyter: python3
 execute:
   echo: true
