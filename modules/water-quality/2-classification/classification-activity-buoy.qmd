@@ -1,7 +1,7 @@
 ---
-title: "Classification Activity - Buoy"
+title: "Classification - Evaluate"
 crossref:
-  lst-title: "🎯 Checkpoint 4."
+  lst-title: "🎯 Checkpoint 2."
   lst-labels: alpha a
 format: live-html
 body-classes: gray-sides wb-page lesson-2
@@ -9,16 +9,45 @@ body-classes: gray-sides wb-page lesson-2
 
 {{< include _lesson-nav.qmd >}}
 
-::: {.wb-lead}
-🛟 On the last page, you trained your a model to classify apples and oranges. Now, let's first see a video of how the classifier in the buoy works.
+## 🧪 Evaluate Your Classifier
+
+While some models can be very accurate and high quality, others may struggle. Now, let's put your model to the test to see how it performs. To do this, you'll use the "Preview" pane on the right side of the Teachable Machine screen.
+
+![](images/tm_preview.png){width="30%"}
+
+### Putting it to the Test
+
+::: {.wb-tip}
+📄 Get your lab sheet ready. Let's record some results!
 :::
 
-## 🎥 Watch: The Buoy's Classifier
+::: {.wb-steps}
+1.  **Trade your apple and orange with another group.** No group should have the exact same fruits you trained the model with.
 
-```{=html}
-<video class="wb-video" controls>
-  <source src="images/buoy-classification.mp4" type="video/mp4">
-  Your browser does not support the video tag.
-</video>
+2.  **Take your lab sheet and review the observation table.** The first item to test is an apple. If the model works well, what will it predict? Record this in the second column.
+
+3.  **Next, hold the apple up to your camera.** What does the model predict it is? Record this in the third column of your lab sheet.
+
+4.  **The model also reports confidence in its prediction.** Record this percent confidence in the fourth column of your sheet.
+
+5.  **Repeat this process** for all other objects on the lab sheet.
+:::
+
+## 👀 Reflecting
+
+:::{#lst-model-performance}
+
+```{pyodide}
+#| include: false
+
+# Fake block to make checkpoint work
 ```
 
+How did your model perform?
+Were any objects classified incorrectly?
+Were any objects classified with low confidence (< 80%)?
+
+Discuss these questions (and your model) with your group.
+
+Model Performance
+:::

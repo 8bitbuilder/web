@@ -517,8 +517,6 @@ Read [Who Really Owns Your Farm's Data?](https://www.dairyherd.com/news/business
 [1]{.page-num} [A]{.cp-letter}
 :::
 
-<div style="height: 1.5em;"></div>
-
 :::{.fourtyeightpt-font style="text-align: center;"}
 **Go to:**
 :::
