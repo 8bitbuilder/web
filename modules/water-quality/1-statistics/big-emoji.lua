@@ -1,7 +1,10 @@
 -- Slide markup helpers that work in both revealjs (HTML) and PowerPoint.
 --
 --   [🎯]{.big-emoji}              enlarged emoji (size="48" to override, in pt)
---   [3]{.page-num}                📄 page icon with the number on top
+--   [3]{.page-num}                💻 computer-workbook page: laptop icon with
+--                                 the number on top
+--   [3]{.ws-num}                  ✏️ paper-worksheet marker: a dashed "paper
+--                                 tag" with a pencil and the text (3, Q3, ...)
 --   [A]{.cp-letter}               checkpoint-letter badge, styled like the
 --                                 student workbook pages (.wb-cp-badge)
 --
@@ -22,10 +25,15 @@
 -- heading gets .checkpoint-slide (styled in aaic_slides_style.scss). PPTX: the
 -- normal title is replaced by a drawn band shape holding the title text, since
 -- added shapes can only sit on top of the template's title, never behind it.
+-- If the corner holds only a .ws-num (worksheet, no computer markers), the band
+-- is the worksheet yellow instead (.worksheet-slide in HTML).
 
 local ORANGE   = "E8542E"
 local DARK     = "1F3A44"
 local PIXEL    = "Press Start 2P"
+local TEAL     = "00746F"   -- worksheet tag border/text (AAIC Valley)
+local WS_BAND  = "FFF6D6"   -- worksheet title band (keep in step with $ws-band in the scss)
+local WS_LINE  = "E8D58A"
 
 local function esc(s)
   return (s:gsub("&", "&amp;"):gsub("<", "&lt;"):gsub(">", "&gt;"))
@@ -66,16 +74,31 @@ local function page_num(el)
   local n = pandoc.utils.stringify(el.content)
   if quarto.doc.is_format("html") then
     return pandoc.Span({
-      pandoc.Span("📄", { class = "page-num-icon" }),
+      pandoc.Span("💻", { class = "page-num-icon" }),
       pandoc.Span(n, { class = "page-num-n" }),
     }, { class = "page-num", title = "Workbook page " .. n })
   elseif quarto.doc.is_format("pptx") then
     local pt = size_of(el, 50)
     return pandoc.RawInline("openxml",
-      run("📄", { sz = pt }) ..
+      run("💻", { sz = pt }) ..
       run(n, { sz = pt * 0.6, bold = true, color = DARK, font = PIXEL, baseline = 30000 }))
   end
-  return pandoc.Inlines({ pandoc.Str("📄 p." .. n) })
+  return pandoc.Inlines({ pandoc.Str("💻 p." .. n) })
+end
+
+local function ws_num(el)
+  local n = pandoc.utils.stringify(el.content)
+  if quarto.doc.is_format("html") then
+    return pandoc.Span({
+      pandoc.Span("✏️", { class = "ws-num-icon" }),
+      pandoc.Span(n, { class = "ws-num-n" }),
+    }, { class = "ws-num", title = "Worksheet " .. n })
+  elseif quarto.doc.is_format("pptx") then
+    local pt = size_of(el, 28)
+    return pandoc.RawInline("openxml",
+      run("✏️ ", { sz = pt }) .. run(n, { sz = pt, bold = true, color = TEAL, font = PIXEL }))
+  end
+  return pandoc.Inlines({ pandoc.Str("✏️ " .. n) })
 end
 
 local function cp_letter(el)
@@ -94,6 +117,7 @@ local function Span(el)
   if el.classes:includes("big-emoji") then return big_emoji(el) end
   if el.classes:includes("page-num") then return page_num(el) end
   if el.classes:includes("cp-letter") then return cp_letter(el) end
+  if el.classes:includes("ws-num") then return ws_num(el) end
   return nil
 end
 
@@ -120,7 +144,8 @@ local function shape(name, x, y, w, h, runs, opts)
     sppr = sppr .. '<a:noFill/>'
   end
   if opts.border then
-    sppr = sppr .. '<a:ln w="' .. (opts.border_w or 25400) .. '"><a:solidFill><a:srgbClr val="' .. opts.border .. '"/></a:solidFill></a:ln>'
+    sppr = sppr .. '<a:ln w="' .. (opts.border_w or 25400) .. '"><a:solidFill><a:srgbClr val="' .. opts.border .. '"/></a:solidFill>'
+      .. (opts.dash and '<a:prstDash val="dash"/>' or '') .. '</a:ln>'
   end
   if opts.shadow then
     sppr = sppr .. '<a:effectLst><a:outerShdw blurRad="0" dist="38100" dir="2700000" algn="tl" rotWithShape="0">'
@@ -166,13 +191,24 @@ local function corner(div)
       x = x - 0.12 * EMU
     end
 
+    local ws = find_class(div, "ws-num")
+    if ws then
+      local label = "✏️ " .. pandoc.utils.stringify(ws.content)
+      local w = (0.35 + 0.17 * utf8.len(label)) * EMU
+      x = x - w
+      xml = xml .. shape("Worksheet tag", x, top, w, 0.55 * EMU,
+        run(label, { sz = 18, bold = true, color = TEAL, font = PIXEL }),
+        { fill = "FFFFFF", border = TEAL, dash = true })
+      x = x - 0.12 * EMU
+    end
+
     local page = find_class(div, "page-num")
     if page then
       local w, h = 0.6 * EMU, 0.62 * EMU
       x = x - w
       local y = top - 0.04 * EMU
       xml = xml
-        .. shape("Page icon", x, y, w, h, run("📄", { sz = 38 }), {})
+        .. shape("Page icon", x, y, w, h, run("💻", { sz = 38 }), {})
         .. shape("Page number", x, y + 0.04 * EMU, w, h,
              run(pandoc.utils.stringify(page.content),
                { sz = 18, bold = true, color = DARK, font = PIXEL }), {})
@@ -188,21 +224,28 @@ local function checkpoint_titles(doc)
   local blocks = doc.blocks
   for i, b in ipairs(blocks) do
     if b.t == "Header" and b.level == 2 then
-      local has_corner = false
+      local has_corner, worksheet_only = false, false
       for j = i + 1, #blocks do
         local nb = blocks[j]
         if nb.t == "Header" and nb.level <= 2 then break end
-        if nb.t == "Div" and nb.classes:includes("slide-corner") then has_corner = true; break end
+        if nb.t == "Div" and nb.classes:includes("slide-corner") then
+          has_corner = true
+          worksheet_only = find_class(nb, "ws-num") ~= nil
+            and find_class(nb, "page-num") == nil and find_class(nb, "cp-letter") == nil
+          break
+        end
       end
       if has_corner then
         if quarto.doc.is_format("html") then
           b.classes:insert("checkpoint-slide")
+          if worksheet_only then b.classes:insert("worksheet-slide") end
         elseif quarto.doc.is_format("pptx") then
           local title = pandoc.utils.stringify(b.content)
           b.content = {}   -- empty heading: new slide, no template title box
           local band = shape("Checkpoint title", TITLE.x, TITLE.y, TITLE.w, TITLE.h,
             run(title, { sz = b.classes:includes("small-title") and 30 or 32, scheme = "tx2", font = "+mj-lt" }),
-            { fill = "F1F9F9", border = "DCDCDC", border_w = 12700, align = "l", inset = 0.12 * EMU })
+            { fill = worksheet_only and WS_BAND or "F1F9F9", border = worksheet_only and WS_LINE or "DCDCDC",
+              border_w = 12700, align = "l", inset = 0.12 * EMU })
           blocks:insert(i + 1, pandoc.RawBlock("openxml", band))
         end
       end

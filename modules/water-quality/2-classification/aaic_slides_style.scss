@@ -259,7 +259,7 @@ figcaption {
 }
 /*-- scss:rules --*/
 
-// Workbook page marker: 📄 with the page number on top  ([3]{.page-num})
+// Computer-workbook page marker: 💻 with the page number on its screen  ([3]{.page-num})
 .page-num {
   position: relative;
   display: inline-flex;
@@ -272,7 +272,7 @@ figcaption {
 .page-num-icon { font-size: 2.5em; }
 .page-num-n {
   position: absolute;
-  top: 55%;
+  top: 42%;   // sits on the laptop's screen
   left: 50%;
   transform: translate(-50%, -50%);
   font-family: 'Press Start 2P', ui-monospace, monospace;
@@ -300,6 +300,27 @@ figcaption {
   box-shadow: 3px 3px 0 #1f3a44;
 }
 
+// Paper-worksheet marker: a dashed "paper tag" with a pencil  ([3]{.ws-num}, [Q3]{.ws-num})
+// Deliberately unlike the orange pixel badge, so screen vs. paper reads at a glance.
+.ws-num {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  vertical-align: middle;
+  margin-right: 0.45em;
+  padding: 0.15em 0.5em;
+  line-height: 1;
+  background: #FFFFFF;
+  border: 2px dashed #00746F;
+  border-radius: 4px;
+}
+.ws-num-icon { font-size: 1.3em; }
+.ws-num-n {
+  font-family: 'Press Start 2P', ui-monospace, monospace;
+  font-size: 1em;
+  color: #00746F;
+}
+
 // Pin markers to the slide's upper-right corner  (::: {.slide-corner})
 .reveal .slides section .slide-corner {
   position: absolute;
@@ -321,6 +342,16 @@ figcaption {
   border: 1px solid #dcdcdc;
   border-radius: 5px;
   padding: 0.2em 4.5em 0.2em 0.4em;   // right padding leaves room for the markers
+}
+// Worksheet-only checkpoint slides (corner holds just a .ws-num): yellow "paper" band.
+// Match $ws-band to the colour of the printed worksheet paper if you use coloured paper.
+$ws-band: #FFF6D6;
+.reveal .slides section.worksheet-slide > h2 {
+  background-color: $ws-band;
+  border-color: #E8D58A;
+}
+.reveal .slides section.checkpoint-slide.worksheet-slide .slide-corner {
+  top: 27px;   // the lone tag is shorter than the 💻 icon: centre it in the band
 }
 .reveal .slides section.checkpoint-slide .slide-corner {
   top: 0.35em;

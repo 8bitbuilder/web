@@ -104,7 +104,7 @@ Later this semester, we will be deploying these water quality buoys!
 </center>
 ```
 
-## The Buoy: Test Strips
+## Buoy: Test Strips
 <hr>
 
 :::{.fourtyeightpt-font .incremental}
@@ -113,7 +113,7 @@ Later this semester, we will be deploying these water quality buoys!
   - The buoy's strips are just made a bit differently...
 :::
 
-## The Buoy: Test Strips
+## Buoy: Test Strips
 <hr>
 
 ![](images/test_strip_roll_assembly_1.png)
@@ -122,7 +122,7 @@ Later this semester, we will be deploying these water quality buoys!
 **Start with the same test strips**
 :::
 
-## The Buoy: Test Strips
+## Buoy: Test Strips
 <hr>
 
 ![](images/test_strip_roll_assembly_2.png)
@@ -131,7 +131,7 @@ Later this semester, we will be deploying these water quality buoys!
 **Remove the pads and adhere onto a long strip of material**
 :::
 
-## The Buoy: Test Strips
+## Buoy: Test Strips
 <hr>
 
 ![](images/test_strip_roll_assembly_3.png)
@@ -140,7 +140,7 @@ Later this semester, we will be deploying these water quality buoys!
 **Roll up strip inside canister**
 :::
 
-## The Buoy: Test Strips
+## Buoy: Test Strips
 <hr>
 
 ![](images/test_strip_roll_assembly_4.png)
@@ -149,98 +149,130 @@ Later this semester, we will be deploying these water quality buoys!
 **Strip dispenses out of the canister to be fed through the roller**
 :::
 
-## The Buoy: Other Parts!
+## Buoy: Other Parts!
 <hr>
+
+::: {.slide-corner}
+[Q1]{.ws-num}
+:::
 
 ![](images/buoy_diagram_modified.png){fig-align="center"}
 
-## The Buoy: Test Strip Roll Container
+## Buoy: Test Strip Container
 <hr>
+
+::: {.slide-corner}
+[Q1]{.ws-num}
+:::
 
 :::: {.columns}
 ::: {.column width="55%"}
 ![](images/buoy_diagram_modified_container.png)
 :::
 ::: {.column width="45%"}
-#### Container for Test Strip Roll
+### Container for Test Strip Roll
 The canister stores the rolled-up test strip and feeds it out as the motor and rollers advances it.
 :::
 ::::
 
-## The Buoy: Water Contact
+## Buoy: Water Contact
 <hr>
+
+::: {.slide-corner}
+[Q1]{.ws-num}
+:::
 
 :::: {.columns}
 ::: {.column width="55%"}
 ![](images/buoy_diagram_modified_watercontact.png)
 :::
 ::: {.column width="45%"}
-#### Water Contact
+### Water Contact
 There is an opening in a chamber of the canister, allowing the strip to contact the water.
 :::
 ::::
 
-## The Buoy: Test Strip
+## Buoy: Test Strip
 <hr>
+
+::: {.slide-corner}
+[Q1]{.ws-num}
+:::
 
 :::: {.columns}
 ::: {.column width="55%"}
 ![](images/buoy_diagram_modified_teststrip.png)
 :::
 ::: {.column width="45%"}
-#### Test Strip
+### Test Strip
 The test strip feeds up from the canister and through the rollers.
 :::
 ::::
 
-## The Buoy: Test Strip Pad
+## Buoy: Test Strip Pad
 <hr>
+
+::: {.slide-corner}
+[Q1]{.ws-num}
+:::
 
 :::: {.columns}
 ::: {.column width="55%"}
 ![](images/buoy_diagram_modified_teststrippad.png)
 :::
 ::: {.column width="45%"}
-#### Test Strip Pad
+### Test Strip Pad
 The reactive pad on the strip changes color when exposed to nitrates in water.
 :::
 ::::
 
-## The Buoy: Rollers
+## Buoy: Rollers
 <hr>
+
+::: {.slide-corner}
+[Q1]{.ws-num}
+:::
 
 :::: {.columns}
 ::: {.column width="55%"}
 ![](images/buoy_diagram_modified_rollers.png)
 :::
 ::: {.column width="45%"}
-#### Rollers
+### Rollers
 The rollers grip the test strip and advance it.
 :::
 ::::
 
-## The Buoy: Motor
+## Buoy: Motor
 <hr>
+
+::: {.slide-corner}
+[Q1]{.ws-num}
+:::
 
 :::: {.columns}
 ::: {.column width="55%"}
 ![](images/buoy_diagram_modified_motor.png)
 :::
 ::: {.column width="45%"}
-#### Motor
+### Motor
 The motor drives the rollers, which grip and advance the test strip.
 :::
 ::::
 
-## The Buoy: Camera
+## Buoy: Camera
 <hr>
+
+::: {.slide-corner}
+[Q1]{.ws-num}
+:::
 
 :::: {.columns}
 ::: {.column width="55%"}
 ![](images/buoy_diagram_modified_camera.png)
 :::
 ::: {.column width="45%"}
-#### Camera
+### Camera
 The camera acts like the "eyes" of the buoy. It watches for a pad to come into frame and, when it does, also takes a photo.
 :::
 ::::
@@ -262,7 +294,7 @@ Thinking back to the nitrates activity from last week...
 <hr>
 
 ::: {.thirtyfourpt-font}
-**Which banana(s) would you eat?**
+**🗣️ Which banana(s) would you eat?**
 :::
 
 ![Source: [US Department of Agriculture](https://www.ams.usda.gov/sites/default/files/media/Bananas_Visual_Aid%5B1%5D.pdf)](images/banana_ripeness_scale_usda.png)
@@ -281,6 +313,10 @@ Thinking back to the nitrates activity from last week...
 
 ## Intro to Classification
 <hr>
+
+::: {.slide-corner}
+[Define]{.ws-num}
+:::
 
 :::{.fourtyeightpt-font}
 - Making this decision—judging if a fruit/vegetable is ripe (or not)—is called *classification*.
@@ -439,8 +475,13 @@ Read [Who Really Owns Your Farm's Data?](https://www.dairyherd.com/news/business
 
 # 💻 Classification:<br>Your Turn!
 
-## 🎯 Classification Activity - Train
+## 🎯 Classification - Train
 <hr>
+
+::: {.slide-corner}
+[1]{.page-num} [A]{.cp-letter}
+:::
+
 :::{.fourtyeightpt-font}
 **Materials Needed:** 
 :::
@@ -449,13 +490,16 @@ Read [Who Really Owns Your Farm's Data?](https://www.dairyherd.com/news/business
 - Fruit Assortment
   - 🍎 🍏 Apples, 🍊 Orange, 🔴 Ball
 - 💻 Device with webcam
-- Lab sheet
-- Pencil
 :::
 
 
 ## 🎯 Teachable Machine
 <hr>
+
+::: {.slide-corner}
+[1]{.page-num} [A]{.cp-letter}
+:::
+
 [![](images/teachable_machine_logo.png)](https://teachablemachine.withgoogle.com){target="_blank" rel="nofollow"}
 
 :::{.gray-container .fourtyeightpt-font}
@@ -466,6 +510,11 @@ Read [Who Really Owns Your Farm's Data?](https://www.dairyherd.com/news/business
 
 ## 🎯 Teachable Machine
 <hr>
+
+::: {.slide-corner}
+[1]{.page-num} [A]{.cp-letter}
+:::
+
 <div style="height: 1.5em;"></div>
 
 :::{.fourtyeightpt-font style="text-align: center;"}

@@ -13,17 +13,15 @@
   </button>
   <ul class="dropdown-menu" aria-labelledby="lessonNavDropdown">
     <li><h6 class="dropdown-header">Lesson Contents</h6></li>
-    <li><a class="dropdown-item" href="index.html">1. Intro to the Buoy</a></li>
-    <li><a class="dropdown-item" href="intro-classification.html">2. Intro to Classification</a></li>
     <li><hr class="dropdown-divider"></li>
-    <li><a class="dropdown-item" href="classification-activity-train.html">3. Classification - Train</a></li>
-    <li><a class="dropdown-item" href="classification-activity-buoy.html">4. Classification - Buoy</a></li>
+    <li><a class="dropdown-item" href="classification-activity-train.html">1. Classification - Train</a></li>
+    <li><a class="dropdown-item" href="classification-activity-buoy.html">2. Classification - Buoy</a></li>
     <li><hr class="dropdown-divider"></li>
-    <li><a class="dropdown-item" href="inside-classification.html">5. How Does It Work?</a></li>
-    <li><a class="dropdown-item" href="color-activity.html">6. Color Activity</a></li>
-    <li><a class="dropdown-item" href="computers-color.html">7. Computers &amp; Color</a></li>
+    <li><a class="dropdown-item" href="inside-classification.html">3. How Does It Work?</a></li>
+    <li><a class="dropdown-item" href="color-activity.html">4. Color Activity</a></li>
+    <li><a class="dropdown-item" href="computers-color.html">5. Computers &amp; Color</a></li>
     <li><hr class="dropdown-divider"></li>
-    <li><a class="dropdown-item" href="#">8. Exit Ticket</a></li>
+    <li><a class="dropdown-item" href="#">6. Exit Ticket</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><a class="dropdown-item" href="#">Optional Exercise</a></li>
   </ul>
