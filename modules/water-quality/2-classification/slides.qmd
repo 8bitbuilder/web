@@ -90,7 +90,7 @@ In this lesson, you will apply ideas around image classification, neural network
 
 Later this semester, we will be deploying these water quality buoys!
 
-![](images/smokey_buoy.png){fig-align="center"}
+![](images/static_buoy_image.png){fig-align="center"}
 
 ## 🎥 Buoy In Action!
 <hr>
@@ -118,28 +118,36 @@ Later this semester, we will be deploying these water quality buoys!
 
 ![](images/test_strip_roll_assembly_1.png)
 
+:::{.fourtyeightpt-font}
 **Start with the same test strips**
+:::
 
 ## The Buoy: Test Strips
 <hr>
 
 ![](images/test_strip_roll_assembly_2.png)
 
+:::{.fourtyeightpt-font}
 **Remove the pads and adhere onto a long strip of material**
+:::
 
 ## The Buoy: Test Strips
 <hr>
 
 ![](images/test_strip_roll_assembly_3.png)
 
+:::{.fourtyeightpt-font}
 **Roll up strip inside canister**
+:::
 
 ## The Buoy: Test Strips
 <hr>
 
 ![](images/test_strip_roll_assembly_4.png)
 
+:::{.fourtyeightpt-font}
 **Strip dispenses out of the canister to be fed through the roller**
+:::
 
 ## The Buoy: Other Parts!
 <hr>
@@ -431,7 +439,7 @@ Read [Who Really Owns Your Farm's Data?](https://www.dairyherd.com/news/business
 
 # 💻 Classification:<br>Your Turn!
 
-## Classification Activity - Train
+## 🎯 Classification Activity - Train
 <hr>
 :::{.fourtyeightpt-font}
 **Materials Needed:** 
@@ -446,7 +454,7 @@ Read [Who Really Owns Your Farm's Data?](https://www.dairyherd.com/news/business
 :::
 
 
-## 💻 Teachable Machine
+## 🎯 Teachable Machine
 <hr>
 [![](images/teachable_machine_logo.png)](https://teachablemachine.withgoogle.com){target="_blank" rel="nofollow"}
 
@@ -456,7 +464,7 @@ Read [Who Really Owns Your Farm's Data?](https://www.dairyherd.com/news/business
 :::
 
 
-## 💻 Teachable Machine
+## 🎯 Teachable Machine
 <hr>
 <div style="height: 1.5em;"></div>
 
@@ -476,7 +484,7 @@ Work through the steps in the student workbook.
 
 # Evaluate Your Model!
 
-## Evaluate Your Classifier
+## 🎯 Evaluate Your Classifier
 <hr>
 
 :::{.activity-text}
@@ -484,7 +492,7 @@ Work through the steps in the student workbook.
 - Let's put your model to the test!
 :::
 
-## Evaluate Your Classifier
+## 🎯 Evaluate Your Classifier
 <hr>
 
 :::: {.columns}
@@ -530,7 +538,7 @@ Work through the steps in the student workbook.
 - CNNs are trained to recognize patterns in images
 :::
 
-## How Does Your Model Work?
+## How Does Your Model Work? #1
 <hr>
 
 ```{=html}
@@ -546,7 +554,7 @@ Work through the steps in the student workbook.
 </center>
 ```
 
-## How Does Your Model Work?
+## How Does Your Model Work? #2
 <hr>
 
 ```{=html}
@@ -562,19 +570,30 @@ Work through the steps in the student workbook.
 </center>
 ```
 
-## 🗣️ Discuss: How Does Your Model Work?
+## 🗣️ Discuss: Neural Networks #1
 <hr>
 
-:::{.ltblue-container .thirtyfourpt-font}
-🎯 **Checkpoint 5. a**
+:::{.ltblue-container .fourtyeightpt-font}
+Contrast how each layer type works in a neural net: 
 
-Contrast how each layer type works in a neural net:  
   - the input layer  
   - the hidden layers, and  
   - the output layer  
-
-What might each layer do if your model is trying to classify whether or not an image is a cow? 🐮
 :::
+
+## 🎯 Neural Networks Applied
+<hr>
+
+:::{.fourtyeightpt-font}
+Imagine the model below is trying to determine if an image is a 🐮cow🐮 or not? 
+:::
+
+:::{.thirtyfourpt-font}
+1) What is the name of each layer?
+2) What might be the function of each layer?
+:::
+
+![](<images/neural_network_graphic organizer.png>){fig-align="center" height="350" style="margin-top: -25px;"}
 
 # Computers & Color
 
@@ -626,12 +645,8 @@ Each color is a combination of three values:
 
 # 🎨 Computers & Color Activity (Pt. 1)
 
-## Color --> RGB Values
+## 🎯 Color --> RGB Values
 <hr>
-
-:::{.ltblue-container .thirtyfourpt-font}
-🎯 **Checkpoint 6. a:** Exploring color and RGB Values
-:::
 
 :::{.gray-container .thirtyfourpt-font}
 **Materials Needed:**  
@@ -639,48 +654,39 @@ Each color is a combination of three values:
 - 💻 [APPLET](../RGB-Applet-1.html){target="_blank" rel="noopener"}
 - 🍎🍊🍏 Fruit from previous activity
 - 📝 Handout
+- ✏️ Pencil
 :::
 
-## Color --> RGB Values
+## 🎯 Color --> RGB Values
 <hr>
 
 :::{.activity-text}
 - Use the applet and follow the instructions on the handout.  
 
-- We will do the first together!
-:::
-
-## Colors --> RGB Values
-<hr>
-
-:::{.activity-text} 
-- We learned every pixel has a value for Red (R), Green (G), and Blue (B)
-- Each value can range from 0 to 255
+- Recall:
+  - We learned every pixel has a value for Red ([**R**]{style="color: #ff0000;"}), Green ([**G**]{style="color: #00ff00;"}), and Blue ([**B**]{style="color: #0000ff;"})
+  - Each value can range from 0 to 255
 :::
 
 # 🎨 Computers & Color Activity (Pt. 2)
 
-## RGB Values --> Color
+## 🎯 RGB Values --> Color
 <hr>
-
-:::{.ltblue-container .thirtyfourpt-font}
-🎯 **Checkpoint 7. a:** Using RGB Values to Create Color
-:::
 
 :::{.gray-container .thirtyfourpt-font}
 **Materials Needed:**  
 
 - 💻 Slider Tool on Pg. 7
 - 📝 Handout
+- ✏️ Pencil
 :::
 
-## Using RGB Values to Create Color
+## 🎯 Using RGB Values to Create Color
 <hr>
 
-:::{.activity-text .line-height .incremental}
+:::{.activity-text .line-height}
 - Use the slider tool below to convert the RGB values to colors
 - Record your answers on the handout
-- We'll do one together!
 :::
 
 :::{.gray-container}
@@ -766,18 +772,19 @@ Each color is a combination of three values:
 
 :::
 
-## Using RGB Values to Create Color
+## 🎯 Using RGB Values to Create Color
 <hr>
 
-:::{.ltblue-container .thirtyfourpt-font}
+:::{.fourtyeightpt-font}
 
-🎯 **Checkpoint 7. b:** Use the slider tool!  
+- What color does this RGB value represent?
 
-What color does this RGB value represent? (110, 164, 212)  
-
-Just like the computer, predict what fruit this could be from!
+:::{.ltblue-container .sixtypt-font style="width: fit-content; margin: 20px auto; padding: 10px 40px; text-align: center;"}
+**(110, 164, 212)**
 :::
 
+- Predict what fruit this image data could be drawn from!
+:::
 
 # 🎟️ Exit Ticket
 
@@ -806,5 +813,4 @@ Want to practice what we've learned?
 
 Try the **Exercises**.
 
-(Ask Your Teacher For the Link.)
 :::
