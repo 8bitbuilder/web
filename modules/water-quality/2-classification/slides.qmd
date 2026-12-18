@@ -154,7 +154,7 @@ Later this semester, we will be deploying these water quality buoys!
 
 ![](images/buoy_diagram_modified.png){fig-align="center"}
 
-## The Buoy: Container for Test Strip Roll
+## The Buoy: Test Strip Roll Container
 <hr>
 
 :::: {.columns}
