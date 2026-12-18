@@ -397,7 +397,7 @@ In image (b), what do you think...
   </tr>
 </table>
 
-## Multiclass Classification Example [^1]
+## Multiclass Classification Example
 <hr>
 ```{=html}
 <center>
@@ -408,7 +408,9 @@ In image (b), what do you think...
 </center>
 ```
 
-[^1]: Drake, A. (2025, April 26). AI for agriculture: How Georgians use robots on the farm [Video]. WRDW. https://www.wrdw.com/2025/04/26/ai-agriculture-how-georgians-use-robots-farm/
+::: {.source-note}
+Source: Drake, A. (2025, April 26). AI for agriculture: How Georgians use robots on the farm [Video]. WRDW. [https://www.wrdw.com/2025/04/26/ai-agriculture-how-georgians-use-robots-farm/](https://www.wrdw.com/2025/04/26/ai-agriculture-how-georgians-use-robots-farm/){target="_blank"}
+:::
 
 
 

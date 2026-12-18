@@ -321,6 +321,18 @@ figcaption {
   color: #00746F;
 }
 
+// Small grey source line under a video or other non-image media, styled like an
+// image caption  (::: {.source-note})
+.reveal .source-note {
+  width: 80%;
+  margin: 0.3em auto 0;
+  font-size: 18px;
+  line-height: 1.3;
+  color: #666666;
+  text-align: center;
+}
+.reveal .source-note p { margin: 0; }
+
 // Pin markers to the slide's upper-right corner  (::: {.slide-corner})
 .reveal .slides section .slide-corner {
   position: absolute;
