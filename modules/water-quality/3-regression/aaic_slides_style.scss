@@ -371,9 +371,9 @@ $ws-band: #FFF6D6;
 // left and what it means on the right  (::: {.where-answer})
 .reveal .where-answer p {
   display: grid;
-  grid-template-columns: 290px 1fr;
+  grid-template-columns: 302px 1fr;
   align-items: center;
-  column-gap: 22px;
+  column-gap: 14px;
   margin: 0 0 34px;
 }
 .reveal .where-answer { margin-top: 30px; }
