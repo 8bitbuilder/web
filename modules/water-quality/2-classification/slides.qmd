@@ -544,11 +544,15 @@ Work through the steps in the student workbook.
 ## 🎯 Evaluate Your Classifier
 <hr>
 
+::: {.slide-corner}
+[Q2]{.ws-num}  [2]{.page-num} [A]{.cp-letter}
+:::
+
 :::: {.columns}
 ::: {.column width="50%"}
 **Use the "Preview" pane on the right side of the Teachable Machine screen**
 
-![](images/tm_preview.png){width="60%"}
+![](images/tm_preview.png){height="420"}
 :::
 ::: {.column width="50%" .fragment .thirtyfourpt-font}
 **📝 Now test your model!**
@@ -587,7 +591,7 @@ Work through the steps in the student workbook.
 - CNNs are trained to recognize patterns in images
 :::
 
-## How Does Your Model Work? #1
+## 🎥 How Does Your Model Work? #1
 <hr>
 
 ```{=html}
@@ -603,7 +607,7 @@ Work through the steps in the student workbook.
 </center>
 ```
 
-## How Does Your Model Work? #2
+## 🎥 How Does Your Model Work? #2
 <hr>
 
 ```{=html}
@@ -630,19 +634,23 @@ Contrast how each layer type works in a neural net:
   - the output layer  
 :::
 
-## 🎯 Neural Networks Applied
+## 🎯 Neural Nets Applied
 <hr>
+
+::: {.slide-corner}
+[Q3]{.ws-num}
+:::
 
 :::{.fourtyeightpt-font}
 Imagine the model below is trying to determine if an image is a 🐮cow🐮 or not? 
 :::
 
-:::{.thirtyfourpt-font}
+:::{.thirtyfourpt-font .tight-list}
 1) What is the name of each layer?
 2) What might be the function of each layer?
 :::
 
-![](<images/neural_network_graphic organizer.png>){fig-align="center" height="350" style="margin-top: -25px;"}
+![](<images/neural_network_graphic organizer.png>){fig-align="center" height="325" style="margin-top: -25px;"}
 
 # Computers & Color
 
@@ -697,6 +705,10 @@ Each color is a combination of three values:
 ## 🎯 Color --> RGB Values
 <hr>
 
+::: {.slide-corner}
+[Q4]{.ws-num}  [3]{.page-num} [A]{.cp-letter}
+:::
+
 :::{.gray-container .thirtyfourpt-font}
 **Materials Needed:**  
 
@@ -708,6 +720,10 @@ Each color is a combination of three values:
 
 ## 🎯 Color --> RGB Values
 <hr>
+
+::: {.slide-corner}
+[Q4]{.ws-num}  [3]{.page-num} [A]{.cp-letter}
+:::
 
 :::{.activity-text}
 - Use the applet and follow the instructions on the handout.  
@@ -722,16 +738,24 @@ Each color is a combination of three values:
 ## 🎯 RGB Values --> Color
 <hr>
 
+::: {.slide-corner}
+[Q4]{.ws-num}  [4]{.page-num} [A]{.cp-letter}
+:::
+
 :::{.gray-container .thirtyfourpt-font}
 **Materials Needed:**  
 
-- 💻 Slider Tool on Pg. 7
+- 💻 Slider Tool (4a)
 - 📝 Handout
 - ✏️ Pencil
 :::
 
-## 🎯 Using RGB Values to Create Color
+## 🎯 RGB Values --> Color
 <hr>
+
+::: {.slide-corner}
+[Q4]{.ws-num}  [4]{.page-num} [A]{.cp-letter}
+:::
 
 :::{.activity-text .line-height}
 - Use the slider tool below to convert the RGB values to colors
@@ -821,7 +845,7 @@ Each color is a combination of three values:
 
 :::
 
-## 🎯 Using RGB Values to Create Color
+## 🗣️ Discuss: RGB Values --> Color
 <hr>
 
 :::{.fourtyeightpt-font}

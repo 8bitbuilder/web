@@ -259,6 +259,10 @@ figcaption {
 }
 /*-- scss:rules --*/
 
+// Worksheet yellow: the title band on worksheet-only slides and the paper panel on
+// slides with both markers. Match it to the printed worksheet paper if it is coloured.
+$ws-band: #FFF6D6;
+
 // Computer-workbook page marker: 💻 with the page number on its screen  ([3]{.page-num})
 .page-num {
   position: relative;
@@ -333,6 +337,36 @@ figcaption {
 }
 .reveal .source-note p { margin: 0; }
 
+// Corner with both a worksheet tag and computer markers (grouped by big-emoji.lua):
+// the title band turns grey and its right end becomes two full-height panels,
+// yellow for the paper worksheet and blue for the computer workbook.
+.reveal .slides section.checkpoint-slide:has(.corner-group) > h2 {
+  background-color: #f5f5f5;
+  padding-right: 275px;   // keep the title clear of the two panels
+}
+.reveal .slides section.checkpoint-slide .slide-corner:has(.corner-group) {
+  top: 0;
+  right: 0;
+  height: 103px;   // = the title band's height
+}
+.reveal .slides section .slide-corner:has(.corner-group) p {
+  height: 100%;
+  align-items: stretch;
+}
+.corner-group {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 8px 0 14px;
+  font-size: 0.85em;   // markers are em-sized: shrink them to fit the panels
+}
+.corner-paper    { background: $ws-band; }
+.corner-computer { background: #CFE8F3; border-radius: 0 5px 5px 0; }
+
+// Compact list: less space above the list and between its items  (:::{.tight-list})
+.reveal .tight-list { margin-top: -0.4em; }
+.reveal .tight-list ol, .reveal .tight-list ul { margin-top: 0; margin-bottom: 0; }
+.reveal .tight-list li { margin: 0; line-height: 1.25; }
+
 // Pin markers to the slide's upper-right corner  (::: {.slide-corner})
 .reveal .slides section .slide-corner {
   position: absolute;
@@ -355,9 +389,8 @@ figcaption {
   border-radius: 5px;
   padding: 0.2em 4.5em 0.2em 0.4em;   // right padding leaves room for the markers
 }
-// Worksheet-only checkpoint slides (corner holds just a .ws-num): yellow "paper" band.
-// Match $ws-band to the colour of the printed worksheet paper if you use coloured paper.
-$ws-band: #FFF6D6;
+// Worksheet-only checkpoint slides (corner holds just a .ws-num): yellow "paper" band
+// ($ws-band, defined at the top of the rules).
 .reveal .slides section.worksheet-slide > h2 {
   background-color: $ws-band;
   border-color: #E8D58A;

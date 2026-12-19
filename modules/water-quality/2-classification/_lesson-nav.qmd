@@ -17,11 +17,10 @@
     <li><a class="dropdown-item" href="classification-activity-train.html">1. Classification - Train</a></li>
     <li><a class="dropdown-item" href="classification-activity-buoy.html">2. Classification - Evaluate</a></li>
     <li><hr class="dropdown-divider"></li>
-    <li><a class="dropdown-item" href="inside-classification.html">3. How Does It Work?</a></li>
-    <li><a class="dropdown-item" href="color-activity.html">4. Color Activity</a></li>
-    <li><a class="dropdown-item" href="computers-color.html">5. Computers &amp; Color</a></li>
+    <li><a class="dropdown-item" href="color-activity.html">3. Color to RGB</a></li>
+    <li><a class="dropdown-item" href="computers-color.html">4. RGB to Color</a></li>
     <li><hr class="dropdown-divider"></li>
-    <li><a class="dropdown-item" href="#">6. Exit Ticket</a></li>
+    <li><a class="dropdown-item" href="#">5. Exit Ticket</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><a class="dropdown-item" href="#">Optional Exercise</a></li>
   </ul>

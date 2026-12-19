@@ -18,6 +18,10 @@
 --   ::: {.slide-corner}
 --   [3]{.page-num} [A]{.cp-letter}
 --   :::
+--   ::: {.slide-corner}
+--   [Q2]{.ws-num} [2]{.page-num} [A]{.cp-letter}   (both kinds: yellow paper
+--                                                   + blue computer panels)
+--   :::
 -- pins the markers to the upper-right corner of the slide. In PPTX they become
 -- real positioned shapes (true border + shadow, number on top of the 📄).
 -- A slide that has a .slide-corner block is treated as a checkpoint slide: its
@@ -26,7 +30,9 @@
 -- normal title is replaced by a drawn band shape holding the title text, since
 -- added shapes can only sit on top of the template's title, never behind it.
 -- If the corner holds only a .ws-num (worksheet, no computer markers), the band
--- is the worksheet yellow instead (.worksheet-slide in HTML).
+-- is the worksheet yellow instead (.worksheet-slide in HTML). If it holds both,
+-- the band is grey and its right end becomes a yellow (paper) panel and a blue
+-- (computer) panel, each the full height of the band.
 
 local ORANGE   = "E8542E"
 local DARK     = "1F3A44"
@@ -173,9 +179,32 @@ local function corner(div)
   if not div.classes:includes("slide-corner") then return nil end
 
   if quarto.doc.is_format("html") then
-    return div   -- positioned by .slide-corner in aaic_slides_style.scss
+    -- Positioned by .slide-corner in aaic_slides_style.scss. If the corner
+    -- holds both a worksheet tag and computer markers, each set goes in its
+    -- own coloured box (paper first, then computer) so the two read as
+    -- separate things. Anything else in the corner (e.g. a typed "|") is dropped.
+    local paper, computer = {}, {}
+    div:walk({ Span = function(sp)
+      if sp.classes:includes("ws-num") then table.insert(paper, sp)
+      elseif sp.classes:includes("page-num") or sp.classes:includes("cp-letter") then
+        table.insert(computer, sp)
+      end
+    end })
+    if #paper == 0 or #computer == 0 then return div end
+    local function group(items, kind)
+      local inl = {}
+      for _, it in ipairs(items) do table.insert(inl, it) end
+      return pandoc.Span(inl, { class = "corner-group corner-" .. kind })
+    end
+    div.content = { pandoc.Para({
+      group(paper, "paper"),
+      group(computer, "computer"),
+    }) }
+    return div
   elseif quarto.doc.is_format("pptx") then
-    -- Laid out right-to-left, vertically centred in the title band.
+    -- Laid out right-to-left, vertically centred in the title band:
+    -- computer markers (letter, then 💻 page) on the right, then the
+    -- worksheet tag. With both, each set sits on its own coloured box.
     local x      = TITLE.x + TITLE.w - 0.12 * EMU
     local top    = TITLE.y + (TITLE.h - 0.55 * EMU) / 2
     local xml    = ""
@@ -191,17 +220,6 @@ local function corner(div)
       x = x - 0.12 * EMU
     end
 
-    local ws = find_class(div, "ws-num")
-    if ws then
-      local label = "✏️ " .. pandoc.utils.stringify(ws.content)
-      local w = (0.35 + 0.17 * utf8.len(label)) * EMU
-      x = x - w
-      xml = xml .. shape("Worksheet tag", x, top, w, 0.55 * EMU,
-        run(label, { sz = 18, bold = true, color = TEAL, font = PIXEL }),
-        { fill = "FFFFFF", border = TEAL, dash = true })
-      x = x - 0.12 * EMU
-    end
-
     local page = find_class(div, "page-num")
     if page then
       local w, h = 0.6 * EMU, 0.62 * EMU
@@ -212,6 +230,29 @@ local function corner(div)
         .. shape("Page number", x, y + 0.04 * EMU, w, h,
              run(pandoc.utils.stringify(page.content),
                { sz = 18, bold = true, color = DARK, font = PIXEL }), {})
+      x = x - 0.12 * EMU
+    end
+
+    local ws = find_class(div, "ws-num")
+    if ws and (letter or page) then
+      -- blue "screen" box behind the computer markers (drawn first = behind)
+      local right = TITLE.x + TITLE.w
+      local left  = x - 0.02 * EMU
+      xml = shape("Computer panel", left, TITLE.y, right - left, TITLE.h, "", { fill = "CFE8F3" }) .. xml
+      x = left - 0.12 * EMU
+    end
+    if ws then
+      local label = "✏️ " .. pandoc.utils.stringify(ws.content)
+      local w = (0.35 + 0.17 * utf8.len(label)) * EMU
+      if letter or page then
+        -- yellow "paper" box behind the worksheet tag
+        local bw = w + 0.24 * EMU
+        xml = xml .. shape("Paper panel", x + 0.12 * EMU - bw, TITLE.y, bw, TITLE.h, "", { fill = WS_BAND })
+      end
+      x = x - w
+      xml = xml .. shape("Worksheet tag", x, top, w, 0.55 * EMU,
+        run(label, { sz = 18, bold = true, color = TEAL, font = PIXEL }),
+        { fill = "FFFFFF", border = TEAL, dash = true })
     end
     return pandoc.RawBlock("openxml", xml)
   end
@@ -224,14 +265,16 @@ local function checkpoint_titles(doc)
   local blocks = doc.blocks
   for i, b in ipairs(blocks) do
     if b.t == "Header" and b.level == 2 then
-      local has_corner, worksheet_only = false, false
+      local has_corner, worksheet_only, mixed = false, false, false
       for j = i + 1, #blocks do
         local nb = blocks[j]
         if nb.t == "Header" and nb.level <= 2 then break end
         if nb.t == "Div" and nb.classes:includes("slide-corner") then
           has_corner = true
-          worksheet_only = find_class(nb, "ws-num") ~= nil
-            and find_class(nb, "page-num") == nil and find_class(nb, "cp-letter") == nil
+          local ws = find_class(nb, "ws-num") ~= nil
+          local comp = find_class(nb, "page-num") ~= nil or find_class(nb, "cp-letter") ~= nil
+          worksheet_only = ws and not comp
+          mixed = ws and comp
           break
         end
       end
@@ -244,7 +287,8 @@ local function checkpoint_titles(doc)
           b.content = {}   -- empty heading: new slide, no template title box
           local band = shape("Checkpoint title", TITLE.x, TITLE.y, TITLE.w, TITLE.h,
             run(title, { sz = b.classes:includes("small-title") and 30 or 32, scheme = "tx2", font = "+mj-lt" }),
-            { fill = worksheet_only and WS_BAND or "F1F9F9", border = worksheet_only and WS_LINE or "DCDCDC",
+            { fill = worksheet_only and WS_BAND or (mixed and "F5F5F5" or "F1F9F9"),
+              border = worksheet_only and WS_LINE or "DCDCDC",
               border_w = 12700, align = "l", inset = 0.12 * EMU })
           blocks:insert(i + 1, pandoc.RawBlock("openxml", band))
         end
