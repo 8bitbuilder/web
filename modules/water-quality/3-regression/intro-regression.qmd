@@ -1,7 +1,7 @@
 ---
 title: "Intro to Regression"
 crossref:
-  lst-title: "🎯 Checkpoint 3."
+  lst-title: "🎯 Checkpoint 2."
   lst-labels: alpha a
 format: live-html
 body-classes: gray-sides wb-page lesson-3
@@ -45,7 +45,7 @@ body-classes: gray-sides wb-page lesson-3
 :::
 :::
 
-## 🛟 Smokey Buoy: Regression
+## 🛟 Buoy: Regression
 
 ::: {.wb-finish}
 - The buoy also uses regression to predict nitrate levels.

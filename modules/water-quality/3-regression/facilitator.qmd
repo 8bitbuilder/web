@@ -3,46 +3,15 @@
 # FACILITATOR GUIDE TEMPLATE
 # =====================================================================
 #
-# HOW TO EDIT THIS FILE (no coding experience needed)
-#
-#  1. Save a copy first. Name it facilitator.qmd and put it in the
-#     lesson's folder. Never edit the original template.
-#
-#  2. Fill in the blanks. Every blank looks like {{SOMETHING}}.
-#     Select the whole thing, including both sets of curly braces,
-#     and type your text over it. Tip: use Find (Ctrl+F / Cmd+F)
-#     and search for {{ to jump from blank to blank.
-#
-#  3. Leave the "structure" lines alone. Lines that start with :::
-#     open and close boxes, and they always come in pairs. Don't
-#     edit or delete one by itself. Also leave alone anything inside
-#     { } that comes right after a ] or ), such as {.fg-btn}.
-#
-#  4. Gray notes between <!-- and --> are instructions for you.
-#     They never show on the web page. You can leave them in.
-#
-#  5. To ADD another item (a card, panel, step, slide...):
-#     find its "COPY START" line, select everything from that line
-#     down to the matching "COPY END" line (including both lines),
-#     copy it, and paste it on a new line right after the COPY END.
-#
-#  6. To REMOVE an item: delete everything from its COPY START line
-#     down to its COPY END line (including both lines).
-#     To remove a whole section: delete from its "SECTION START"
-#     note down to its "SECTION END" note.
-#
-#  7. Don't edit anything below the line that says
-#     "STOP. DO NOT EDIT ANYTHING BELOW THIS LINE."
-#
-#  8. To see your changes, click "Preview" (Positron or RStudio)
-#     or run: quarto preview facilitator.qmd
-#     If the page looks broken, undo (Ctrl+Z / Cmd+Z) your last
-#     change. The usual cause is a deleted ::: line.
-#
-#  9. Educative features (extra supports for teachers) are ready-to-copy
-#     files in the folder _educative-features. Open the file, select
-#     all, copy, and paste it where you want it in this file. What goes
-#     in each feature is explained in educative-features-guide.qmd.
+# USAGE
+#  - Copy to <lesson>/facilitator.qmd; don't edit the template itself.
+#  - Replace every {{PLACEHOLDER}} (search for "{{").
+#  - Add/remove items by duplicating/deleting their ::: blocks; remove
+#    sections between their SECTION START/END notes.
+#  - Educative features: snippets in _educative-features/, documented
+#    in educative-features-guide.qmd.
+#  - Everything below "STOP. DO NOT EDIT ANYTHING BELOW THIS LINE." is
+#    shared page CSS/JS; change it here, not in individual guides.
 #
 # ---------------------------------------------------------------------
 # For maintainers: the page only matches the AAIC site when rendered
@@ -86,9 +55,9 @@ format:
 ::: {.fg-hero}
 <!-- [{{SUBJECT_AREA}}]{.fg-tag .fg-tag-light} [{{GRADE_BAND}}]{.fg-tag .fg-tag-light} [{{CODING_LANGUAGE}}]{.fg-tag .fg-tag-light} -->
 
-[Use color, scatterplots, and linear regression to help predict water quality.]{.lead}
+[How can we use color, scatterplots, and linear regression to predict water quality?]{.lead}
 
-<!-- [▶ Open Slide Deck](https://appalachianaicorps.org/modules/water-quality/3-regression/slides.html){.fg-btn}
+<!-- [▶ Open Slide Deck](https://appalachianaicorps.org/modules/water-quality/3-regression/slides.html#/title-slide){.fg-btn}
 [📄 Student Handout](https://docs.google.com/document/d/1wag0FSzDp6NchIcM4WAwIbBP_FqdIdcvL9YWwR8Mc8s/copy){.fg-btn-outline} -->
 :::
 
@@ -103,7 +72,6 @@ format:
 
 ::: {.fg-grid-3}
 
-<!-- ======== COPY START: one at-a-glance card ======== -->
 ::: {.fg-stat}
 [⏱]{.fg-stat-icon}
 
@@ -111,9 +79,7 @@ format:
 
 [Class time]{.fg-stat-label}
 :::
-<!-- ======== COPY END: one at-a-glance card ========== -->
 
-<!-- ======== COPY START: one at-a-glance card ======== -->
 <!-- ::: {.fg-stat}
 [🧰]{.fg-stat-icon}
 
@@ -121,9 +87,7 @@ format:
 
 [Prep time]{.fg-stat-label}
 ::: -->
-<!-- ======== COPY END: one at-a-glance card ========== -->
 
-<!-- ======== COPY START: one at-a-glance card ======== -->
 ::: {.fg-stat}
 [👥]{.fg-stat-icon}
 
@@ -131,9 +95,7 @@ format:
 
 [Group size]{.fg-stat-label}
 :::
-<!-- ======== COPY END: one at-a-glance card ========== -->
 
-<!-- ======== COPY START: one at-a-glance card ======== -->
 ::: {.fg-stat}
 [💻]{.fg-stat-icon}
 
@@ -144,7 +106,6 @@ format:
 
 [Tech needed]{.fg-stat-label}
 :::
-<!-- ======== COPY END: one at-a-glance card ========== -->
 
 :::
 
@@ -157,8 +118,7 @@ format:
      - The panel title is the text inside label="...".
      - open="true" makes a panel start open. Use it on one panel at most;
        leave it off and all panels start closed.
-     - To add a panel: copy one panel (COPY START to COPY END) and
-       paste it right below another panel's COPY END line.
+     - To add a panel: duplicate a whole ::: {.fg-panel} block.
      - "Prior Knowledge & Vocabulary" (right below this note) is its
        own separate fold-out box, so opening it doesn't close the others.
      ################################################################### -->
@@ -192,15 +152,12 @@ By the end of the lesson, students will be able to:
 :::
 :::
 
-<!-- ======== COPY START: one expandable panel ======== -->
 ::: {.fg-panel label="TN AgriScience Standards"}
 <!-- One topic per line. To indent a subtopic, start the line with
      two spaces before the dash. -->
 - ***3.2 Models:*** Develop models for the flow of energy and matter (inorganic forms and overall biomass) in various ecosystems impacting agricultural and environmental systems. Using these models, calculate rates of productivity by analyzing the major components of a food chain. Employ mathematical models to explain growth patterns and rates, both density-dependent and density-independent factors, observed in ecosystems energy and nutrients flow.
 :::
-<!-- ======== COPY END: one expandable panel ========== -->
 
-<!-- ======== COPY START: one expandable panel ======== -->
 ::: {.fg-panel label="Data Science Standards"}
 <!-- One standard per line, in this format:  - *CODE:* Full text -->
 - ***3-5.B.3.1d:*** *Creating your own data:* Plan and conduct measurements by identifying measurable characteristics and collecting both categorical and numerical variables of objects/events.
@@ -208,9 +165,7 @@ By the end of the lesson, students will be able to:
 - ***9-10.C.5.2a:*** *Creating models:* Construct and analyze models to represent linear and non-linear relationships in data.
 - ***9-10.C.5.2b:*** *Creating models:* Use technology to create, test, and refine models.
 :::
-<!-- ======== COPY END: one expandable panel ========== -->
 
-<!-- ======== COPY START: one expandable panel ======== -->
 ::: {.fg-panel label="TN Computer Science Standards"}
 <!-- One standard per line, in this format:  - *CODE:* Full text -->
 - ***CS.AT.1:*** *Algorithmic Thinking:* Use lists to simplify solutions, generalizing computational problems instead of repeatedly using simple variables.
@@ -218,7 +173,6 @@ By the end of the lesson, students will be able to:
 - ***CS.DA.2:*** *Data Analysis:* Utilize data to answer a question using a variety of computing and data visualization methods.
 - ***CS.DA.3:*** *Data Analysis:* Use data analysis tools and techniques to identify patterns in data representing complex systems.
 :::
-<!-- ======== COPY END: one expandable panel ========== -->
 
 :::
 
@@ -278,19 +232,16 @@ By the end of the lesson, students will be able to:
 
 ::: {.fg-grid-3}
 
-<!-- ======== COPY START: one resource card ======== -->
 ::: {.fg-card}
 [🖥️ Slide Deck]{.fg-card-title}
 
 The slides you'll present during the lesson.
 
-[Open web slides](https://appalachianaicorps.org/modules/water-quality/3-regression/slides.html){.fg-btn}
+[Open web slides](https://appalachianaicorps.org/modules/water-quality/3-regression/slides.html#/title-slide){.fg-btn}
 
 [Open PPTx](https://appalachianaicorps.org/modules/water-quality/3-regression/slides.pptx){.fg-btn}
 :::
-<!-- ======== COPY END: one resource card ========== -->
 
-<!-- ======== COPY START: one resource card ======== -->
 <!-- #student-handout lets other parts of the page link here: [text](#student-handout) -->
 ::: {.fg-card #student-handout}
 [📄 Student Handout]{.fg-card-title}
@@ -299,9 +250,7 @@ Opens a "Make a copy" prompt so you get your own editable version.
 
 [Make a copy](https://docs.google.com/document/d/1wag0FSzDp6NchIcM4WAwIbBP_FqdIdcvL9YWwR8Mc8s/copy){.fg-btn}
 :::
-<!-- ======== COPY END: one resource card ========== -->
 
-<!-- ======== COPY START: one resource card ======== -->
 ::: {.fg-card}
 [📝 Note-Taking Slides]{.fg-card-title}
 
@@ -309,9 +258,7 @@ A printable version of the slides with space for student notes.
 
 [Download PDF](https://appalachianaicorps.org/modules/water-quality/3-regression/student_handout.pdf){.fg-btn-outline}
 :::
-<!-- ======== COPY END: one resource card ========== -->
 
-<!-- ======== COPY START: one resource card ======== -->
 <!-- #exit-ticket lets other parts of the page link here: [text](#exit-ticket) -->
 ::: {.fg-card #exit-ticket}
 [✅ Exit Ticket]{.fg-card-title}
@@ -320,9 +267,7 @@ The exit ticket asks students to describe a regression line, apply the idea of p
 
 [Copy Google Form](https://forms.gle/3FKgkkyLxZrqoFnf7){.fg-btn-outline}
 :::
-<!-- ======== COPY END: one resource card ========== -->
 
-<!-- ======== COPY START: one resource card ======== -->
 <!-- #practice-exercise lets other parts of the page link here: [text](#practice-exercise) -->
 ::: {.fg-card #practice-exercise}
 [🧑‍💻 Practice Exercise]{.fg-card-title}
@@ -331,9 +276,7 @@ The exit ticket asks students to describe a regression line, apply the idea of p
 
 [Open in Colab]({{PRACTICE_URL}}){.fg-btn-outline}
 :::
-<!-- ======== COPY END: one resource card ========== -->
 
-<!-- ======== COPY START: one resource card ======== -->
 ::: {.fg-card}
 [🛒 Walmart Cart]{.fg-card-title}
 
@@ -341,7 +284,6 @@ Share-A-Cart link for the stickers, poster markers, and Post-It gridded sticky p
 
 [Share-A-Cart](https://share-a-cart.com/get/Z215Z){.fg-btn-outline}
 :::
-<!-- ======== COPY END: one resource card ========== -->
 
 :::
 
@@ -351,22 +293,17 @@ Share-A-Cart link for the stickers, poster markers, and Post-It gridded sticky p
 
 ::: {.panel-tabset}
 
-<!-- ======== COPY START: one tab ======== -->
 ### 🖥️ Slide Deck with Notes
 
-For an in-depth walkthrough, see the [slides with visible facilitator notes](https://appalachianaicorps.org/modules/water-quality/3-regression/facilitator_notes.html).
+For an in-depth walkthrough, see the [slides with visible facilitator notes](https://appalachianaicorps.org/modules/water-quality/3-regression/facilitator_notes.html#/title-slide).
 
-<!-- ======== COPY END: one tab ========== -->
 
-<!-- ======== COPY START: one tab ======== -->
 <!-- ### 💡 Tips
 
 - {{TIP}}
 - {{TIP}} -->
 
-<!-- ======== COPY END: one tab ========== -->
 
-<!-- ======== COPY START: one tab ======== -->
 <!-- ### ⚠️ Common Misconceptions
 
 | Students may think... | Address it by... |
@@ -374,17 +311,13 @@ For an in-depth walkthrough, see the [slides with visible facilitator notes](htt
 | {{MISCONCEPTION}} | {{STRATEGY}} |
 | {{MISCONCEPTION}} | {{STRATEGY}} | -->
 
-<!-- ======== COPY END: one tab ========== -->
 
-<!-- ======== COPY START: one tab ======== -->
 ### ❓ Discussion Questions
 
-1. [*Pose after gruops record RGB value for each purple card with PPM values*] Compare your observed values with another group. Do you have the same values? Why do you think that that is?
-2. [*Pose after prediction card activity*] Does each group get the same predicted concentration for each card? Why do you think that is?
-3. [*Pose near end of lesson*] Today, we learned to use a regression model to predict nitrate concentrations from RGB values. What other things could we predict in AgriScience? What variable(s) could be useful to predict them? 
-<!-- ======== COPY END: one tab ========== -->
+1. *[Pose after groups record RGB value for each purple card with PPM values]* Compare your observed values with another group. Do you have the same values? Why do you think that is?
+2. *[Pose after prediction card activity]* Does each group get the same predicted concentration for each card? Why do you think that is?
+3. *[Pose near end of lesson]* Today, we learned to use a regression model to predict nitrate concentrations from RGB values. What other things could we predict in AgriScience? What variable(s) could be useful to predict them? 
 
-<!-- ======== COPY START: one tab ======== -->
 ### 🔀 Differentiation
 
 **Extra support:** 
@@ -405,12 +338,9 @@ For an in-depth walkthrough, see the [slides with visible facilitator notes](htt
 
  Skip the (1) two YouTube videos and model correctly placing the stickers onto the coordinate plane and (2) prediction of the regression line placement with the yardstick.
 
-<!-- ======== COPY END: one tab ========== -->
 
-<!-- ======== COPY START: one tab ======== -->
 ### 🛠 Troubleshooting
 
-<!-- ======== COPY START: one problem + fix ======== -->
 **Issue Accessing Applet**
 
 - Students must grant permission for the applet to access their webcam. If they decline, reload the applet.
@@ -420,7 +350,6 @@ For an in-depth walkthrough, see the [slides with visible facilitator notes](htt
 
 - Double check the data entered into the lists for `color_data` and `nitrate_data`. Typos are common.
 
-<!-- ======== COPY END: one tab ========== -->
 
 :::
 
@@ -446,7 +375,6 @@ For an in-depth walkthrough, see the [slides with visible facilitator notes](htt
 
 ::: {.fg-steps}
 
-<!-- ======== COPY START: one prep step ======== -->
 ::: {.fg-step}
 #### Purchase/Gather Materials for Lesson {.unnumbered}
 
@@ -515,13 +443,13 @@ Each student will need one copy of the student handout. You can make a copy of t
 :::
 
 ::: {.fg-step}
-#### Make (Digital) Copy of Student Exit Ticket and Link in Your LMS {.unnumbered}
+#### Create Copy of Exit Ticket for End-Of-Lesson Implementation {.unnumbered}
 We have drafted an exit ticket that aligns with this lesson. We are providing the [Google Form here](#exit-ticket) if you would like to use it or modify it for your own needs.
 
 :::
 
 ::: {.fg-step}
-#### Make (Digital) Copy of Student Exercise and Link in Your LMS {.unnumbered}
+#### Create Copy of the Exercise for After-Lesson Practice {.unnumbered}
 We have also created an exercise that you can use with students to practice the concepts covered in this lesson. It is available [here](#practice-exercise).
 
 :::
@@ -532,20 +460,8 @@ For the exercise to fit on the grid paper, the y and x axes will need to count b
 
 ![](images/Labeled_Grid_Paper_Crop.png)
 
-<!-- ---- OPTIONAL: link to step-by-step slides (e.g., Google Slides
-          with screenshots of each step). Put the link inside ( ).
-          Delete from here to "END OPTIONAL" if not needed. ---- -->
-<!-- Walk through each step in the slides: [▶ Open the step-by-step slides]({{STEP_BY_STEP_SLIDES_URL}}){.fg-btn} -->
-<!-- ---- END OPTIONAL ---- -->
 
-<!-- ---- OPTIONAL: note box.
-          Delete from here to "END OPTIONAL" if not needed. ---- -->
-<!-- ::: {.callout-note}
-**Teaching more than one class?** {{MULTI_CLASS_NOTE}}
-::: -->
-<!-- ---- END OPTIONAL ---- -->
 :::
-<!-- ======== COPY END: one prep step ========== -->
 
 :::
 
@@ -685,61 +601,45 @@ document.addEventListener("DOMContentLoaded", () => {
 
 ::: {.fg-timeline}
 
-<!-- ======== COPY START: one timeline segment ======== -->
 ::: {.fg-segment time="5 min" group="Direct instruction, Whole class"}
 **Introduction to Regression**
 Deliver Initial Slides/Lead up to Regression Activity Pt. I.
 :::
-<!-- ======== COPY END: one timeline segment ========== -->
 
-<!-- ======== COPY START: one timeline segment ======== -->
 ::: {.fg-segment time="15 min" group="Groups"}
 **Regression Activity Pt. I**
 Groups will use applet to record RGB values of purple swatches in deck.
 :::
-<!-- ======== COPY END: one timeline segment ========== -->
 
-<!-- ======== COPY START: one timeline segment ======== -->
 ::: {.fg-segment time="10 min" group="Groups"}
 **Regression Activity Pt. II**
 Students watch short scatterplot video and plot their assign color stickers on grid.
 :::
-<!-- ======== COPY END: one timeline segment ========== -->
 
-<!-- ======== COPY START: one timeline segment ======== -->
 ::: {.fg-segment time="20 min" group="Coding, Groups"}
 **Regression Activity Pt. III**
 Students input values from Pt. II into Python code block to generate digital scatterplot (should match) and linear regression model. 
 :::
-<!-- ======== COPY END: one timeline segment ========== -->
 
-<!-- ======== COPY START: one timeline segment ======== -->
 ::: {.fg-segment time="10 min" group="Groups"}
 **Regression Activity Pt. IV**
 Students use the yardstick and marker to approximate the regression line on the gridpaper, making it match the computer version as much as possible.
 :::
-<!-- ======== COPY END: one timeline segment ========== -->
 
-<!-- ======== COPY START: one timeline segment ======== -->
 ::: {.fg-segment time="10 min" group="Groups"}
 **Regression Activity Pt. V**
 Students use linear regression model to predict nitrate concentrations for their three "prediction cards."
 :::
-<!-- ======== COPY END: one timeline segment ========== -->
 
-<!-- ======== COPY START: one timeline segment ======== -->
 ::: {.fg-segment time="10 min" group="Whole class, Individual"}
 **Discussion/Reflection**
 Use this time for whole-group discussion of the day's work and then individual journaling/reflection about the learning. 
 :::
-<!-- ======== COPY END: one timeline segment ========== -->
 
-<!-- ======== COPY START: one timeline segment ======== -->
 ::: {.fg-segment time="10 min" group="Individual"}
 **Exit Ticket & (If Desired) Assignment of Practice Exercise**
 Use the final 10 minutes of class for students to complete the exit ticket. Additionally, if you'd like to assign the practice exercise for homework, do so now.
 :::
-<!-- ======== COPY END: one timeline segment ========== -->
 
 :::
 
@@ -861,7 +761,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
 ::: {.fg-grid-2}
 
-<!-- ======== COPY START: one link card ======== -->
 <!-- #whole-class-videos lets other parts of the page link here: [text](#whole-class-videos) -->
 ::: {.fg-card .fg-linklist #whole-class-videos}
 [Whole-Class Videos]{.fg-card-header}
@@ -869,15 +768,12 @@ document.addEventListener("DOMContentLoaded", () => {
 - [Scatter Graphs: What they are and how to plot them](https://youtu.be/b_Au4Ngm9pE?si=gQKsuZ9e9T4USxAC) [YouTube]{.fg-tag .fg-tag-torch}
 - [Scatter Graphs: Line of best fit](https://youtu.be/e18KM681cmg?si=3iQfTYdxxuQRalA4) [YouTube]{.fg-tag .fg-tag-torch}
 :::
-<!-- ======== COPY END: one link card ========== -->
 
-<!-- ======== COPY START: one link card ======== -->
 ::: {.fg-card .fg-linklist #additional-background-resources}
-[Other Useful Materials]{.fg-card-header}
+[Additional Resources on Background Topics]{.fg-card-header}
 
 - [Introduction to Linear Regression](https://youtu.be/0T0z8d0_aY4?si=ssH5kEhashqLMX7t) [Provides broad overview/intuition about how linear regression works]{.fg-link-note}
 :::
-<!-- ======== COPY END: one link card ========== -->
 
 :::
 

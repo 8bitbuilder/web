@@ -67,36 +67,46 @@ execute:
   message: false
   fig-align: center
 ---
+
+# How can we use color, scatterplots, and linear regression to predict water quality?
+
 ## Lesson Objective
 <hr>
-In this lesson, you will learn how to use scatterplots and regression lines in Python to predict nitrate levels from RGB color values on test strips.
+In this lesson, you will use scatterplots and regression lines in Python to predict nitrate levels from RGB color values on test strips.
 
 
-:::{.gray-container}
-**Materials Needed:**
-
-- 💻 A computer with a webcam
-- A web browser (Chrome, Firefox, or Safari)
-
+:::{.gray-container .thirtyfourpt-font}
+**Materials Needed:**  
+- 💻 A computer with a webcam  
+- A web browser  
+- Handout  
+- ✏️ Pencil
 :::
 
-## Workshop Structure
+## Where Do I Answer?
 <hr>
 
-::: {.activity-text}
-💻 **Navigate to:**
+:::{.thirtyfourpt-font}
+**Look at the top right corner of the slide:**
+:::
 
-<center> [**https://tinyurl.com/aaic-wq-3**](https://tinyurl.com/aaic-wq-3){target="_blank"}
-</center>
+::: {.where-answer}
+[[[Q1]{.ws-num}]{.corner-group .corner-paper}]{.where-answer-markers}
+[Answer **question 1** on your **paper handout**]{.where-answer-text}
 
+[[[2]{.page-num} [A]{.cp-letter}]{.corner-group .corner-computer}]{.where-answer-markers}
+[Go to **page 2**, **checkpoint A** on your **computer**]{.where-answer-text}
+
+[[[Q2]{.ws-num}]{.corner-group .corner-paper}[[2]{.page-num} [A]{.cp-letter}]{.corner-group .corner-computer}]{.where-answer-markers}
+[Do **both**: paper **and** computer!]{.where-answer-text}
+:::
+
+:::notes
+Students use two places to record work in this lesson: the paper handout and the computer workbook. The corner of each checkpoint slide shows which one to use. Yellow means paper (with the question number), blue means computer (with the page number and checkpoint letter), and slides with both show both colors side by side.
 :::
 
 ## Review
 <hr>
-
-:::{.ltblue-container .thirtyfourpt-font}
-🎯 Checkpoint 1. a: Review—Looking back to Workshop #2
-:::
 
 :::{.gray-container .fourtyeightpt-font}
 **Last workshop we learned:**
@@ -114,27 +124,23 @@ In this lesson, you will learn how to use scatterplots and regression lines in P
 
 # 🎨 Quick Catch Up: Computers & Color Activity
 
-## RGB Values --> Color
+## 🎯 RGB Values --> Color
 <hr>
-
-:::{.ltblue-container .thirtyfourpt-font}
-🎯 **Checkpoint 7. a:** Using RGB Values to Create Color
-:::
 
 :::{.gray-container .thirtyfourpt-font}
 **Materials Needed:**  
 
-- 💻 Slider Tool on Pg. 0
+- 💻 Slider Tool (Lesson 2, page 4)
 - 📝 Handout from last workshop
+- ✏️ Pencil
 :::
 
-## Using RGB Values to Create Color
+## 🎯 RGB Values --> Color
 <hr>
 
-:::{.activity-text .line-height .incremental}
+:::{.activity-text .line-height}
 - Use the slider tool below to convert the RGB values (from last workshop) to colors
 - Record your answers on the handout
-- We'll do one together!
 :::
 
 :::{.gray-container}
@@ -220,40 +226,46 @@ In this lesson, you will learn how to use scatterplots and regression lines in P
 
 :::
 
-## Using RGB Values to Create Color
+## 🗣️ Discuss: RGB Values --> Color
 <hr>
 
-:::{.ltblue-container .thirtyfourpt-font}
+:::{.fourtyeightpt-font}
 
-🎯 **Checkpoint 7. b:** Use the slider tool!  
+- What color does this RGB value represent?
 
-What color does this RGB value represent? (110, 164, 212)  
+:::{.ltblue-container .sixtypt-font style="width: fit-content; margin: 20px auto; padding: 10px 40px; text-align: center;"}
+**(110, 164, 212)**
+:::
 
-Just like the computer last workshop, try to classify/make a prediction about what fruit this could be!
+- Just like the computer last workshop, predict what fruit this image data could be drawn from!
 :::
 
 # Workshop #3
 
-## Remember Me, Smokey Buoy!?
+## Remember the Buoy?
 <hr>
 
-We met Smokey Buoy last workshop and learned a bit about how it works.
+:::{.fourtyeightpt-font}
+We met the water quality buoy last workshop and learned a bit about how it works.
+:::
 
-![](images/smokey_buoy.png){fig-align="center"}
+![](images/static_buoy_image.png){fig-align="center"}
 
-## Smokey Buoy: Components
+## Buoy: Components
 <hr>
 
-Let's recall Smokey's components and how they work together
+:::{.fourtyeightpt-font}
+Let's recall the buoy's components and how they work together
+:::
 
 ![](images/buoy_diagram_modified_fullylabeled.png){fig-align="center" width="60%"}
 
-## Smokey Buoy: 🎥 Camera
+## Buoy: Camera
 <hr>
 
 :::: {.columns}
 ::: {.column width="50%"}
-Smokey Buoy's camera has two jobs:
+The buoy's camera has two jobs:
 
 :::{.incremental}
 - **Watch for a test pad**
@@ -474,12 +486,14 @@ Smokey Buoy's camera has two jobs:
 :::
 ::::
 
-## 🗣️ Discuss: In Your Group
+## 🎯 Let's Predict! — 100 Cubes
 <hr>
 
-:::{.ltblue-container .thirtyfourpt-font}
-🎯 **Checkpoint 2. a:**
+::: {.slide-corner}
+[1]{.page-num} [A]{.cp-letter}
+:::
 
+:::{.ltblue-container .fourtyeightpt-font}
 [**Q1:** How tall will our tower be if we use **100 cubes**?]{.fragment}  
 
 [**Q2:** Your friend argues that the tower will be 99 inches tall. What would you tell him? Why?]{.fragment}
@@ -496,16 +510,20 @@ Smokey Buoy's camera has two jobs:
 ## Scenario 2: Cheap Uncle Bob
 <hr>
 
+:::{.fourtyeightpt-font}
 Oh no! Uncle Bob's cubes are all slightly different heights!
+:::
 
 ![](images/green-cubes-multsizing.png){fig-align="center" width="35%"}
 
-## 🗣️ Discuss: In Your Group
+## 🎯 Uncle Bob's Cubes
 <hr>
 
-:::{.ltblue-container .thirtyfourpt-font}
-🎯 **Checkpoint 2. b:**
+::: {.slide-corner}
+[1]{.page-num} [B]{.cp-letter}
+:::
 
+:::{.ltblue-container .fourtyeightpt-font}
 How will Uncle Bob's new cubes affect our tower height predictions?
 :::
 
@@ -550,7 +568,7 @@ We need a better way to predict.
 :::
 ::::
 
-## Smokey Buoy: Regression
+## Buoy: Regression
 <hr>
 
 :::{.fourtyeightpt-font .incremental}
@@ -683,8 +701,12 @@ In our applet (for the next activity), we split the pixels into a grid and meane
 
 # 👨🏽‍🤝‍👨🏿👩🏼‍🤝‍👨🏾👩🏼‍🤝‍👩🏻 Groupwork!
 
-## RGB Activity (Pt. I)
+## 🎯 RGB Activity (Pt. I)
 <hr>
+
+::: {.slide-corner}
+[3]{.page-num} [A]{.cp-letter}
+:::
 
 :::{.gray-container .fourtyeightpt-font}
 **Materials Needed:**
@@ -696,11 +718,15 @@ In our applet (for the next activity), we split the pixels into a grid and meane
 - Large Graph Paper / Poster Markers
 :::
 
-## RGB Activity (Pt. I)
+## 🎯 RGB Activity (Pt. I)
 <hr>
 
-:::{.ltblue-container .thirtyfourpt-font}
-🎯 Checkpoint 4. a: Read water quality test data like a computer!
+::: {.slide-corner}
+[3]{.page-num} [A]{.cp-letter}
+:::
+
+:::{.fourtyeightpt-font}
+**Read water quality test data like a computer!**
 :::
 
 ### Roles
@@ -710,8 +736,12 @@ In our applet (for the next activity), we split the pixels into a grid and meane
 - *Data Recorders* (2+ people): Need handout and pencil
 :::
 
-## RGB Activity (Pt. I) — Instructions
+## 🎯 RGB Activity (Pt. I): Instructions
 <hr>
+
+::: {.slide-corner}
+[3]{.page-num} [A]{.cp-letter}
+:::
 
 :::{.fourtyeightpt-font}
 1. **HB:** Open the [RGB Applet V2](https://appalachianaicorps.org/modules/water-quality/RGB-Applet-2.html){target="_blank"} in a new tab.
@@ -720,8 +750,12 @@ In our applet (for the next activity), we split the pixels into a grid and meane
 4. Repeat for all other cards in deck.
 :::
 
-## RGB Activity (Pt. I) — Instructions
+## 🎯 RGB Activity (Pt. I): Instructions
 <hr>
+
+::: {.slide-corner}
+[3]{.page-num} [A]{.cp-letter}
+:::
 
 :::{.fourtyeightpt-font}
 5. When finished, make sure all group members have the data values recorded on their handouts.
@@ -729,7 +763,7 @@ In our applet (for the next activity), we split the pixels into a grid and meane
 
 # Activity Pt. II: Scatterplots!
 
-## Activity (Pt. II) - Scatterplots
+## 🎥 Scatterplots
 <hr>
 
 ```{=html}
@@ -745,7 +779,7 @@ In our applet (for the next activity), we split the pixels into a grid and meane
 </center>
 ```
 
-## Activity (Pt. II) — Instructions
+## Activity (Pt. II): Instructions
 <hr>
 
 :::{.ltorange-container .fourtyeightpt-font}
@@ -753,11 +787,15 @@ For this portion, each group is assigned either **red**, **green**, or **blue**,
 :::
 
 
-## Activity (Pt. II) — Instructions
+## 🎯 Activity (Pt. II): Instructions
 <hr>
 
-:::{.ltblue-container .thirtyfourpt-font}
-🎯 Checkpoint 4. b: Plotting R, G or B values against nitrate concentrations.
+::: {.slide-corner}
+[3]{.page-num} [B]{.cp-letter}
+:::
+
+:::{.thirtyfourpt-font}
+**Plot R, G, or B values against nitrate concentrations.**
 :::
 
 :::{.fourtyeightpt-font}
@@ -768,7 +806,7 @@ For this portion, each group is assigned either **red**, **green**, or **blue**,
 
 # 💻 Activity — Pt. III: Regression Modeling
 
-## Regression Modeling
+## 🎥 Regression Modeling
 <hr>
 
 ```{=html}
@@ -872,11 +910,11 @@ upd();
         )
 ```
 
-## Storing Your Data
+## 🎯 Storing Your Data
 <hr>
 
-:::{.ltblue-container .thirtyfourpt-font}
-🎯 Checkpoint 5. a: Storing your team’s data in lists!
+::: {.slide-corner}
+[4]{.page-num} [A]{.cp-letter}
 :::
 
 :::{.dkorange-container .twentyeightpt-font}
@@ -898,8 +936,12 @@ color_data, nitrate_ppm = process_data(color_data, nitrate_ppm)
 df = process_df(color_data, nitrate_ppm)
 ```
 
-## Storing Your Data
+## 🎯 Storing Your Data
 <hr>
+
+::: {.slide-corner}
+[4]{.page-num} [A]{.cp-letter}
+:::
 
 :::{.dkorange-container .twentyeightpt-font}
 Replace the `??` placeholders with your color values and nitrate concentrations.
@@ -921,16 +963,12 @@ df = process_df(color_data, nitrate_ppm)
 ```
 
 
-## Recreating Your Team's Scatterplot
+## 🎯 Recreating Your Scatterplot
 <hr>
 
-:::{.ltblue-container .thirtyfourpt-font}
-🎯 Checkpoint 5. b: Scatterplots in Python!
+::: {.slide-corner}
+[4]{.page-num} [B]{.cp-letter}
 :::
-
-## Recreating Your Team's Scatterplot
-<hr>
-
 
 :::{.dkorange-container .thirtyfourpt-font}
 Replace the `??` placeholders:
@@ -950,8 +988,13 @@ plt.ylabel("Nitrate (ppm)")
 plt.tight_layout()
 plt.show()
 ```
-## Recreating Your Team's Scatterplot
+
+## 🎯 Recreating Your Scatterplot
 <hr>
+
+::: {.slide-corner}
+[4]{.page-num} [B]{.cp-letter}
+:::
 
 :::{.dkorange-container .thirtyfourpt-font}
 Replace the `??` placeholders:
@@ -972,8 +1015,12 @@ plt.tight_layout()
 plt.show()
 ```
 
-## Recreating Your Team's Scatterplot
+## 🎯 Recreating Your Scatterplot
 <hr>
+
+::: {.slide-corner}
+[4]{.page-num} [B]{.cp-letter}
+:::
 
 ```{python}
 #| echo: false
@@ -986,26 +1033,25 @@ plt.tight_layout()
 plt.show()
 ```
 
-## 🗣️Discussion: Placing the Line of Best Fit
+## 🗣️ Discuss: Line of Best Fit
 <hr>
+
 :::{.gray-container .twentyeightpt-font}
 **Materials Needed:** Complete Scatterplot, Yardstick
 :::
 
 :::{.ltblue-container .thirtyfourpt-font}
-<!-- 🎯 **Checkpoint 5. a:** -->
-<!-- <br><br> -->
 With your group, discuss where your regression line will likely fall on your scatterplot. Once your group has made a decision, place your yardstick on top of your scatterplot as if it's the line.
 
 **Note:** Lines will likely vary across groups, given that you are working with different color channels!
 :::
 
 
-## Running the Linear Regression
+## 🎯 Running the Linear Regression
 <hr>
 
-:::{.ltblue-container .thirtyfourpt-font}
-🎯 Checkpoint 5. c: Running a regression in Python!
+::: {.slide-corner}
+[4]{.page-num} [C]{.cp-letter}
 :::
 
 :::{.dkorange-container .thirtyfourpt-font}
@@ -1024,8 +1070,12 @@ print("slope (m):", slope)
 print("intercept (b):", intercept)
 ```
 
-## Running the Linear Regression
+## 🎯 Running the Linear Regression
 <hr>
+
+::: {.slide-corner}
+[4]{.page-num} [C]{.cp-letter}
+:::
 
 :::{.dkorange-container .thirtyfourpt-font}
 Replace the `??` placeholders:
@@ -1043,11 +1093,11 @@ print("slope (m):", slope)
 print("intercept (b):", intercept)
 ```
 
-## From Regression to Equation
+## 🎯 From Regression to Equation
 <hr>
 
-:::{.ltblue-container .thirtyfourpt-font}
-🎯 Checkpoint 5. d: Printing the Regression Equation
+::: {.slide-corner}
+[4]{.page-num} [D]{.cp-letter}
 :::
 
 :::{.activity-text}
@@ -1066,8 +1116,12 @@ Click ▶️ **Run Code** to see the slope-intercept equation.
 print(f"y = {slope:.2f}x + {intercept:.2f}")
 ```
 
-## From Regression to Equation
+## 🎯 From Regression to Equation
 <hr>
+
+::: {.slide-corner}
+[4]{.page-num} [D]{.cp-letter}
+:::
 
 :::{.activity-text}
 The linear regression produces the equation for the **line of best fit**.
@@ -1085,16 +1139,12 @@ Click ▶️ **Run Code** to see the slope-intercept equation.
 print(f"y = {slope:.2f}x + {intercept:.2f}")
 ```
 
-## Plotting the Regression Line
+## 🎯 Plotting the Regression Line
 <hr>
 
-:::{.ltblue-container .thirtyfourpt-font}
-🎯 Checkpoint 5. e: Plotting regression line in Python
+::: {.slide-corner}
+[4]{.page-num} [E]{.cp-letter}
 :::
-
-## Plotting the Regression Line
-<hr>
-
 
 :::{.dkorange-container .twentyeightpt-font}
 Click ▶️ **Run Code** to plot the scatterplot with the regression line.
@@ -1118,8 +1168,12 @@ plt.tight_layout()
 plt.show()
 ```
 
-## Plotting the Regression Line
+## 🎯 Plotting the Regression Line
 <hr>
+
+::: {.slide-corner}
+[4]{.page-num} [E]{.cp-letter}
+:::
 
 ```{python}
 #| echo: false
@@ -1143,11 +1197,11 @@ plt.tight_layout()
 plt.show()
 ```
 
-## Activity Pt. IV — Draw Line of Best Fit
+## 🎯 Activity Pt. IV: Draw Line of Best Fit
 <hr>
 
-:::{.ltblue-container .thirtyfourpt-font}
-🎯 Checkpoint 5. f: Plotting regression line on paper
+::: {.slide-corner}
+[4]{.page-num} [F]{.cp-letter}
 :::
 
 :::{.gray-container .fourtyeightpt-font}
@@ -1158,8 +1212,12 @@ plt.show()
 - Yardstick
 :::
 
-## Activity Pt. IV — Draw Line of Best Fit
+## 🎯 Activity Pt. IV: Draw Line of Best Fit
 <hr>
+
+::: {.slide-corner}
+[4]{.page-num} [F]{.cp-letter}
+:::
 
 :::{.activity-text}
 Using the exact positioning Python generated, **copy the regression line onto your group's scatterplot**. When finished, bring your group's plot to the front of the class.
@@ -1167,11 +1225,11 @@ Using the exact positioning Python generated, **copy the regression line onto yo
 
 # 🔮 Prediction & R²
 
-## Making Predictions — Reload Your Data
+## 🎯 Making Predictions: Reload Your Data
 <hr>
 
-:::{.ltblue-container .thirtyfourpt-font}
-🎯 Checkpoint 6. a: Storing your team’s data in lists (again)!
+::: {.slide-corner}
+[5]{.page-num} [A]{.cp-letter}
 :::
 
 :::{.dkorange-container .thirtyfourpt-font}
@@ -1192,16 +1250,12 @@ slope, intercept = linear_regression(color_data, nitrate_ppm)
 print(f"Slope: {slope:.2f}, Intercept: {intercept:.2f}")
 ```
 
-## Using the Model to Predict
+## 🎯 Using the Model to Predict
 <hr>
 
-:::{.ltblue-container .thirtyfourpt-font}
-🎯 Checkpoint 6. b: Predicting nitrate concentrations from your regression model (like the buoy)!
+::: {.slide-corner}
+[5]{.page-num} [B]{.cp-letter}
 :::
-
-## Using the Model to Predict
-<hr>
-
 
 :::{.activity-text}
 Now that we have our regression model, we can **predict** nitrate concentrations for new color values — even ones we didn't measure!
@@ -1215,16 +1269,24 @@ Click ▶️ **Run Code**, then type any color value into the box to see the pre
 show_prediction_plot(color_data, nitrate_ppm, slope, intercept)
 ```
 
-## Using the Model to Predict
+## 🎯 Using the Model to Predict
 <hr>
+
+::: {.slide-corner}
+[5]{.page-num} [B]{.cp-letter}
+:::
 
 ```{python}
 #| echo: false
 show_prediction_plot(color_data, nitrate_ppm, slope, intercept)
 ```
 
-## Activity Pt. V: Predict New Concentrations
+## 🎯 Activity Pt. V: Predict New Concentrations
 <hr>
+
+::: {.slide-corner}
+[5]{.page-num} [B]{.cp-letter}
+:::
 
 :::{.gray-container .fourtyeightpt-font}
 **Materials Needed:**
@@ -1233,8 +1295,12 @@ show_prediction_plot(color_data, nitrate_ppm, slope, intercept)
 - Handout / Pencil
 :::
 
-## Activity Pt. V: Predict New Concentrations
+## 🎯 Activity Pt. V: Predict New Concentrations
 <hr>
+
+::: {.slide-corner}
+[5]{.page-num} [B]{.cp-letter}
+:::
 
 :::{.fourtyeightpt-font}
 1. Identify R, G, or B value for the new cards (per your group color).
@@ -1254,18 +1320,18 @@ Compare with the other groups — what do you notice?
 
 **How might we improve our model and, therefore, our predictions?**
 
-:::
-
-## 🗣️ Discuss: In Your Group
+## 🎯 Stop and Jot: Agriculture Scenario
 <hr>
 
+::: {.slide-corner}
+[5]{.page-num} [E]{.cp-letter}
+:::
+
 :::{.gray-container .twentyeightpt-font}
-**Materials Needed:** Handout, Pencil
+**Materials Needed:** Handout, ✏️ Pencil
 :::
 
 :::{.ltblue-container .thirtyfourpt-font}
-🎯 Checkpoint 6. e: Stop and Jot: An agriculture scenario
-
 **Scenario:** A local strawberry farm sells berries at small stands around town. They want to sell out every day! Some days are slower than others, so they're thinking about offering discounts to sell more. What makes a day slow or busy? What clues could help them predict when to offer a discount?
 :::
 

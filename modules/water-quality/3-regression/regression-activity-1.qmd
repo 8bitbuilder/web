@@ -1,7 +1,7 @@
 ---
 title: "Regression Activity - Pt. I: RGB and Scatterplots"
 crossref:
-  lst-title: "🎯 Checkpoint 4."
+  lst-title: "🎯 Checkpoint 3."
   lst-labels: alpha a
 format: live-html
 body-classes: gray-sides wb-page lesson-3
@@ -12,8 +12,8 @@ body-classes: gray-sides wb-page lesson-3
 :::{.ltblue-container}
 **Checkpoints on this Page:**
 
-- [**Checkpoint 4.a:** RGB Values from Test Pads](#lst-activityI)
-- [**Checkpoint 4.b:** Creating Scatterplots](#lst-activityII)
+- [**Checkpoint 3.a:** RGB Values from Test Pads](#lst-activityI)
+- [**Checkpoint 3.b:** Creating Scatterplots](#lst-activityII)
 
 :::
 

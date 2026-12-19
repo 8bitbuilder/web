@@ -1,22 +1,23 @@
 ---
 title: "Regression Activity - Pt. 2: Regression Modeling"
 crossref:
-  lst-title: "🎯 Checkpoint 5."
+  lst-title: "🎯 Checkpoint 4."
   lst-labels: alpha a
 format: live-html
 body-classes: gray-sides wb-page lesson-3
 ---
 
 {{< include _lesson-nav.qmd >}}
+
 :::{.ltblue-container}
 **Checkpoints on this Page:**
 
-- [**Checkpoint 5.a:** Putting Data in Lists](#lst-lists)
-- [**Checkpoint 5.b:** Scatterplots in Python](#lst-scatterplots)
-- [**Checkpoint 5.c:** Regression in Python](#lst-regression)
-- [**Checkpoint 5.d:** Regression Equation in Python](#lst-regression-equation)
-- [**Checkpoint 5.e:** Plotting Regression Line in Python](#lst-plotting-line-python)
-- [**Checkpoint 5.f:** Transferring Regression Line to Paper](#lst-plotting-line-paper)
+- [**Checkpoint 4.a:** Putting Data in Lists](#lst-lists)
+- [**Checkpoint 4.b:** Scatterplots in Python](#lst-scatterplots)
+- [**Checkpoint 4.c:** Regression in Python](#lst-regression)
+- [**Checkpoint 4.d:** Regression Equation in Python](#lst-regression-equation)
+- [**Checkpoint 4.e:** Plotting Regression Line in Python](#lst-plotting-line-python)
+- [**Checkpoint 4.f:** Transferring Regression Line to Paper](#lst-plotting-line-paper)
 :::
 
 ## 📈 Regression Modeling
