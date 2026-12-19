@@ -80,7 +80,29 @@ In this lesson, you will apply ideas around image classification, neural network
 - 💻 A computer with a webcam  
 - A web browser  
 - Handout  
-- ✏️ Pencil  
+- ✏️ Pencil
+:::
+
+## Where Do I Answer?
+<hr>
+
+:::{.thirtyfourpt-font}
+**Look at the top right corner of the slide:**
+:::
+
+::: {.where-answer}
+[[[Q1]{.ws-num}]{.corner-group .corner-paper}]{.where-answer-markers}
+[Answer **question 1** on your **paper handout**]{.where-answer-text}
+
+[[[2]{.page-num} [A]{.cp-letter}]{.corner-group .corner-computer}]{.where-answer-markers}
+[Go to **page 2**, **checkpoint A** on your **computer**]{.where-answer-text}
+
+[[[Q2]{.ws-num}]{.corner-group .corner-paper}[[2]{.page-num} [A]{.cp-letter}]{.corner-group .corner-computer}]{.where-answer-markers}
+[Do **both**: paper **and** computer!]{.where-answer-text}
+:::
+
+:::notes
+Students use two places to record work in this lesson: the paper handout and the computer workbook. The corner of each checkpoint slide shows which one to use. Yellow means paper (with the question number), blue means computer (with the page number and checkpoint letter), and slides with both show both colors side by side.
 :::
 
 # Meet the Buoy!
