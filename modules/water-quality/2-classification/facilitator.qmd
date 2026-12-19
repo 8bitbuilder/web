@@ -559,6 +559,11 @@ Facilitate a discussion of each of the buoy components, with students completing
 Facilitate initial discussion around classification, determining ripeness, and data ownership.
 :::
 
+::: {.fg-segment time="10 min" group="Whole class"}
+**Reading About Ag Data Ownership (Optional Component)**
+Read the linked article and discuss issues around agricultural data ownership.
+:::
+
 ::: {.fg-segment time="15 min" group="Groups"}
 **Training a Classifier**
 Use apples and oranges to train a fruit classifier using Google's Teachable Machine.
