@@ -9,6 +9,12 @@ body-classes: gray-sides wb-page lesson-2
 
 {{< include _lesson-nav.qmd >}}
 
+:::{.ltblue-container}
+**Checkpoints on this Page:**
+
+- [**Checkpoint 2.a:** Model Performance](#lst-model-performance)
+:::
+
 ## 🧪 Evaluate Your Classifier
 
 While some models can be very accurate and high quality, others may struggle. Now, let's put your model to the test to see how it performs. To do this, you'll use the "Preview" pane on the right side of the Teachable Machine screen.

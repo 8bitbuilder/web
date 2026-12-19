@@ -1,7 +1,7 @@
 ---
-title: "How Do Computers See Color?"
+title: "RGB to Color"
 crossref:
-  lst-title: "🎯 Checkpoint 7."
+  lst-title: "🎯 Checkpoint 4."
   lst-labels: alpha a
 format: live-html
 body-classes: gray-sides wb-page lesson-2
@@ -12,8 +12,8 @@ body-classes: gray-sides wb-page lesson-2
 :::{.ltblue-container}
 **Checkpoints on this Page:**
 
-- [**Checkpoint 7.a:** Using RGB Values to Create Color](#lst-CreatingColor)
-- [**Checkpoint 7.b:** Using Color to Predict Fruit](#lst-PredictingFruit)
+- [**Checkpoint 4.a:** Using RGB Values to Create Color](#lst-CreatingColor)
+- [**Checkpoint 4.b:** Using Color to Predict Fruit](#lst-PredictingFruit)
 :::
 
 ::: {.wb-lead}

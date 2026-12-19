@@ -533,7 +533,7 @@ Work through the steps in the student workbook.
 
 # Evaluate Your Model!
 
-## 🎯 Evaluate Your Classifier
+## Evaluate Your Classifier
 <hr>
 
 :::{.activity-text}

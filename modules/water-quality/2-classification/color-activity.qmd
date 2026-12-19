@@ -1,7 +1,7 @@
 ---
-title: "Color Activity"
+title: "Color to RGB"
 crossref:
-  lst-title: "🎯 Checkpoint 6."
+  lst-title: "🎯 Checkpoint 3."
   lst-labels: alpha a
 format: live-html
 body-classes: gray-sides wb-page lesson-2
@@ -12,7 +12,7 @@ body-classes: gray-sides wb-page lesson-2
 :::{.ltblue-container}
 **Checkpoints on this Page:**
 
-- [**Checkpoint 6.a:** Pixels & RGB](#lst-RGBPixels)
+- [**Checkpoint 3.a:** Pixels & RGB](#lst-RGBPixels)
 :::
 
 ## 🎨 Understanding RGB

@@ -12,7 +12,7 @@ body-classes: gray-sides wb-page lesson-2
 :::{.ltblue-container}
 **Checkpoints on this Page:**
 
-- [**Checkpoint 3.a:** Model Performance](#lst-model-performance)
+- [**Checkpoint 1.a:** Model Training](#lst-model-train)
 :::
 
 ::: {.wb-lead}
@@ -33,6 +33,15 @@ body-classes: gray-sides wb-page lesson-2
 [![](images/teachable_machine_logo.png){width="45%"}](https://teachablemachine.withgoogle.com){target="_blank" rel="nofollow"}
 
 To create your own model, we will use Google's [Teachable Machine](https://teachablemachine.withgoogle.com/). Teachable Machine uses 🐍 Python (yes! The same Python we used in Workshop #1) to help users build classification models. It just hides the 🐍 Python in the background.
+
+:::{#lst-model-train}
+```{pyodide}
+#| include: false
+
+# Fake block to make checkpoint work
+```
+Train Your Classification Model!
+:::
 
 ## 🚀 Let's Train It!
 
