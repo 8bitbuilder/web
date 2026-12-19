@@ -23,6 +23,17 @@ While some models can be very accurate and high quality, others may struggle. No
 
 ### Putting it to the Test
 
+:::{#lst-model-performance}
+
+```{pyodide}
+#| include: false
+
+# Fake block to make checkpoint work
+```
+
+Model Performance
+:::
+
 ::: {.wb-tip}
 📄 Get your lab sheet ready. Let's record some results!
 :::
@@ -39,21 +50,3 @@ While some models can be very accurate and high quality, others may struggle. No
 5.  **Repeat this process** for all other objects on the lab sheet.
 :::
 
-## 👀 Reflecting
-
-:::{#lst-model-performance}
-
-```{pyodide}
-#| include: false
-
-# Fake block to make checkpoint work
-```
-
-How did your model perform?
-Were any objects classified incorrectly?
-Were any objects classified with low confidence (< 80%)?
-
-Discuss these questions (and your model) with your group.
-
-Model Performance
-:::

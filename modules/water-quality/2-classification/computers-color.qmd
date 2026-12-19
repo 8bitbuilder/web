@@ -13,7 +13,6 @@ body-classes: gray-sides wb-page lesson-2
 **Checkpoints on this Page:**
 
 - [**Checkpoint 4.a:** Using RGB Values to Create Color](#lst-CreatingColor)
-- [**Checkpoint 4.b:** Using Color to Predict Fruit](#lst-PredictingFruit)
 :::
 
 ::: {.wb-lead}
@@ -145,19 +144,4 @@ Using RGB Values to Create Color
 7.  Repeat this for your orange's RGB values. What color do you see? Is it similar to your orange?
 
 8. Finally, repeat this for your lime's RGB values. What color do you see? Is it similar to your lime?
-:::
-
-## 🍇 Predict the Fruit
-
-:::{#lst-PredictingFruit}
-
-```{pyodide}
-#| include: false
-
-# Fake block to make checkpoint work
-```
-
-What color does this RGB value represent? (110, 164, 212) Just like the computer, predict what fruit this could be from!
-
-Using Color to Predict Fruit
 :::
