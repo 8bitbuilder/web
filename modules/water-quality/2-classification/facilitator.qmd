@@ -398,14 +398,14 @@ Each student will need one copy of the student handout. You can make a copy of t
 :::
 
 ::: {.fg-step}
-#### Create copy of exit ticket for end-of-lesson implementation. {.unnumbered}
+#### Create Copy of Exit Ticket for End-Of-Lesson Implementation {.unnumbered}
 
 We have drafted an exit ticket that aligns with this lesson. We are providing the [Google Form here](#exit-ticket) if you would like to use it or modify it for your own needs.
 
 :::
 
 ::: {.fg-step}
-#### Create copy of the exercise for after-lesson practice. {.unnumbered}
+#### Create Copy of the Exercise for After-Lesson Practice {.unnumbered}
 
 We have also created an exercise that you can use with students to practice the concepts covered in this lesson. It is available [here](#practice-exercise).
 
