@@ -6,21 +6,27 @@
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-1b3e43c72e8be34557c75123b0b69e0d.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.7.32">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-85f7a32731ed2b609fa7be27e34d4366.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.11.9">
 
   <meta name="author" content="Appalachian A. I. Corps @ UTK">
   <title>Workshop #2</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
   <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
   <style>
-    code{white-space: pre-wrap;}
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     ul.task-list{list-style: none;}
     ul.task-list li input[type="checkbox"] {
@@ -29,7 +35,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-71f90ec8f1938cbb2d5e2057bb949a62.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-ad64fcb3417da765bdbabdcc9753fb12.css">
   <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -133,119 +139,54 @@
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
 <div class="quarto-title-author-name">
-Appalachian A. I. Corps @ UTK 
+Appalachian A. I. Corps @ UTK
 </div>
 </div>
 </div>
 
 </section>
+<section>
+<section id="how-can-we-monitor-water-quality-using-image-classification-neural-networks-and-color" class="title-slide slide level1 center">
+<h1>How can we monitor water quality using image classification, neural networks, and color?</h1>
+
+</section>
 <section id="lesson-objective" class="slide level2">
 <h2>Lesson Objective</h2>
 <hr>
-<p>In this lesson, you will learn about and apply ideas around image classification, neural nets, color, as well as how they can be used to monitor water quality. <br> <br></p>
-<div class="gray-container">
-<p><strong>Materials Needed:</strong></p>
-<ul>
-<li>💻 A computer with a webcam</li>
-<li>A web browser (Chrome, Firefox, or Safari)</li>
-</ul>
+<p>In this lesson, you will apply ideas around image classification, neural networks, and color to monitor water quality.</p>
+<div class="gray-container thirtyfourpt-font">
+<p><strong>Materials Needed:</strong><br>
+- 💻 A computer with a webcam<br>
+- A web browser<br>
+- Handout<br>
+- ✏️ Pencil</p>
 </div>
 </section>
-<section id="workshop-structure" class="slide level2">
-<h2>Workshop Structure</h2>
+<section id="where-do-i-answer" class="slide level2">
+<h2>Where Do I Answer?</h2>
 <hr>
-<div class="activity-text">
-💻 <strong>Navigate to:</strong><br><br>
-<center>
-<a href="https://tinyurl.com/aaic-wq-2" target="_blank"><strong>https://tinyurl.com/aaic-wq-2</strong></a>
-</center>
-<p><br></p>
+<div class="thirtyfourpt-font">
+<p><strong>Look at the top right corner of the slide:</strong></p>
 </div>
-</section>
-<section id="review" class="slide level2">
-<h2>Review</h2>
-<hr>
-<div class="gray-container fourtyeightpt-font">
-<p><strong>Last workshop we learned:</strong></p>
-<ul>
-<li class="fragment">Forms of Nitrogen in Water
-<ul>
-<li class="fragment">Nitrate<br>
-</li>
-<li class="fragment">Nitrite<br>
-</li>
-</ul></li>
-<li class="fragment">EPA Limits?<br>
-</li>
-</ul>
+<div class="where-answer">
+<p><span class="where-answer-markers"><span class="corner-group corner-paper"><span class="ws-num" title="Worksheet Q1"><span class="ws-num-icon">✏️</span><span class="ws-num-n">Q1</span></span></span></span> <span class="where-answer-text">Answer <strong>question 1</strong> on your <strong>paper handout</strong></span></p>
+<p><span class="where-answer-markers"><span class="corner-group corner-computer"><span class="page-num" title="Workbook page 2"><span class="page-num-icon">💻</span><span class="page-num-n">2</span></span> <span class="cp-letter">A</span></span></span> <span class="where-answer-text">Go to <strong>page 2</strong>, <strong>checkpoint A</strong> on your <strong>computer</strong></span></p>
+<p><span class="where-answer-markers"><span class="corner-group corner-paper"><span class="ws-num" title="Worksheet Q2"><span class="ws-num-icon">✏️</span><span class="ws-num-n">Q2</span></span></span><span class="corner-group corner-computer"><span class="page-num" title="Workbook page 2"><span class="page-num-icon">💻</span><span class="page-num-n">2</span></span> <span class="cp-letter">A</span></span></span> <span class="where-answer-text">Do <strong>both</strong>: paper <strong>and</strong> computer!</span></p>
 </div>
-</section>
-<section id="review-1" class="slide level2">
-<h2>Review</h2>
-<hr>
-<div class="gray-container fourtyeightpt-font line-height">
-<p><strong>Last workshop we learned:</strong></p>
-<ul>
-<li class="fragment">Roles of Nitrogen in Water:
-<ul>
-<li class="fragment">Nutrient<br>
-</li>
-<li class="fragment">Pollutant
-<ul>
-<li class="fragment">🐄 Waste runoff<br>
-</li>
-<li class="fragment">🌧️ Acid rain<br>
-</li>
-<li class="fragment">🌼 Fertilizer<br>
-</li>
-</ul></li>
-</ul></li>
-</ul>
-</div>
-</section>
-<section id="review-2" class="slide level2">
-<h2>Review</h2>
-<hr>
-<div class="gray-container fourtyeightpt-font line-height">
-<p><strong>Last workshop we learned:</strong></p>
-<ul>
-<li class="fragment">Using Python to store, summarize, and visualize data
-<ul>
-<li class="fragment">Store data in a list<br>
-</li>
-<li class="fragment">Useful functions:
-<ul>
-<li class="fragment"><code>len()</code><br>
-</li>
-<li class="fragment"><code>min()</code><br>
-</li>
-<li class="fragment"><code>max()</code></li>
-</ul></li>
-</ul></li>
-</ul>
-</div>
-</section>
-<section id="review-3" class="slide level2">
-<h2>Review</h2>
-<hr>
-<div class="gray-container fourtyeightpt-font line-height">
-<p><strong>Last workshop we learned:</strong></p>
-<ul>
-<li class="fragment">Using Statistics to Summarize Data
-<ul>
-<li class="fragment">Measures of Center
-<ul>
-<li class="fragment">Mean</li>
-<li class="fragment">Median</li>
-</ul></li>
-<li class="fragment">Measures of Spread
-<ul>
-<li class="fragment">Range</li>
-</ul></li>
-</ul></li>
-</ul>
-</div>
-</section>
+<aside class="notes">
+<p>Students use two places to record work in this lesson: the paper handout and the computer workbook. The corner of each checkpoint slide shows which one to use. Yellow means paper (with the question number), blue means computer (with the page number and checkpoint letter), and slides with both show both colors side by side.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section></section>
 <section>
 <section id="meet-the-buoy" class="title-slide slide level1 center">
 <h1>Meet the Buoy!</h1>
@@ -254,9 +195,9 @@ Appalachian A. I. Corps @ UTK
 <section id="meet-the-buoy-1" class="slide level2">
 <h2>Meet the Buoy!</h2>
 <hr>
-<p>Later this semester, we will be deploying these Smokey Buoys!</p>
+<p>Later this semester, we will be deploying these water quality buoys!</p>
 
-<img data-src="images/smokey_buoy.png" class="quarto-figure quarto-figure-center r-stretch"></section>
+<img data-src="images/static_buoy_image.png" class="quarto-figure quarto-figure-center r-stretch"></section>
 <section id="buoy-in-action" class="slide level2">
 <h2>🎥 Buoy In Action!</h2>
 <hr>
@@ -267,8 +208,8 @@ Appalachian A. I. Corps @ UTK
 </video>
 </center>
 </section>
-<section id="the-buoy-test-strips" class="slide level2">
-<h2>The Buoy: Test Strips</h2>
+<section id="buoy-test-strips" class="slide level2">
+<h2>Buoy: Test Strips</h2>
 <hr>
 <div class="fourtyeightpt-font">
 <ul>
@@ -280,119 +221,154 @@ Appalachian A. I. Corps @ UTK
 </ul>
 </div>
 </section>
-<section id="the-buoy-test-strips-1" class="slide level2">
-<h2>The Buoy: Test Strips</h2>
+<section id="buoy-test-strips-1" class="slide level2">
+<h2>Buoy: Test Strips</h2>
 <hr>
 
-<img data-src="images/test_strip_roll_assembly_1.png" class="r-stretch"><p><strong>Start with the same test strips</strong></p>
+<img data-src="images/test_strip_roll_assembly_1.png" class="r-stretch"><div class="fourtyeightpt-font">
+<p><strong>Start with the same test strips</strong></p>
+</div>
 </section>
-<section id="the-buoy-test-strips-2" class="slide level2">
-<h2>The Buoy: Test Strips</h2>
+<section id="buoy-test-strips-2" class="slide level2">
+<h2>Buoy: Test Strips</h2>
 <hr>
 
-<img data-src="images/test_strip_roll_assembly_2.png" class="r-stretch"><p><strong>Remove the pads and adhere onto a long strip of material</strong></p>
+<img data-src="images/test_strip_roll_assembly_2.png" class="r-stretch"><div class="fourtyeightpt-font">
+<p><strong>Remove the pads and adhere onto a long strip of material</strong></p>
+</div>
 </section>
-<section id="the-buoy-test-strips-3" class="slide level2">
-<h2>The Buoy: Test Strips</h2>
+<section id="buoy-test-strips-3" class="slide level2">
+<h2>Buoy: Test Strips</h2>
 <hr>
 
-<img data-src="images/test_strip_roll_assembly_3.png" class="r-stretch"><p><strong>Roll up strip inside canister</strong></p>
+<img data-src="images/test_strip_roll_assembly_3.png" class="r-stretch"><div class="fourtyeightpt-font">
+<p><strong>Roll up strip inside canister</strong></p>
+</div>
 </section>
-<section id="the-buoy-test-strips-4" class="slide level2">
-<h2>The Buoy: Test Strips</h2>
+<section id="buoy-test-strips-4" class="slide level2">
+<h2>Buoy: Test Strips</h2>
 <hr>
 
-<img data-src="images/test_strip_roll_assembly_4.png" class="r-stretch"><p><strong>Strip dispenses out of the canister to be fed through the roller</strong></p>
+<img data-src="images/test_strip_roll_assembly_4.png" class="r-stretch"><div class="fourtyeightpt-font">
+<p><strong>Strip dispenses out of the canister to be fed through the roller</strong></p>
+</div>
 </section>
-<section id="the-buoy-other-parts" class="slide level2">
-<h2>The Buoy: Other Parts!</h2>
+<section id="buoy-other-parts" class="slide level2 checkpoint-slide worksheet-slide">
+<h2>Buoy: Other Parts!</h2>
 <hr>
+<div class="slide-corner">
+<p><span class="ws-num" title="Worksheet Q1"><span class="ws-num-icon">✏️</span><span class="ws-num-n">Q1</span></span></p>
+</div>
 
 <img data-src="images/buoy_diagram_modified.png" class="quarto-figure quarto-figure-center r-stretch"></section>
-<section id="the-buoy-container-for-test-strip-roll" class="slide level2">
-<h2>The Buoy: Container for Test Strip Roll</h2>
+<section id="buoy-test-strip-container" class="slide level2 checkpoint-slide worksheet-slide">
+<h2>Buoy: Test Strip Container</h2>
 <hr>
+<div class="slide-corner">
+<p><span class="ws-num" title="Worksheet Q1"><span class="ws-num-icon">✏️</span><span class="ws-num-n">Q1</span></span></p>
+</div>
 <div class="columns">
 <div class="column" style="width:55%;">
 <p><img data-src="images/buoy_diagram_modified_container.png"></p>
 </div><div class="column" style="width:45%;">
-<h4 id="container-for-test-strip-roll">Container for Test Strip Roll</h4>
+<h3 id="container-for-test-strip-roll">Container for Test Strip Roll</h3>
 <p>The canister stores the rolled-up test strip and feeds it out as the motor and rollers advances it.</p>
 </div></div>
 </section>
-<section id="the-buoy-water-contact" class="slide level2">
-<h2>The Buoy: Water Contact</h2>
+<section id="buoy-water-contact" class="slide level2 checkpoint-slide worksheet-slide">
+<h2>Buoy: Water Contact</h2>
 <hr>
+<div class="slide-corner">
+<p><span class="ws-num" title="Worksheet Q1"><span class="ws-num-icon">✏️</span><span class="ws-num-n">Q1</span></span></p>
+</div>
 <div class="columns">
 <div class="column" style="width:55%;">
 <p><img data-src="images/buoy_diagram_modified_watercontact.png"></p>
 </div><div class="column" style="width:45%;">
-<h4 id="water-contact">Water Contact</h4>
+<h3 id="water-contact">Water Contact</h3>
 <p>There is an opening in a chamber of the canister, allowing the strip to contact the water.</p>
 </div></div>
 </section>
-<section id="the-buoy-test-strip" class="slide level2">
-<h2>The Buoy: Test Strip</h2>
+<section id="buoy-test-strip" class="slide level2 checkpoint-slide worksheet-slide">
+<h2>Buoy: Test Strip</h2>
 <hr>
+<div class="slide-corner">
+<p><span class="ws-num" title="Worksheet Q1"><span class="ws-num-icon">✏️</span><span class="ws-num-n">Q1</span></span></p>
+</div>
 <div class="columns">
 <div class="column" style="width:55%;">
 <p><img data-src="images/buoy_diagram_modified_teststrip.png"></p>
 </div><div class="column" style="width:45%;">
-<h4 id="test-strip">Test Strip</h4>
+<h3 id="test-strip">Test Strip</h3>
 <p>The test strip feeds up from the canister and through the rollers.</p>
 </div></div>
 </section>
-<section id="the-buoy-test-strip-pad" class="slide level2">
-<h2>The Buoy: Test Strip Pad</h2>
+<section id="buoy-test-strip-pad" class="slide level2 checkpoint-slide worksheet-slide">
+<h2>Buoy: Test Strip Pad</h2>
 <hr>
+<div class="slide-corner">
+<p><span class="ws-num" title="Worksheet Q1"><span class="ws-num-icon">✏️</span><span class="ws-num-n">Q1</span></span></p>
+</div>
 <div class="columns">
 <div class="column" style="width:55%;">
 <p><img data-src="images/buoy_diagram_modified_teststrippad.png"></p>
 </div><div class="column" style="width:45%;">
-<h4 id="test-strip-pad">Test Strip Pad</h4>
+<h3 id="test-strip-pad">Test Strip Pad</h3>
 <p>The reactive pad on the strip changes color when exposed to nitrates in water.</p>
 </div></div>
 </section>
-<section id="the-buoy-rollers" class="slide level2">
-<h2>The Buoy: Rollers</h2>
+<section id="buoy-rollers" class="slide level2 checkpoint-slide worksheet-slide">
+<h2>Buoy: Rollers</h2>
 <hr>
+<div class="slide-corner">
+<p><span class="ws-num" title="Worksheet Q1"><span class="ws-num-icon">✏️</span><span class="ws-num-n">Q1</span></span></p>
+</div>
 <div class="columns">
 <div class="column" style="width:55%;">
 <p><img data-src="images/buoy_diagram_modified_rollers.png"></p>
 </div><div class="column" style="width:45%;">
-<h4 id="rollers">Rollers</h4>
-<p>The rollers grip the test strip and advance it one pad at a time.</p>
+<h3 id="rollers">Rollers</h3>
+<p>The rollers grip the test strip and advance it.</p>
 </div></div>
 </section>
-<section id="the-buoy-motor" class="slide level2">
-<h2>The Buoy: Motor</h2>
+<section id="buoy-motor" class="slide level2 checkpoint-slide worksheet-slide">
+<h2>Buoy: Motor</h2>
 <hr>
+<div class="slide-corner">
+<p><span class="ws-num" title="Worksheet Q1"><span class="ws-num-icon">✏️</span><span class="ws-num-n">Q1</span></span></p>
+</div>
 <div class="columns">
 <div class="column" style="width:55%;">
 <p><img data-src="images/buoy_diagram_modified_motor.png"></p>
 </div><div class="column" style="width:45%;">
-<h4 id="motor">Motor</h4>
+<h3 id="motor">Motor</h3>
 <p>The motor drives the rollers, which grip and advance the test strip.</p>
 </div></div>
 </section>
-<section id="the-buoy-camera" class="slide level2">
-<h2>The Buoy: Camera</h2>
+<section id="buoy-camera" class="slide level2 checkpoint-slide worksheet-slide">
+<h2>Buoy: Camera</h2>
 <hr>
+<div class="slide-corner">
+<p><span class="ws-num" title="Worksheet Q1"><span class="ws-num-icon">✏️</span><span class="ws-num-n">Q1</span></span></p>
+</div>
 <div class="columns">
 <div class="column" style="width:55%;">
 <p><img data-src="images/buoy_diagram_modified_camera.png"></p>
 </div><div class="column" style="width:45%;">
-<h4 id="camera">Camera</h4>
-<p>When a test pad is positioned in front of the camera, it takes a picture to record the color.</p>
+<h3 id="camera">Camera</h3>
+<p>The camera acts like the “eyes” of the buoy. It watches for a pad to come into frame and, when it does, also takes a photo.</p>
 </div></div>
 </section>
 <section id="discuss-in-your-group" class="slide level2">
 <h2>🗣️ Discuss: In Your Group</h2>
 <hr>
 <div class="fourtyeightpt-font">
-<p>Thinking back to the nitrates activity from last week…<br>
-<br> - What are the <strong>benefits</strong> to using a computerized buoy to conduct water quality tests?<br>
-<br> - What are the <strong>drawbacks</strong>?</p>
+<p>Thinking back to the nitrates activity from last week…</p>
+<ul>
+<li><p>What could be the <strong>benefits</strong> of using a computerized buoy to conduct water quality tests?</p></li>
+<li><p>What could be the <strong>drawbacks</strong>?<br>
+</p></li>
+</ul>
 </div>
 </section></section>
 <section>
@@ -403,8 +379,8 @@ Appalachian A. I. Corps @ UTK
 <section id="intro-to-classification-1" class="slide level2">
 <h2>Intro to Classification</h2>
 <hr>
-<div class="ltblue-container thirtyfourpt-font">
-<p>🎯 Checkpoint 2. a: Which banana(s) would you eat?</p>
+<div class="thirtyfourpt-font">
+<p><strong>🗣️ Which banana(s) would you eat?</strong></p>
 </div>
 
 <img data-src="images/banana_ripeness_scale_usda.png" class="r-stretch quarto-figure-center"><p class="caption">Source: <a href="https://www.ams.usda.gov/sites/default/files/media/Bananas_Visual_Aid%5B1%5D.pdf">US Department of Agriculture</a></p></section>
@@ -413,35 +389,74 @@ Appalachian A. I. Corps @ UTK
 <hr>
 <div class="fourtyeightpt-font">
 <ul>
-<li class="fragment">People make decisions about ripeness daily: grocery shoppers &amp; farmers alike.</li>
-<li class="fragment">These decisions—judging if a fruit/vegetable is ripe—are called <strong>classification</strong>.</li>
-<li class="fragment">Classification = sorting items into groups based on appearance or behavior.</li>
+<li><strong>Consider:</strong> People make decisions about ripeness daily. Who specifically might think about whether a fruit/vegetable is ripe or not?</li>
 </ul>
+</div>
+<div class="thirtyfourpt-font">
+<ul>
+<li class="fragment">Grocery Store Stockers</li>
+<li class="fragment">Grocery Store Customers</li>
+<li class="fragment">Farmers</li>
+</ul>
+</div>
+</section>
+<section id="intro-to-classification-3" class="slide level2 checkpoint-slide worksheet-slide">
+<h2>Intro to Classification</h2>
+<hr>
+<div class="slide-corner">
+<p><span class="ws-num" title="Worksheet Define"><span class="ws-num-icon">✏️</span><span class="ws-num-n">Define</span></span></p>
+</div>
+<div class="fourtyeightpt-font">
+<ul>
+<li>Making this decision—judging if a fruit/vegetable is ripe (or not)—is called <em>classification</em>.</li>
+</ul>
+</div>
+<div class="gray-container fourtyeightpt-font fragment">
+<p><strong><em>Classification</em></strong> = sorting items into groups based on appearance or behavior.</p>
 </div>
 </section>
 <section id="use-of-classification-in-agriculture" class="slide level2">
 <h2>Use of Classification in Agriculture</h2>
 <hr>
+<div class="columns">
+<div class="column thirtyfourpt-font" style="width:45%;">
 <ul>
-<li>AI can help make classification decisions, saving time and labor for farmers<br>
-</li>
-<li>Example: At University of Maryland, AI is used to identify ripe crops in fields</li>
+<li class="fragment">AI can help make classification decisions, saving time and labor for farmers</li>
+<li class="fragment"><em>Example</em>: At University of Maryland, AI is used to identify ripe crops in fields</li>
 </ul>
-
-<img data-src="images/ripe_strawberry_detection_umd_strawberriesonly.png" class="quarto-figure quarto-figure-center r-stretch"></section>
-<section id="use-of-classification-in-agriculture-1" class="slide level2">
-<h2>Use of Classification in Agriculture</h2>
+</div><div class="column fragment" style="width:55%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/ripe_strawberry_detection_umd_strawberriesonly.png"></p>
+<figcaption>Source: Liu, T., Chopra, N., &amp; Samtani, J. (2022). Information system for detecting strawberry fruit locations and ripeness conditions in a farm. Biology and Life Science Forum, 16 (1), https://doi.org/10.3390/IECHo2022-12488</figcaption>
+</figure>
+</div>
+</div></div>
+</section>
+<section id="discuss-classification-in-ag" class="slide level2">
+<h2>🗣️ Discuss: Classification in Ag</h2>
 <hr>
-<div class="ltblue-container thirtyfourpt-font">
-<p>🎯 Checkpoint 2. b: Review the figure below. In image (b), what do you think the yellow represents? The green?</p>
+<div class="thirtyfourpt-font">
+<p>In image (b), what do you think…</p>
+</div>
+<div class="thirtyfourpt-font">
+<ul>
+<li class="fragment">the <strong>yellow</strong> represents?<br>
+</li>
+<li class="fragment">the <strong>green</strong>?<br>
+</li>
+</ul>
 </div>
 
 <img data-src="images/ripe_strawberry_detection_umd.png" class="r-stretch"></section>
-<section id="binary-classification" class="slide level2">
-<h2>Binary Classification</h2>
+<section id="types-of-classification" class="slide level2">
+<h2>Types of Classification</h2>
 <hr>
-<h4 id="two-possible-outcomes">Two possible Outcomes:</h4>
-<br> <br>
+<div class="fourtyeightpt-font">
+<ul>
+<li><strong>Binary</strong>: Two possible outcomes</li>
+</ul>
+</div>
 <table style="width: 75%; margin: 0 auto; border-collapse: collapse;">
 <tbody><tr>
 <td style="width: 45%; background-color: #fde724; color: black; padding: 20px; text-align: center; font-weight: bold;">
@@ -454,32 +469,22 @@ Ripe
 </td>
 </tr>
 </tbody></table>
-<p><br> <br></p>
-</section>
-<section id="types-of-classification" class="slide level2">
-<h2>Types of Classification</h2>
-<hr>
+<div style="height: 1.5em;">
+
+</div>
 <div class="fourtyeightpt-font">
-<p><strong>Classification of Strawberries</strong></p>
 <ul>
-<li><strong>Binary Classification</strong>: Two possible outcomes (e.g., Ripe vs.&nbsp;Not Ripe)</li>
-<li><strong>Multiclass Classification</strong>: More than two possible outcomes (e.g., Underripe, Ripe, Overripe)</li>
+<li><strong>Multiclass</strong>: More than two possible outcomes</li>
 </ul>
 </div>
-</section>
-<section id="multiclass-classification" class="slide level2">
-<h2>Multiclass Classification</h2>
-<hr>
-<h4 id="more-than-two-outcomes">More than Two Outcomes:</h4>
-<br> <br>
 <table style="width: 75%; margin: 0 auto; border-collapse: collapse;">
 <tbody><tr>
-<td style="width: 30%; background-color: #234124; color: white; padding: 20px; text-align: center; font-weight: bold;">
+<td style="width: 30%; background-color: #fde724; color: black; padding: 20px; text-align: center; font-weight: bold;">
 Underripe
 </td>
 <td style="width: 5%;">
 </td>
-<td style="width: 30%; background-color: #f6cf13; color: black; padding: 20px; text-align: center; font-weight: bold;">
+<td style="width: 30%; background-color: #35b878; color: black; padding: 20px; text-align: center; font-weight: bold;">
 Ripe
 </td>
 <td style="width: 5%;">
@@ -489,10 +494,9 @@ Molded
 </td>
 </tr>
 </tbody></table>
-<p><br> <br></p>
 </section>
-<section id="multiclass-classification-example-1" class="slide level2">
-<h2>Multiclass Classification Example <sup>1</sup></h2>
+<section id="multiclass-classification-example" class="slide level2">
+<h2>Multiclass Classification Example</h2>
 <hr>
 <center>
 <video width="80%" controls="">
@@ -500,7 +504,10 @@ Molded
   Your browser does not support the video tag.
 </video>
 </center>
-<aside><ol class="aside-footnotes"><li id="fn1"><p>Project from University of Georgia, Athens</p></li></ol></aside></section>
+<div class="source-note">
+<p>Source: Drake, A. (2025, April 26). AI for agriculture: How Georgians use robots on the farm [Video]. WRDW. <a href="https://www.wrdw.com/2025/04/26/ai-agriculture-how-georgians-use-robots-farm/" target="_blank">https://www.wrdw.com/2025/04/26/ai-agriculture-how-georgians-use-robots-farm/</a></p>
+</div>
+</section>
 <section id="pros-of-using-ai-for-classification" class="slide level2">
 <h2>Pros of Using AI for Classification</h2>
 <hr>
@@ -529,43 +536,69 @@ Molded
 </ul>
 </div>
 </section>
-<section id="discuss-in-your-group-1" class="slide level2">
-<h2>🗣️ Discuss: In Your Group</h2>
+<section id="discuss-data-ownership" class="slide level2">
+<h2>🗣️ Discuss: Data Ownership</h2>
 <hr>
-<div class="ltblue-container thirtyfourpt-font">
-<p>🎯 <strong>Checkpoint 2. c:</strong> <br><br>If farmers use a certain company to train and decide when to pluck or harvest fruits/veggies, who gets to own that data?<br><br> Why?</p>
+<div class="ltblue-container fourtyeightpt-font">
+<p>If farmers use a certain company to train and decide when to pick or harvest fruits/veggies, who should get to own that data?</p>
+<div style="height: 1.5em;">
+
+</div>
+<p>Why?</p>
 </div>
 </section>
-<section id="discuss-in-your-group-2" class="slide level2">
-<h2>🗣️ Discuss: In Your Group</h2>
+<section id="discuss-data-ownership-2" class="slide level2">
+<h2>🗣️ Discuss: Data Ownership #2</h2>
 <hr>
-<div class="ltblue-container thirtyfourpt-font">
-<p>🎯 <strong>Checkpoint 2. d:</strong> <br><br>Let’s say the company becomes better at identifying ripe fruits because they used data from your farm. Now, they want to up their subscription fees for farmers (including you) to use their model. <br><br>Is that fair? <br><br>Do you have any suggestions or solutions?</p>
+<div class="ltblue-container fourtyeightpt-font">
+<p>The company becomes better at identifying ripe fruits because they used data from your farm. Now, they want to up their subscription fees for farmers (including you) to use their model.</p>
+<div style="height: 1.0em;">
+
+</div>
+<p>Is that fair?</p>
+<div style="height: 0.5em;">
+
+</div>
+<p>Do you have any suggestions or solutions?</p>
+</div>
+</section>
+<section id="discuss-data-ownership-opt." class="slide level2 optional-bg" data-background-color="#FBF7EC">
+<h2>🗣️ Discuss: Data Ownership (Opt.)</h2>
+<hr>
+<div class="ltblue-container fourtyeightpt-font">
+<p>Read <a href="https://www.dairyherd.com/news/business/who-really-owns-your-farms-data">Who Really Owns Your Farm’s Data?</a></p>
 </div>
 </section></section>
 <section>
 <section id="classification-your-turn" class="title-slide slide level1 center">
-<h1>💻 Classification: Your Turn!</h1>
+<h1>💻 Classification:<br>Your Turn!</h1>
 
 </section>
-<section id="classification-activity---train" class="slide level2">
-<h2>Classification Activity - Train</h2>
+<section id="classification---train" class="slide level2 checkpoint-slide">
+<h2>🎯 Classification - Train</h2>
 <hr>
+<div class="slide-corner">
+<p><span class="page-num" title="Workbook page 1"><span class="page-num-icon">💻</span><span class="page-num-n">1</span></span> <span class="cp-letter">A</span></p>
+</div>
+<div class="fourtyeightpt-font">
+<p><strong>Materials Needed:</strong></p>
+</div>
 <div class="gray-container fourtyeightpt-font">
 <ul>
 <li>Fruit Assortment
 <ul>
 <li>🍎 🍏 Apples, 🍊 Orange, 🔴 Ball</li>
 </ul></li>
-<li>💻 Device</li>
-<li>Lab sheet</li>
+<li>💻 Device with webcam</li>
 </ul>
 </div>
-<p><br></p>
 </section>
-<section id="teachable-machine" class="slide level2">
-<h2>💻 Teachable Machine</h2>
+<section id="teachable-machine" class="slide level2 checkpoint-slide">
+<h2>🎯 Teachable Machine</h2>
 <hr>
+<div class="slide-corner">
+<p><span class="page-num" title="Workbook page 1"><span class="page-num-icon">💻</span><span class="page-num-n">1</span></span> <span class="cp-letter">A</span></p>
+</div>
 <p><a href="https://teachablemachine.withgoogle.com" target="_blank" rel="nofollow"><img data-src="images/teachable_machine_logo.png"></a></p>
 <div class="gray-container fourtyeightpt-font">
 <ul>
@@ -573,16 +606,25 @@ Molded
 <li>Helps users build classification models</li>
 </ul>
 </div>
-<p><br></p>
 </section>
-<section id="lets-go" class="slide level2">
-<h2>🚀 Let’s Go</h2>
+<section id="teachable-machine-1" class="slide level2 checkpoint-slide">
+<h2>🎯 Teachable Machine</h2>
 <hr>
-<div class="fourtyeightpt-font">
-<p><strong>💻 Go to Teachable Machine at:</strong> <br><br></p>
-<p><a href="https://tinyurl.com/google-tm" target="_blank">tinyurl.com/google-tm</a></p>
+<div class="slide-corner">
+<p><span class="page-num" title="Workbook page 1"><span class="page-num-icon">💻</span><span class="page-num-n">1</span></span> <span class="cp-letter">A</span></p>
 </div>
-<p><br><br> *** We’ll walk through this together!</p>
+<div class="fourtyeightpt-font" style="text-align: center;">
+<p><strong>Go to:</strong></p>
+</div>
+<div class="gray-container fourtyeightpt-font" style="text-align: center; padding: 40px 20px; margin: 30px auto;">
+<p><a href="https://teachablemachine.withgoogle.com" target="_blank">teachablemachine.withgoogle.com</a></p>
+</div>
+<div style="height: 0.5em;">
+
+</div>
+<div class="fourtyeightpt-font" style="text-align: center;">
+<p>Work through the steps in the student workbook.</p>
+</div>
 </section></section>
 <section>
 <section id="evaluate-your-model" class="title-slide slide level1 center">
@@ -599,14 +641,17 @@ Molded
 </ul>
 </div>
 </section>
-<section id="evaluate-your-classifier-1" class="slide level2">
-<h2>Evaluate Your Classifier</h2>
+<section id="evaluate-your-classifier-1" class="slide level2 checkpoint-slide">
+<h2>🎯 Evaluate Your Classifier</h2>
 <hr>
+<div class="slide-corner">
+<p><span class="corner-group corner-paper"><span class="ws-num" title="Worksheet Q2"><span class="ws-num-icon">✏️</span><span class="ws-num-n">Q2</span></span></span><span class="corner-group corner-computer"><span class="page-num" title="Workbook page 2"><span class="page-num-icon">💻</span><span class="page-num-n">2</span></span><span class="cp-letter">A</span></span></p>
+</div>
 <div class="columns">
 <div class="column" style="width:50%;">
 <p><strong>Use the “Preview” pane on the right side of the Teachable Machine screen</strong></p>
-<p><img data-src="images/tm_preview.png" style="width:60.0%"></p>
-</div><div class="column fragment" style="width:50%;">
+<p><img data-src="images/tm_preview.png" height="420"></p>
+</div><div class="column fragment thirtyfourpt-font" style="width:50%;">
 <p><strong>📝 Now test your model!</strong></p>
 <ul>
 <li>Hold up each of your objects on your handout to the camera</li>
@@ -616,7 +661,7 @@ Molded
 </ul>
 </div></div>
 </section>
-<section id="discuss-in-your-group-3" class="slide level2">
+<section id="discuss-in-your-group-1" class="slide level2">
 <h2>🗣️ Discuss: In Your Group</h2>
 <hr>
 <div class="activity-text">
@@ -631,10 +676,7 @@ Molded
 <h2>Classification in Smokey Buoy</h2>
 <hr>
 <center>
-<video width="80%" controls="">
-  <source src="images/buoy-classification.mp4" type="video/mp4">
-  Your browser does not support the video tag.
-</video>
+<iframe src="https://drive.google.com/file/d/1OIjSpeVHHgxG2_YDswYqrS_4BC2tCaVy/preview" width="80%" height="500"></iframe>
 </center>
 </section></section>
 <section>
@@ -653,9 +695,8 @@ Molded
 </div>
 </section>
 <section id="how-does-your-model-work-1" class="slide level2">
-<h2>How Does Your Model Work?</h2>
+<h2>🎥 How Does Your Model Work? #1</h2>
 <hr>
-<p>Prioritize understanding big picture over math</p>
 <center>
 <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%;">
   <iframe src="https://www.youtube.com/embed/oV3ZY6tJiA0?start=197&amp;end=234" frameborder="0" allowfullscreen="" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;">
@@ -664,7 +705,7 @@ Molded
 </center>
 </section>
 <section id="how-does-your-model-work-2" class="slide level2">
-<h2>How Does Your Model Work?</h2>
+<h2>🎥 How Does Your Model Work? #2</h2>
 <hr>
 <center>
 <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%;">
@@ -673,14 +714,40 @@ Molded
 </div>
 </center>
 </section>
-<section id="discuss-how-does-your-model-work" class="slide level2">
-<h2>🗣️ Discuss: How Does Your Model Work?</h2>
+<section id="discuss-neural-networks-1" class="slide level2">
+<h2>🗣️ Discuss: Neural Networks #1</h2>
 <hr>
-<div class="ltblue-container thirtyfourpt-font">
-<p>🎯 <strong>Checkpoint 5. a</strong> <br><br> Contrast how each layer type works in a neural net:<br>
-- the input layer<br>
-- the hidden layers, and<br>
-- the output layer</p>
+<div class="ltblue-container fourtyeightpt-font">
+<p>Contrast how each layer type works in a neural net:</p>
+<ul>
+<li>the input layer<br>
+</li>
+<li>the hidden layers, and<br>
+</li>
+<li>the output layer<br>
+</li>
+</ul>
+</div>
+</section>
+<section id="neural-nets-applied" class="slide level2 checkpoint-slide worksheet-slide">
+<h2>🎯 Neural Nets Applied</h2>
+<hr>
+<div class="slide-corner">
+<p><span class="ws-num" title="Worksheet Q3"><span class="ws-num-icon">✏️</span><span class="ws-num-n">Q3</span></span></p>
+</div>
+<div class="fourtyeightpt-font">
+<p>Imagine the model below is trying to determine if an image is a 🐮cow🐮 or not?</p>
+</div>
+<div class="thirtyfourpt-font tight-list">
+<ol type="1">
+<li>What is the name of each layer?</li>
+<li>What might be the function of each layer?</li>
+</ol>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/neural_network_graphic organizer.png" class="quarto-figure quarto-figure-center" style="margin-top: -25px;" height="325"></p>
+</figure>
 </div>
 </section></section>
 <section>
@@ -734,11 +801,11 @@ Molded
 <h1>🎨 Computers &amp; Color Activity (Pt. 1)</h1>
 
 </section>
-<section id="color-rgb-values" class="slide level2">
-<h2>Color –&gt; RGB Values</h2>
+<section id="color-rgb-values" class="slide level2 checkpoint-slide">
+<h2>🎯 Color –&gt; RGB Values</h2>
 <hr>
-<div class="ltblue-container thirtyfourpt-font">
-<p>🎯 <strong>Checkpoint 6. a:</strong> Exploring color and RGB Values</p>
+<div class="slide-corner">
+<p><span class="corner-group corner-paper"><span class="ws-num" title="Worksheet Q4"><span class="ws-num-icon">✏️</span><span class="ws-num-n">Q4</span></span></span><span class="corner-group corner-computer"><span class="page-num" title="Workbook page 3"><span class="page-num-icon">💻</span><span class="page-num-n">3</span></span><span class="cp-letter">A</span></span></p>
 </div>
 <div class="gray-container thirtyfourpt-font">
 <p><strong>Materials Needed:</strong></p>
@@ -746,27 +813,24 @@ Molded
 <li>💻 <a href="../RGB-Applet-1.html" target="_blank" rel="noopener">APPLET</a></li>
 <li>🍎🍊🍏 Fruit from previous activity</li>
 <li>📝 Handout</li>
+<li>✏️ Pencil</li>
 </ul>
 </div>
 </section>
-<section id="color-rgb-values-1" class="slide level2">
-<h2>Color –&gt; RGB Values</h2>
+<section id="color-rgb-values-1" class="slide level2 checkpoint-slide">
+<h2>🎯 Color –&gt; RGB Values</h2>
 <hr>
-<div class="activity-text">
-<ul>
-<li>Use the applet and follow the instructions on the handout.<br>
-<br></li>
-<li>We will do the first together!</li>
-</ul>
+<div class="slide-corner">
+<p><span class="corner-group corner-paper"><span class="ws-num" title="Worksheet Q4"><span class="ws-num-icon">✏️</span><span class="ws-num-n">Q4</span></span></span><span class="corner-group corner-computer"><span class="page-num" title="Workbook page 3"><span class="page-num-icon">💻</span><span class="page-num-n">3</span></span><span class="cp-letter">A</span></span></p>
 </div>
-</section>
-<section id="colors-rgb-values" class="slide level2">
-<h2>Colors –&gt; RGB Values</h2>
-<hr>
 <div class="activity-text">
 <ul>
-<li>We learned every pixel has a value for Red (R), Green (G), and Blue (B)</li>
+<li><p>Use the applet and follow the instructions on the handout.</p></li>
+<li><p>Recall:</p>
+<ul>
+<li>We learned every pixel has a value for Red (<span style="color: #ff0000;"><strong>R</strong></span>), Green (<span style="color: #00ff00;"><strong>G</strong></span>), and Blue (<span style="color: #0000ff;"><strong>B</strong></span>)</li>
 <li>Each value can range from 0 to 255</li>
+</ul></li>
 </ul>
 </div>
 </section></section>
@@ -775,28 +839,31 @@ Molded
 <h1>🎨 Computers &amp; Color Activity (Pt. 2)</h1>
 
 </section>
-<section id="rgb-values-color" class="slide level2">
-<h2>RGB Values –&gt; Color</h2>
+<section id="rgb-values-color" class="slide level2 checkpoint-slide">
+<h2>🎯 RGB Values –&gt; Color</h2>
 <hr>
-<div class="ltblue-container thirtyfourpt-font">
-<p>🎯 <strong>Checkpoint 7. a:</strong> Using RGB Values to Create Color</p>
+<div class="slide-corner">
+<p><span class="corner-group corner-paper"><span class="ws-num" title="Worksheet Q4"><span class="ws-num-icon">✏️</span><span class="ws-num-n">Q4</span></span></span><span class="corner-group corner-computer"><span class="page-num" title="Workbook page 4"><span class="page-num-icon">💻</span><span class="page-num-n">4</span></span><span class="cp-letter">A</span></span></p>
 </div>
 <div class="gray-container thirtyfourpt-font">
 <p><strong>Materials Needed:</strong></p>
 <ul>
-<li>💻 Slider Tool on Pg. 7</li>
+<li>💻 Slider Tool (4a)</li>
 <li>📝 Handout</li>
+<li>✏️ Pencil</li>
 </ul>
 </div>
 </section>
-<section id="using-rgb-values-to-create-color" class="slide level2">
-<h2>Using RGB Values to Create Color</h2>
+<section id="rgb-values-color-1" class="slide level2 checkpoint-slide">
+<h2>🎯 RGB Values –&gt; Color</h2>
 <hr>
+<div class="slide-corner">
+<p><span class="corner-group corner-paper"><span class="ws-num" title="Worksheet Q4"><span class="ws-num-icon">✏️</span><span class="ws-num-n">Q4</span></span></span><span class="corner-group corner-computer"><span class="page-num" title="Workbook page 4"><span class="page-num-icon">💻</span><span class="page-num-n">4</span></span><span class="cp-letter">A</span></span></p>
+</div>
 <div class="activity-text line-height">
 <ul>
-<li class="fragment">Use the slider tool below to convert the RGB values to colors</li>
-<li class="fragment">Record your answers on the handout</li>
-<li class="fragment">We’ll do one together!</li>
+<li>Use the slider tool below to convert the RGB values to colors</li>
+<li>Record your answers on the handout</li>
 </ul>
 </div>
 <div class="gray-container">
@@ -878,24 +945,30 @@ Molded
 </script>
 </div>
 </section>
-<section id="using-rgb-values-to-create-color-1" class="slide level2">
-<h2>Using RGB Values to Create Color</h2>
+<section id="discuss-rgb-values-color" class="slide level2">
+<h2>🗣️ Discuss: RGB Values –&gt; Color</h2>
 <hr>
-<div class="ltblue-container thirtyfourpt-font">
-<p>🎯 <strong>Checkpoint 7. b:</strong> Use the slider tool!<br>
-<br> What color does this RGB value represent? (110, 164, 212)<br>
-<br> Just like the computer, predict what fruit this could be from!</p>
+<div class="fourtyeightpt-font">
+<ul>
+<li>What color does this RGB value represent?</li>
+</ul>
+<div class="ltblue-container sixtypt-font" style="width: fit-content; margin: 20px auto; padding: 10px 40px; text-align: center;">
+<p><strong>(110, 164, 212)</strong></p>
+</div>
+<ul>
+<li>Predict what fruit this image data could be drawn from!</li>
+</ul>
 </div>
 </section></section>
 <section>
 <section id="exit-ticket" class="title-slide slide level1 center">
-<h1>🎟️<br>Exit Ticket</h1>
+<h1>🎟️ Exit Ticket</h1>
 
 </section>
 <section id="exit-ticket-1" class="slide level2">
 <h2>🎟️ Exit Ticket</h2>
 <hr>
-<p><br> <br> <br></p>
+<p>&nbsp;</p>
 <div class="thirtyfourpt-font activity-text" style="text-align: center;">
 <p>🎉 Great job! You’ve learned so much!</p>
 <p>Share what you’ve learned on the <a href="https://forms.gle/23LAwb5GcBWAhd1K8"><strong>Exit Ticket</strong></a>.</p>
@@ -903,22 +976,20 @@ Molded
 </section></section>
 <section>
 <section id="exercises" class="title-slide slide level1 center">
-<h1>🧠<br>Exercises</h1>
+<h1>🧠 Exercises</h1>
 
 </section>
 <section id="exercises-1" class="slide level2">
 <h2>🧠 Exercises</h2>
 <hr>
-<p><br> <br> <br></p>
+<p>&nbsp;</p>
 <div class="thirtyfourpt-font activity-text" style="text-align: center;">
 <p>Want to practice what we’ve learned?</p>
 <p>Try the <strong>Exercises</strong>.</p>
-<p>(Ask Your Teacher For the Link.)</p>
 </div>
 
 
 </section></section>
-
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
@@ -954,8 +1025,8 @@ Molded
 'autoAnimateDuration': 1,
 'autoAnimateUnmatched': true,
 'jumpToSlide': true,
-'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
-'smaller': false,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Slide menu"},
+'smaller': true,
  
         // Display controls in the bottom right corner
         controls: false,
@@ -1108,7 +1179,7 @@ Molded
         margin: 0.1,
 
         math: {
-          mathjax: 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js',
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
           config: 'TeX-AMS_HTML-full',
           tex2jax: {
             inlineMath: [['\\(','\\)']],
@@ -1182,13 +1253,14 @@ Molded
           e.clearSelection();
         }
         const getTextToCopy = function(trigger) {
-            const codeEl = trigger.previousElementSibling.cloneNode(true);
-            for (const childEl of codeEl.children) {
-              if (isCodeAnnotation(childEl)) {
-                childEl.remove();
-              }
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
             }
-            return codeEl.innerText;
+          }
+          return codeEl.innerText;
         }
         const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
           text: getTextToCopy
@@ -1208,7 +1280,8 @@ Molded
               return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
           }
           // Inspect non-navigation links and adorn them if external
-         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          window.quartoDecorateExternalLinks = function (root) {
+         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
           for (var i=0; i<links.length; i++) {
             const link = links[i];
             if (!isInternal(link.href)) {
@@ -1217,8 +1290,69 @@ Molded
               if (link.dataset.originalHref !== undefined) {
                 link.href = link.dataset.originalHref;
               }
+              if (!link.classList.contains('no-external-icon')) {
+              }
             }
           }
+          };
+          window.quartoDecorateExternalLinks(window.document);
+        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+        const hideOnEscAndFocusOut = {
+          name: 'hideOnEscAndFocusOut',
+          defaultValue: true,
+          fn(instance) {
+            const dismiss = () => {
+              // A show scheduled by the trigger delay would otherwise reopen it
+              instance.clearDelayTimeouts();
+              instance.hide();
+            };
+            const onKeyDown = (event) => {
+              if (event.key !== 'Escape') {
+                return;
+              }
+              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+              // except an open reveal.js slide menu, which Esc should close too.
+              // The menu handles keys only when its keyboard option is on.
+              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+                window.Reveal.getConfig().menu?.keyboard !== false;
+              if (!menuHandlesEsc) {
+                event.stopPropagation();
+              }
+              if (instance.popper.contains(window.document.activeElement)) {
+                // Disabled while refocusing so the focus trigger does not reopen it
+                instance.disable();
+                instance.reference.focus();
+                instance.enable();
+              }
+              dismiss();
+            };
+            const onFocusOut = (event) => {
+              const target = event.relatedTarget;
+              if (target && !instance.reference.contains(target) &&
+                  !instance.popper.contains(target)) {
+                dismiss();
+              }
+            };
+            // On the trigger too: a click trigger (code-annotations: select) has no
+            // blur handling. Attached for the instance's lifetime so leaving the
+            // trigger also cancels a show still pending on the trigger delay.
+            instance.reference.addEventListener('focusout', onFocusOut);
+            return {
+              onShow() {
+                window.document.addEventListener('keydown', onKeyDown, true);
+                instance.popper.addEventListener('focusout', onFocusOut);
+              },
+              onHide() {
+                window.document.removeEventListener('keydown', onKeyDown, true);
+                instance.popper.removeEventListener('focusout', onFocusOut);
+              },
+              onDestroy() {
+                instance.reference.removeEventListener('focusout', onFocusOut);
+              },
+            };
+          },
+        };
         function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
           const config = {
             allowHTML: true,
@@ -1232,6 +1366,7 @@ Molded
             interactiveBorder: 10,
             theme: 'light-border',
             placement: 'bottom-start',
+            plugins: [hideOnEscAndFocusOut],
           };
           if (contentFn) {
             config.content = contentFn;
