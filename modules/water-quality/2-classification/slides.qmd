@@ -490,13 +490,6 @@ Is that fair?
 Do you have any suggestions or solutions?
 :::
 
-## 🗣️ Discuss: Data Ownership (Opt.) {.optional-bg background-color="#FBF7EC"}
-<hr>
-
-:::{.ltblue-container .fourtyeightpt-font}
-Read [Who Really Owns Your Farm's Data?](https://www.dairyherd.com/news/business/who-really-owns-your-farms-data)
-:::
-
 # 💻 Classification:<br>Your Turn!
 
 ## 🎯 Classification - Train

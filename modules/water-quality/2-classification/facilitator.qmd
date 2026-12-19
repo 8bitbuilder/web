@@ -559,11 +559,6 @@ Facilitate a discussion of each of the buoy components, with students completing
 Facilitate initial discussion around classification, determining ripeness, and data ownership.
 :::
 
-::: {.fg-segment time="10 min" group="Whole class"}
-**Reading About Ag Data Ownership (Optional Component)**
-Read the linked article and discuss issues around agricultural data ownership.
-:::
-
 ::: {.fg-segment time="15 min" group="Groups"}
 **Training a Classifier**
 Use apples and oranges to train a fruit classifier using Google's Teachable Machine.
@@ -710,13 +705,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
 <!-- #whole-class-videos lets other parts of the page link here: [text](#whole-class-videos) -->
 ::: {.fg-card .fg-linklist #whole-class-videos}
-[Whole-Class Videos & Resources]{.fg-card-header}
+[Whole-Class Videos]{.fg-card-header}
 
 - [PBS Convolutional Neural Networks](http://youtube.com/watch?si=ur273VN6VpnoqXoZ&v=oV3ZY6tJiA0&feature=youtu.be) [YouTube]{.fg-tag .fg-tag-torch}
 
-- [Who Really Owns Your Farm's Data?](https://www.dairyherd.com/news/business/who-really-owns-your-farms-data) [Article]{.fg-tag .fg-tag-globe}
-
-- [Ag Data Transparent](https://www.agdatatransparent.com/) [Website]{.fg-tag .fg-tag-globe}
 :::
 
 ::: {.fg-card .fg-linklist #additional-background-resources}
