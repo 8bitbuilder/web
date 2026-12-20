@@ -601,34 +601,39 @@ document.addEventListener("DOMContentLoaded", () => {
 
 ::: {.fg-timeline}
 
-::: {.fg-segment time="5 min" group="Direct instruction, Whole class"}
+::: {.fg-segment time="10 min" group="Direct instruction, Whole class"}
 **Introduction to Regression**
 Deliver Initial Slides/Lead up to Regression Activity Pt. I.
 :::
 
 ::: {.fg-segment time="15 min" group="Groups"}
-**Regression Activity Pt. I**
+**Activity I: Images as Data**
 Groups will use applet to record RGB values of purple swatches in deck.
 :::
 
 ::: {.fg-segment time="10 min" group="Groups"}
-**Regression Activity Pt. II**
+**Activity II: Scatterplot**
 Students watch short scatterplot video and plot their assign color stickers on grid.
 :::
 
-::: {.fg-segment time="20 min" group="Coding, Groups"}
-**Regression Activity Pt. III**
+::: {.fg-segment time="15 min" group="Coding, Groups"}
+**Activity III: Python Scatterplot**
 Students input values from Pt. II into Python code block to generate digital scatterplot (should match) and linear regression model. 
 :::
 
 ::: {.fg-segment time="10 min" group="Groups"}
-**Regression Activity Pt. IV**
+**Activity IV: Line of Best Fit**
 Students use the yardstick and marker to approximate the regression line on the gridpaper, making it match the computer version as much as possible.
 :::
 
 ::: {.fg-segment time="10 min" group="Groups"}
-**Regression Activity Pt. V**
+**Activity V: Prediction**
 Students use linear regression model to predict nitrate concentrations for their three "prediction cards."
+:::
+
+::: {.fg-segment time="10 min" group="Groups"}
+**Activity VI: Multiple Regression (Optional)**
+Students use multiple linear regression model to predict nitrate concentrations for their three "prediction cards."
 :::
 
 ::: {.fg-segment time="10 min" group="Whole class, Individual"}
