@@ -17,7 +17,7 @@ body-classes: gray-sides wb-page lesson-3
 
 ## 📊 Be the Buoy: Using Multiple Regression
 
-During this activity, you'll be the buoy—using multiple regression and a test pad picture (or three) to predict nitrate concentrations.
+During this activity, you'll be the buoy—using multiple regression and test pad pictures to predict nitrate concentrations.
 
 ### 🧰 Materials
 
@@ -25,12 +25,9 @@ During this activity, you'll be the buoy—using multiple regression and a test 
 - 💻 **[RGB Applet V2](https://appalachianaicorps.org/modules/water-quality/RGB-Applet-2.html){target="_blank"}**
 - 🟪 **Deck of Purple "Nitrate Test Pad" Cards**
 - 📄 **Handout**
-- 🔵 **Dot Stickers**
-- 📋 **Large Graph Paper**
-- 🖊️ **Poster Markers**
 :::
 
-## 🛟 Predictions Using Multiple Regression
+## Predictions Using Machine Learning/ Multiple Regression Model
 
 :::{#lst-activityI}
 
