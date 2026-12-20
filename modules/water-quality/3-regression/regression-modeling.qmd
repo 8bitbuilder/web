@@ -43,7 +43,9 @@ There are several tools to use to create a line of best fit. We will use Python 
 import numpy as np
 import pandas as pd
 import json
+import warnings
 import matplotlib.pyplot as plt
+from IPython.display import display, HTML
 
 def process_data(color_data, nitrate_ppm):
     color_data = np.array(color_data)
@@ -241,7 +243,7 @@ show_prediction_plot(color_data, nitrate_ppm, slope, intercept)
 Making Predictions from Regression Model
 :::
 
-### 🟪 Predict The Nitrate Concentrations for New Test Pads
+## 🟪 Predict The Nitrate Concentrations for New Test Pads
 
 ::: {.wb-materials}
 - 💻 **[RGB Applet V2](https://appalachianaicorps.org/modules/water-quality/RGB-Applet-2.html){target="_blank"}**
