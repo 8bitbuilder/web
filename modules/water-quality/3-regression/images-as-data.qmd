@@ -1,0 +1,46 @@
+---
+title: "Images as Data"
+crossref:
+  lst-title: "🎯 Checkpoint 1."
+  lst-labels: alpha a
+format: live-html
+body-classes: gray-sides wb-page lesson-3
+---
+
+{{< include _lesson-nav.qmd >}}
+
+:::{.ltblue-container}
+**Checkpoints on this Page:**
+
+- [**Checkpoint 1.a:** RGB Values from Test Pads](#lst-activityI)
+:::
+
+## 📊 Computer Vision and RGB
+
+During this activity, we'll learn a bit more about how the buoy uses test pad images as data.
+
+### 🧰 Materials
+
+::: {.wb-materials}
+- 💻 **[RGB Applet V2](https://appalachianaicorps.org/modules/water-quality/RGB-Applet-2.html){target="_blank"}**
+- 🟪 **Deck of Purple "Nitrate Test Pad" Cards**
+- 📄 **Handout**
+- 🔵 **Dot Stickers**
+- 📋 **Large Graph Paper**
+- 🖊️ **Poster Markers**
+:::
+
+## RGB Activity (Part 1)
+
+:::{#lst-activityI}
+
+::: {.wb-steps}
+1. Open the [RGB Applet V2](https://appalachianaicorps.org/modules/water-quality/RGB-Applet-2.html){target="_blank"}. 
+2. Take a card from your nitrate test pad deck and hold it in front of your webcam. 
+3. Using the middle square in the frame, record the RGB values on your handout.
+4. Repeat for all other cards in the deck.
+5. When finished, make sure all group members have the data values recorded on their handout.
+:::
+
+RGB Values from Test Pads
+:::

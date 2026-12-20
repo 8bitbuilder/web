@@ -29,11 +29,11 @@ There are several tools to use to create a line of best fit. We will use Python 
 :::{#lst-lists}
 
 :::{.dkorange-container}
-Replace the `??` placeholder with the color values and nitrate concentrations from the RBG activity and scatterplot!
+- Replace the `??` placeholder with the color values and nitrate concentrations from the RBG activity and scatterplot!
 
-**IMPORTANT:** The color values and nitrate concentrations must be in the exact same corresponding order, meaning that your color value and nitrate concentration for card #1 should be in spot #1 in each list.
+- **IMPORTANT:** The color values and nitrate concentrations must be in the exact same corresponding order, meaning that your color value and nitrate concentration for card #1 should be in spot #1 in each list.
 
-Click the ▶️ Run Code button to run the block and store your data.
+- Click the ▶️ Run Code button to run the block and store your data.
 :::
 
 ### 💾 Storing Your Data
@@ -136,9 +136,9 @@ Storing your team's data in lists!
 
 :::{#lst-scatterplots}
 :::{.dkorange-container}
-Replace the `??` placeholders with the x variable (`color_data`) in the first blank and the y variable (`nitrate_ppm`) in the second.
+- Replace the `??` placeholders with the x variable (`color_data`) in the first blank and the y variable (`nitrate_ppm`) in the second.
 
-Click the ▶️ Run Code button to create a scatterplot that should match your group's paper plot.
+- Click the ▶️ Run Code button to create a scatterplot that should match your group's paper plot.
 :::
 
 ```{pyodide}
@@ -159,9 +159,9 @@ Scatterplots in Python!
 
 :::{#lst-regression}
 :::{.dkorange-container}
-Replace the `??` placeholders with the x variable (`color_data`) in the first blank and the y variable (`nitrate_ppm`) in the second blank.
+- Replace the `??` placeholders with the x variable (`color_data`) in the first blank and the y variable (`nitrate_ppm`) in the second blank.
 
-Click the ▶️ Run Code button to run the block and generate the equation for the line of best fit.
+- Click the ▶️ Run Code button to run the block and generate the equation for the line of best fit.
 :::
 
 ```{pyodide}
@@ -186,7 +186,7 @@ Remember ***y = mx + b***? We can just substitute!
 :::{.dkorange-container}
 No code edits needed!
 
-Click the ▶️ Run Code button to see the slope-intercept equation of your regression line.
+- Click the ▶️ Run Code button to see the slope-intercept equation of your regression line.
 :::
 
 ```{pyodide}
@@ -237,14 +237,15 @@ Now that we have our regression model, we can use it to **predict** nitrate conc
 
 :::{#lst-predictions}
 :::{.dkorange-container}
-No code edits needed!
+- No code edits needed!
 
-Click the ▶️ Run Code button to generate an interactive scatterplot with regression line. Then type any color value (`x`) into the box to see where that point falls (in terms of nitrate_ppm) on your group's regression line.
+- Click the ▶️ Run Code button to generate an interactive scatterplot with regression line. Then type any color value (`x`) into the box to see where that point falls (in terms of nitrate_ppm) on your group's regression line.
 :::
 
 ```{pyodide}
 show_prediction_plot(color_data, nitrate_ppm, slope, intercept)
 ```
+
 
 ### 🟪 Predict The Nitrate Concentrations for New Test Pads
 

@@ -15,9 +15,9 @@
     <li><h6 class="dropdown-header">Lesson Contents</h6></li>
     <li><a class="dropdown-item" href="index.html">Overview</a></li>
     <li><hr class="dropdown-divider"></li>
-    <li><a class="dropdown-item" href="regression-activity-1.html">1. Images as Data</a></li>
-    <li><a class="dropdown-item" href="regression-activity-2.html">2. Regression Modeling</a></li>
-    <li><a class="dropdown-item" href="prediction-rsquared.html">3. Multiple Regression (Optional)</a></li>
+    <li><a class="dropdown-item" href="images-as-data.html">1. Images as Data</a></li>
+    <li><a class="dropdown-item" href="regression-modeling.html">2. Regression Modeling</a></li>
+    <li><a class="dropdown-item" href="multiple-regression.html">3. Multiple Regression (Optional)</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><a class="dropdown-item" href="#">4. Exit Ticket</a></li>
     <li><hr class="dropdown-divider"></li>

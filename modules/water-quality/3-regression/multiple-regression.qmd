@@ -12,27 +12,25 @@ body-classes: gray-sides wb-page lesson-3
 :::{.ltblue-container}
 **Checkpoints on this Page:**
 
-- [**Checkpoint 1.a:** RGB Values from Test Pads](#lst-activityI)
+- [**Checkpoint 3.a:** Multiple Regression to Predict Nitrate Concentrations](#lst-activityI)
 :::
 
-## 📊 Computer Vision and RGB
+## 📊 Be the Buoy: Using Multiple Regression
 
-During this activity, we'll learn a bit more about how computers can use images as data.
+During this activity, you'll be the buoy—using multiple regression and a test pad picture (or three) to predict nitrate concentrations.
 
 ### 🧰 Materials
 
 ::: {.wb-materials}
 - 💻 **[RGB Applet V2](https://appalachianaicorps.org/modules/water-quality/RGB-Applet-2.html){target="_blank"}**
 - 🟪 **Deck of Purple "Nitrate Test Pad" Cards**
-- ✏️ **Pencil**
-- 🖍️ **Highlighter** (optional but helpful)
 - 📄 **Handout**
 - 🔵 **Dot Stickers**
 - 📋 **Large Graph Paper**
 - 🖊️ **Poster Markers**
 :::
 
-## 🧪 RGB Activity (Part 1)
+## 🛟 Predictions Using Multiple Regression
 
 :::{#lst-activityI}
 
