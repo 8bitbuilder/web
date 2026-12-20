@@ -1,7 +1,7 @@
 ---
-title: "Regression Activity - Pt. 2: Regression Modeling"
+title: "Regression Modeling"
 crossref:
-  lst-title: "🎯 Checkpoint 4."
+  lst-title: "🎯 Checkpoint 2."
   lst-labels: alpha a
 format: live-html
 body-classes: gray-sides wb-page lesson-3
@@ -12,12 +12,12 @@ body-classes: gray-sides wb-page lesson-3
 :::{.ltblue-container}
 **Checkpoints on this Page:**
 
-- [**Checkpoint 4.a:** Putting Data in Lists](#lst-lists)
-- [**Checkpoint 4.b:** Scatterplots in Python](#lst-scatterplots)
-- [**Checkpoint 4.c:** Regression in Python](#lst-regression)
-- [**Checkpoint 4.d:** Regression Equation in Python](#lst-regression-equation)
-- [**Checkpoint 4.e:** Plotting Regression Line in Python](#lst-plotting-line-python)
-- [**Checkpoint 4.f:** Transferring Regression Line to Paper](#lst-plotting-line-paper)
+- [**Checkpoint 2.a:** Storing Data in Lists](#lst-lists)
+- [**Checkpoint 2.b:** Scatterplots in Python](#lst-scatterplots)
+- [**Checkpoint 2.c:** Regression in Python](#lst-regression)
+- [**Checkpoint 2.d:** The Regression Equation](#lst-regression-equation)
+- [**Checkpoint 2.e:** Plotting Regression Lines in Python](#lst-plotting-line-python)
+- [**Checkpoint 2.f:** Making Predictions from Regression Model](#lst-predictions)
 :::
 
 ## 📈 Regression Modeling
@@ -198,4 +198,116 @@ Plotting regression line in Python
 Using the exact positioning the line of best fit python generated, copy that line onto your group's scatterplot. When finished, bring your group's plot to the front of the class.
 
 Plotting regression line on paper
+:::
+
+## 🔮 Making Predictions
+
+```{pyodide}
+#| include: false
+import numpy as np
+import json
+import warnings
+from IPython.display import display, HTML
+
+def process_data(color_data, nitrate_ppm):
+    color_data = np.array(color_data)
+    nitrate_ppm = np.array(nitrate_ppm)
+    return color_data, nitrate_ppm
+
+def linear_regression(x, y):
+    slope, intercept = np.polyfit(x, y, 1)
+    return slope, intercept
+
+def calculate_rsquared(x, y, slope, intercept):
+    y_pred = slope * x + intercept
+    ss_res = np.sum((y - y_pred) ** 2)
+    ss_tot = np.sum((y - np.mean(y)) ** 2)
+    return 1 - (ss_res / ss_tot)
+
+def show_prediction_plot(color_data, nitrate_ppm, slope, intercept):
+    x_arr = np.linspace(float(min(color_data)), float(max(color_data)), 200)
+    y_arr = (slope * x_arr + intercept).tolist()
+    x_arr = x_arr.tolist()
+    x0 = float(min(color_data))
+    y0 = float(slope * x0 + intercept)
+
+    srcdoc = f"""<!DOCTYPE html>
+<html>
+<head>
+<script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+<style>
+body {{ font-family: sans-serif; margin: 10px; }}
+.row {{ display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }}
+#lbl {{ font-size: 15px; color: navy; font-weight: bold; }}
+</style>
+</head>
+<body>
+<div class="row">
+  <b>Color value:</b>
+  <input type="number" id="inp" value="{x0:.0f}" step="1"
+         style="font-size:15px;width:90px;padding:5px 8px;border:2px solid #ccc;border-radius:4px;"
+         oninput="upd()">
+  <span id="lbl"></span>
+</div>
+<div id="plt"></div>
+<script>
+var m={slope}, b={intercept};
+var t1={{x:{json.dumps(color_data.tolist())},y:{json.dumps(nitrate_ppm.tolist())},mode:"markers",name:"Your Data",marker:{{color:"black",size:9}}}};
+var t2={{x:{json.dumps(x_arr)},y:{json.dumps(y_arr)},mode:"lines",name:"Regression Line",line:{{color:"tomato",width:2.5}},hoverinfo:"skip"}};
+var t3={{x:[{x0}],y:[{y0:.4f}],mode:"markers+text",name:"Prediction",marker:{{color:"dodgerblue",size:14,line:{{color:"white",width:2}}}},text:["({x0:.1f}, {y0:.2f} ppm)"],textposition:"top right",textfont:{{size:13,color:"navy"}}}};
+Plotly.newPlot("plt",[t1,t2,t3],{{title:"Type a color value to see the predicted nitrate!",xaxis:{{title:"Color Value"}},yaxis:{{title:"Nitrate (ppm)"}},height:430,hovermode:"closest"}});
+function upd(){{
+  var x=parseFloat(document.getElementById("inp").value);
+  if(isNaN(x))return;
+  var y=m*x+b;
+  document.getElementById("lbl").textContent="Ordered pair: ("+x.toFixed(1)+", "+y.toFixed(2)+" ppm)";
+  Plotly.restyle("plt",{{x:[[x]],y:[[y]],text:[["("+x.toFixed(1)+", "+y.toFixed(2)+" ppm)"]]}}, [2]);
+}}
+upd();
+</script>
+</body>
+</html>"""
+
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", UserWarning)
+        display(HTML(
+            '<iframe srcdoc="{}" width="100%" height="510" '
+            'frameborder="0" style="border:none;"></iframe>'.format(
+                srcdoc.replace('"', '&quot;')
+            )
+        ))
+```
+
+
+::: {.wb-lead}
+Now that we have our regression model, we can use it to **predict** nitrate concentrations for new color values — even ones we didn't measure!
+:::
+
+:::{#lst-predictions}
+:::{.dkorange-container}
+No code edits needed!
+
+Click the ▶️ Run Code button to generate an interactive scatterplot with regression line. Then type any color value (`x`) into the box to see where that point falls (in terms of nitrate_ppm) on your group's regression line.
+:::
+
+```{pyodide}
+show_prediction_plot(color_data, nitrate_ppm, slope, intercept)
+```
+
+### 🟪 Predict The Nitrate Concentrations for New Test Pads
+
+::: {.wb-materials}
+- 💻 **[RGB Applet V2](https://appalachianaicorps.org/modules/water-quality/RGB-Applet-2.html){target="_blank"}**
+- 🟪 **Three Additional "Nitrate Test Pad" Cards**
+- 📄 **Handout**
+- ✏️ **Pencil**
+:::
+
+::: {.wb-steps}
+1. Use the applet linked above to find either the R, G, or B value (depending on your group's assignment) for the new cards.
+2. Then, use the graphing tool above to predict the nitrate concentration (ppm) the strip pad is reporting.
+3. Record these predictions on your handout.
+:::
+
+Making Predictions from Regression Model
 :::

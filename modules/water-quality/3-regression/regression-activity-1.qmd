@@ -1,7 +1,7 @@
 ---
-title: "Regression Activity - Pt. I: RGB and Scatterplots"
+title: "Images as Data"
 crossref:
-  lst-title: "🎯 Checkpoint 3."
+  lst-title: "🎯 Checkpoint 1."
   lst-labels: alpha a
 format: live-html
 body-classes: gray-sides wb-page lesson-3
@@ -12,30 +12,12 @@ body-classes: gray-sides wb-page lesson-3
 :::{.ltblue-container}
 **Checkpoints on this Page:**
 
-- [**Checkpoint 3.a:** RGB Values from Test Pads](#lst-activityI)
-- [**Checkpoint 3.b:** Creating Scatterplots](#lst-activityII)
-
+- [**Checkpoint 1.a:** RGB Values from Test Pads](#lst-activityI)
 :::
 
-## 🎨 Meaning RGB
+## 📊 Computer Vision and RGB
 
-::: {.wb-lead}
-In workshop #2, we learned how computers "see" color - through RBG values! But the buoy does more. Did you notice that there were lots of little pixels on the screen in the applet we used last time? Which one is best? The buoy takes all of the pixels for each test pad and calculates their mean, which results in a mean Red, mean Green, and mean Blue value for each pad.
-:::
-
-:::{.columns}
-:::{.column}
-![](images/Red_Pixels.png)
-:::
-::: {.column}
-![](images/Red_Meaned_Pixels.png){width="90%"}
-:::
-:::
-
-
-## 📊 RGB and Scatterplots
-
-During this activity, we'll learn a bit more about linear regression and how the buoy can use regression to predict nitrate values.
+During this activity, we'll learn a bit more about how computers can use images as data.
 
 ### 🧰 Materials
 
@@ -66,33 +48,3 @@ During this activity, we'll learn a bit more about linear regression and how the
 
 RGB Values from Test Pads
 :::
-
-
-
-## 📈 Scatterplots Activity (Part 2)
-
-```{=html}
-<div class="wb-video-frame">
-  <iframe 
-    src="https://www.youtube.com/embed/b_Au4Ngm9pE?start=8&end=86" 
-    frameborder="0" 
-    allowfullscreen>
-  </iframe>
-</div>
-```
-
-:::{.wb-tip}
-👥 This portion of the activity will be completed with your group. Each group will be assigned either to **red**, **green**, or **blue**.
-:::
-
-:::{#lst-activityII}
-
-::: {.wb-steps}
-1. Using the round stickies and graph paper, create a scatterplot.  
-2. Place the color values (either red, green or blue, depending on your group assignment) on the x-axis and the nitrate concentrations on the y-axis.
-:::
-
-Creating Scatterplots
-:::
-
-
