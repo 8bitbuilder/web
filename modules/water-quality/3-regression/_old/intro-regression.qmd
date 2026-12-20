@@ -7,8 +7,6 @@ format: live-html
 body-classes: gray-sides wb-page lesson-3
 ---
 
-{{< include _lesson-nav.qmd >}}
-
 ## 📈 The Case for Regression
 
 ::: {.wb-lead}

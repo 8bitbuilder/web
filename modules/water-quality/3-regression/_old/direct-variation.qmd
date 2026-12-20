@@ -7,8 +7,6 @@ format: live-html
 body-classes: gray-sides wb-page lesson-3
 ---
 
-{{< include _lesson-nav.qmd >}}
-
 :::{.ltblue-container}
 **Checkpoints on this Page:**
 
