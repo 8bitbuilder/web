@@ -42,6 +42,7 @@ There are several tools to use to create a line of best fit. We will use Python 
 #| include: false
 import numpy as np
 import pandas as pd
+import json
 import matplotlib.pyplot as plt
 
 def process_data(color_data, nitrate_ppm):
@@ -186,7 +187,7 @@ Remember ***y = mx + b***? We can just substitute!
 :::{.dkorange-container}
 No code edits needed!
 
-- Click the ▶️ Run Code button to see the slope-intercept equation of your regression line.
+Click the ▶️ Run Code button to see the slope-intercept equation of your regression line.
 :::
 
 ```{pyodide}
@@ -214,14 +215,6 @@ plt.plot(color_data, nitrate_pred, color="black", linewidth=1)
 plt.title("Nitrate Concentration vs. Color")
 plt.xlabel("Color")
 plt.ylabel("Nitrate Concentration (ppm)")
-plt.text(
-    min(color_data),
-    max(nitrate_ppm),
-    f"y = {slope:.2f}x + {intercept:.2f}\n",
-    ha="left",
-    fontsize=10,
-    color="gray"
-)
 plt.tight_layout()
 plt.show()
 ```
@@ -237,15 +230,16 @@ Now that we have our regression model, we can use it to **predict** nitrate conc
 
 :::{#lst-predictions}
 :::{.dkorange-container}
-- No code edits needed!
+No code edits needed!
 
-- Click the ▶️ Run Code button to generate an interactive scatterplot with regression line. Then type any color value (`x`) into the box to see where that point falls (in terms of nitrate_ppm) on your group's regression line.
+Click the ▶️ Run Code button to generate an interactive scatterplot with regression line. Then type any color value (`x`) into the box to see where that point falls (in terms of nitrate_ppm) on your group's regression line.
 :::
 
 ```{pyodide}
 show_prediction_plot(color_data, nitrate_ppm, slope, intercept)
 ```
-
+Making Predictions from Regression Model
+:::
 
 ### 🟪 Predict The Nitrate Concentrations for New Test Pads
 
@@ -260,7 +254,4 @@ show_prediction_plot(color_data, nitrate_ppm, slope, intercept)
 1. Use the applet linked above to find either the R, G, or B value (depending on your group's assignment) for the new cards.
 2. Then, use the graphing tool above to predict the nitrate concentration (ppm) the strip pad is reporting.
 3. Record these predictions on your handout.
-:::
-
-Making Predictions from Regression Model
 :::
