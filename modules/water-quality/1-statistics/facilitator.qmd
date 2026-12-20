@@ -205,10 +205,6 @@ By the end of the lesson, students will be able to:
 | Standard Deviation | The average distance the data in the dataset is from the mean. |
 | Box Plot | A graph that displays how numerical data is spread out along a number line using a five-number summary. |
 | Limiting Factor | Any variable, resource, or condition that restricts the growth, rate, or size of a system or process when it runs low. |
-| Standard Deviation | The average distance the data in the dataset is from the mean. |
-| Boxplot | A graph that displays how numerical data is spread out along a number line using a five-number summary. |
-| Limiting Factor | Any variable, resource, or condition that restricts the growth, rate, or size of a system or process when it runs low. |
-
 
 [Additional Resources on These Topics](#additional-background-resources){.fg-btn}
 
