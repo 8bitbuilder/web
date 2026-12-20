@@ -1,7 +1,7 @@
 ---
-title: "Images as Data"
+title: "Multiple Regression"
 crossref:
-  lst-title: "🎯 Checkpoint 1."
+  lst-title: "🎯 Checkpoint 3."
   lst-labels: alpha a
 format: live-html
 body-classes: gray-sides wb-page lesson-3
