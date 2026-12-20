@@ -102,6 +102,7 @@ format:
 ::: {.fg-stat-value .fg-stat-list}
 - 1:1 Devices
 - [RGB Applet V2](https://appalachianaicorps.org/modules/water-quality/RGB-Applet-2.html)
+- [RGB Applet V3](https://appalachianaicorps.org/modules/water-quality/RGB-Applet-3.html)
 :::
 
 [Tech needed]{.fg-stat-label}
