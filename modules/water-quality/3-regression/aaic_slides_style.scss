@@ -232,6 +232,21 @@ figcaption {
   text-align: center;
 }
 
+.ltyellow-container {
+  width: 75%;
+  margin: 30px auto;
+  background-color: #fffbd6;          // same faint yellow as the sticky notes
+  padding: 10px 10px 10px 10px;
+  border-radius: 5px;
+  border-width: 1px;
+  border-color: #e8dfa0;
+  border-style: solid;
+  text-align: center;
+}
+.reveal .ltyellow-container p {
+  margin: 0;
+}
+
 .dkorange-container {
   width: 100%;
   margin: 10px auto;
@@ -254,10 +269,66 @@ figcaption {
   line-height: 1.0;
 }
 
+.reveal .spaced-lines,
+.reveal .spaced-lines p,
+.reveal .spaced-lines li {
+  line-height: 1.8 !important;
+}
+
 .reveal .slides {
   font-size: 35px; /* Adjust as needed */
 }
 /*-- scss:rules --*/
+
+// Slides with tall code: tighter, slightly smaller code and output  (## Title {.compact-code})
+.reveal .compact-code pre.sourceCode code,
+.reveal .compact-code .cell-output pre {
+  font-size: 1.45rem !important;   // deck default is 1.6rem
+  line-height: 1.2 !important;     // deck default is 1.4
+}
+.reveal .compact-code div.sourceCode {
+  margin-bottom: 0.2em !important;
+}
+
+// Push a block down, away from the content above it (e.g. the slide title)
+.reveal .space-above {
+  margin-top: 60px !important;
+}
+
+// Centered 16:9 video that fits below the slide title  (<div class="video-embed"><iframe …></iframe></div>)
+.reveal .video-embed {
+  width: 80%;
+  aspect-ratio: 16 / 9;
+  margin: 0 auto;
+}
+.reveal .video-embed iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+// Larger image captions in the regular text color
+.reveal .big-caption figure > figcaption {
+  font-size: 0.9em !important;
+  color: var(--r-main-color) !important;
+}
+
+// Pull a block up closer to the content above it
+.reveal .tight-above {
+  margin-top: -0.5em !important;
+}
+
+// Question with hanging indent: label on the left, wrapped text aligned to the right of it
+.reveal .q-item p {
+  display: flex;
+  gap: 0.4em;
+  margin-bottom: 1.2em;
+}
+.reveal .q-item .q-label {
+  flex-shrink: 0;
+}
+
 
 // Worksheet yellow: the title band on worksheet-only slides and the paper panel on
 // slides with both markers. Match it to the printed worksheet paper if it is coloured.
