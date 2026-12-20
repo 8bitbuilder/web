@@ -772,6 +772,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 - [Scatter Graphs: What they are and how to plot them](https://youtu.be/b_Au4Ngm9pE?si=gQKsuZ9e9T4USxAC) [YouTube]{.fg-tag .fg-tag-torch}
 - [Scatter Graphs: Line of best fit](https://youtu.be/e18KM681cmg?si=3iQfTYdxxuQRalA4) [YouTube]{.fg-tag .fg-tag-torch}
+[Training Neural Netowrks: Crash Course AI #4](https://youtu.be/lgKrup5oi_A?si=hQpPK4BjcRg7EF22) [YouTube]{.fg-tag .fg-tag-torch}
 :::
 
 ::: {.fg-card .fg-linklist #additional-background-resources}
