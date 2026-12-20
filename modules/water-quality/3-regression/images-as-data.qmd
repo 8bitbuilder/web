@@ -25,9 +25,6 @@ During this activity, we'll learn a bit more about how the buoy uses test pad im
 - 💻 **[RGB Applet V2](https://appalachianaicorps.org/modules/water-quality/RGB-Applet-2.html){target="_blank"}**
 - 🟪 **Deck of Purple "Nitrate Test Pad" Cards**
 - 📄 **Handout**
-- 🔵 **Dot Stickers**
-- 📋 **Large Graph Paper**
-- 🖊️ **Poster Markers**
 :::
 
 ## RGB Activity (Part 1)
