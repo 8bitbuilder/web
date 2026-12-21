@@ -708,6 +708,7 @@ document.addEventListener("DOMContentLoaded", () => {
 [Whole-Class Videos]{.fg-card-header}
 
 - [PBS Convolutional Neural Networks](http://youtube.com/watch?si=ur273VN6VpnoqXoZ&v=oV3ZY6tJiA0&feature=youtu.be) [YouTube]{.fg-tag .fg-tag-torch}
+- [Robots Cut Strawberries at Exact Ripeness](https://www.voanews.com/a/robots-cut-strawberries-at-exact-ripeness/7731708.html)[VOA]{.fg-tag .fg-tag-globe}
 
 :::
 
