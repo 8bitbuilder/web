@@ -141,7 +141,7 @@ Using RGB Values to Create Color
 ::: {.wb-steps}
 6. Adjust the sliders to the RGB values you recorded for your apple. What color do you see? Is it similar to your apple?
 
-7.  Repeat this for your orange's RGB values. What color do you see? Is it similar to your orange?
+7. Repeat this for your orange's RGB values. What color do you see? Is it similar to your orange?
 
-8. Finally, repeat this for your lime's RGB values. What color do you see? Is it similar to your lime?
+8. Finally, repeat this for your green apple's RGB values. What color do you see? Is it similar to your green apple?
 :::
