@@ -21,33 +21,6 @@ body-classes: gray-sides wb-page
 
 ## Measures of Center With Python
 
-<!-- #### Your Turn: Calculate Your Group's Mean Nitrate
-The website doesn't save your nitrate readings list from the previous page, so you'll need to re-enter your data into the list below (Line 3) again.
-
-:::{#lst-groupmeannitrate}
-
-:::{.dkorange-container}
-Replace the `??` placeholders with the nitrate readings from your group!
-
-Click the ▶️ Run Code button to run the block.
-:::
-
-```{pyodide}
-#| persist: true
-#| completion: false
-# Recreate the list of your group's nitrate readings below
-
-group_nitrate = [??, ??, ??, ??]
-
-mean_nitrate = np.mean(group_nitrate)
-
-print("Group nitrate readings (mg/L):", group_nitrate)
-print("Group mean nitrate:", mean_nitrate, "mg/L")
-```
-
-Calculating Group Mean Nitrate
-::: -->
-
 ### Class Data  
 One of the benefits of using Python is that it can handle much larger amount amounts of data with ease. For example, let's consider the nitrate and nitrite data your whole class collected. We'll do that by importing the data collected in the Google Form. That form sends the data to a spreadsheet, or CSV (comman separated values) file.
 
@@ -69,6 +42,7 @@ Click the ▶️ Run Code button to run the block.
 import requests
 import csv
 from io import StringIO
+import numpy as np
 
 def load_class_data(csv_url):
     response = requests.get(csv_url)
