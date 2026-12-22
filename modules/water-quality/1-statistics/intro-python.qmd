@@ -14,9 +14,8 @@ body-classes: gray-sides wb-page
 
 - [**Checkpoint 1.a:** Print Statements](#lst-printstatements)
 - [**Checkpoint 1.b:** Mathematical Operators](#lst-mathoperators)
-- [**Checkpoint 1.c:** Comparing Values](#lst-comparingvalues)
-- [**Checkpoint 1.d:** Print Statements with Math](#lst-printstatementsmath)
-- [**Checkpoint 1.e:** Your Own Print Statements with Math](#lst-personalizedprintstatementsmath)
+- [**Checkpoint 1.c:** Print Statements with Math](#lst-printstatementsmath)
+- [**Checkpoint 1.d:** Your Own Print Statements with Math](#lst-personalizedprintstatementsmath)
 
 :::
 
@@ -87,29 +86,6 @@ Click the ▶️ Run Code button to run the blocks.
 Mathematical Operators!
 :::
 <br>
-<br>
-<br>
-We can also ask Python to **compare values**:
-
-:::{#lst-comparingvalues}
-
-:::{.dkorange-container}
-Click the ▶️ Run Code button to run the blocks.
-:::
-This code states "The sum of 2 and 3 is greater than or equal to the product of 2 and 3."
-```{pyodide}
-#| completion: false
-2 + 3 >= 2 * 3
-```
-
-This code states "The sum of 2 and 3 is less than or equal to the product of 2 and 3."
-```{pyodide}
-#| completion: false
-2 + 3 <= 2 * 3
-```
-
-Comparing Values!
-:::
 <br>
 <br>
 

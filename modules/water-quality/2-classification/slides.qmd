@@ -11,7 +11,7 @@ format:
     theme: [simple, aaic_slides_style.scss]
     mainfont: Montserrat
     slide-number: true
-    smaller: false
+    smaller: true
     transition: fade
     background-transition: fade
     highlight-style: tango
@@ -58,6 +58,8 @@ format:
         \setbeamercolor{palette quaternary}{bg=mycolor, fg=white}
         \setbeamertemplate{footline}{}
         \setbeamercolor{section title}{fg=white}
+filters:
+  - big-emoji.lua
 jupyter: python3
 execute:
   echo: true
@@ -66,98 +68,41 @@ execute:
   fig-align: center
 ---
 
+# How can we monitor water quality using image classification, neural networks, and color?
+
 ## Lesson Objective
 <hr>
-In this lesson, you will learn about and apply ideas around image classification, neural nets, color, as well as how they can be used to monitor water quality.
+In this lesson, you will apply ideas around image classification, neural networks, and color to monitor water quality.
 
 
-:::{.gray-container}
+:::{.gray-container .thirtyfourpt-font}
 **Materials Needed:**  
-
-- 💻 A computer with a webcam
-- A web browser (Chrome, Firefox, or Safari)
-
+- 💻 A computer with a webcam  
+- A web browser  
+- Handout  
+- ✏️ Pencil
 :::
 
-
-
-## Workshop Structure
+## Where Do I Answer?
 <hr>
 
-::: {.activity-text}
-💻 **Navigate to:**
-
-<center> [**https://tinyurl.com/aaic-wq-2**](https://tinyurl.com/aaic-wq-2){target="_blank"}
-</center>
-
+:::{.thirtyfourpt-font}
+**Look at the top right corner of the slide:**
 :::
 
-## Review
-<hr>
+::: {.where-answer}
+[[[Q1]{.ws-num}]{.corner-group .corner-paper}]{.where-answer-markers}
+[Answer **question 1** on your **paper handout**]{.where-answer-text}
 
-:::{.gray-container .fourtyeightpt-font}  
-**Last workshop we learned:**  
+[[[2]{.page-num} [A]{.cp-letter}]{.corner-group .corner-computer}]{.where-answer-markers}
+[Go to **page 2**, **checkpoint A** on your **computer**]{.where-answer-text}
 
-:::{.incremental}
-
-- Forms of Nitrogen in Water  
-  - Nitrate  
-  - Nitrite  
-- EPA Limits?   
-:::
+[[[Q2]{.ws-num}]{.corner-group .corner-paper}[[2]{.page-num} [A]{.cp-letter}]{.corner-group .corner-computer}]{.where-answer-markers}
+[Do **both**: paper **and** computer!]{.where-answer-text}
 :::
 
-## Review
-<hr>
-
-:::{.gray-container .fourtyeightpt-font .line-height}
-**Last workshop we learned:**
-
-:::{.incremental}
-
-- Roles of Nitrogen in Water:  
-  - Nutrient  
-  - Pollutant  
-    - 🐄 Waste runoff  
-    - 🌧️ Acid rain  
-    - 🌼 Fertilizer  
-:::
-:::
-
-## Review
-<hr>
-
-:::{.gray-container .fourtyeightpt-font .line-height}  
-**Last workshop we learned:**  
-
-:::{.incremental}
-
-- Using Python to store, summarize, and visualize data  
-  - Store data in a list  
-  - Useful functions:  
-    - `len()`  
-    - `min()`  
-    - `max()`  
-
-:::
-:::
-
-## Review
-<hr>
-
-:::{.gray-container .fourtyeightpt-font .line-height}  
-**Last workshop we learned:**  
-
-:::{.incremental}
-
-- Using Statistics to Summarize Data  
-  - Measures of Center
-    - Mean
-    - Median
-  - Measures of Spread
-    - Range
-
-:::
+:::notes
+Students use two places to record work in this lesson: the paper handout and the computer workbook. The corner of each checkpoint slide shows which one to use. Yellow means paper (with the question number), blue means computer (with the page number and checkpoint letter), and slides with both show both colors side by side.
 :::
 
 # Meet the Buoy!
@@ -165,9 +110,9 @@ In this lesson, you will learn about and apply ideas around image classification
 ## Meet the Buoy!
 <hr>
 
-Later this semester, we will be deploying these Smokey Buoys!
+Later this semester, we will be deploying these water quality buoys!
 
-![](images/smokey_buoy.png){fig-align="center"}
+![](images/static_buoy_image.png){fig-align="center"}
 
 ## 🎥 Buoy In Action!
 <hr>
@@ -181,7 +126,7 @@ Later this semester, we will be deploying these Smokey Buoys!
 </center>
 ```
 
-## The Buoy: Test Strips
+## Buoy: Test Strips
 <hr>
 
 :::{.fourtyeightpt-font .incremental}
@@ -190,126 +135,166 @@ Later this semester, we will be deploying these Smokey Buoys!
   - The buoy's strips are just made a bit differently...
 :::
 
-## The Buoy: Test Strips
+## Buoy: Test Strips
 <hr>
 
 ![](images/test_strip_roll_assembly_1.png)
 
+:::{.fourtyeightpt-font}
 **Start with the same test strips**
+:::
 
-## The Buoy: Test Strips
+## Buoy: Test Strips
 <hr>
 
 ![](images/test_strip_roll_assembly_2.png)
 
+:::{.fourtyeightpt-font}
 **Remove the pads and adhere onto a long strip of material**
+:::
 
-## The Buoy: Test Strips
+## Buoy: Test Strips
 <hr>
 
 ![](images/test_strip_roll_assembly_3.png)
 
+:::{.fourtyeightpt-font}
 **Roll up strip inside canister**
+:::
 
-## The Buoy: Test Strips
+## Buoy: Test Strips
 <hr>
 
 ![](images/test_strip_roll_assembly_4.png)
 
+:::{.fourtyeightpt-font}
 **Strip dispenses out of the canister to be fed through the roller**
+:::
 
-## The Buoy: Other Parts!
+## Buoy: Other Parts!
 <hr>
+
+::: {.slide-corner}
+[Q1]{.ws-num}
+:::
 
 ![](images/buoy_diagram_modified.png){fig-align="center"}
 
-## The Buoy: Container for Test Strip Roll
+## Buoy: Test Strip Container
 <hr>
+
+::: {.slide-corner}
+[Q1]{.ws-num}
+:::
 
 :::: {.columns}
 ::: {.column width="55%"}
 ![](images/buoy_diagram_modified_container.png)
 :::
 ::: {.column width="45%"}
-#### Container for Test Strip Roll
+### Container for Test Strip Roll
 The canister stores the rolled-up test strip and feeds it out as the motor and rollers advances it.
 :::
 ::::
 
-## The Buoy: Water Contact
+## Buoy: Water Contact
 <hr>
+
+::: {.slide-corner}
+[Q1]{.ws-num}
+:::
 
 :::: {.columns}
 ::: {.column width="55%"}
 ![](images/buoy_diagram_modified_watercontact.png)
 :::
 ::: {.column width="45%"}
-#### Water Contact
+### Water Contact
 There is an opening in a chamber of the canister, allowing the strip to contact the water.
 :::
 ::::
 
-## The Buoy: Test Strip
+## Buoy: Test Strip
 <hr>
+
+::: {.slide-corner}
+[Q1]{.ws-num}
+:::
 
 :::: {.columns}
 ::: {.column width="55%"}
 ![](images/buoy_diagram_modified_teststrip.png)
 :::
 ::: {.column width="45%"}
-#### Test Strip
+### Test Strip
 The test strip feeds up from the canister and through the rollers.
 :::
 ::::
 
-## The Buoy: Test Strip Pad
+## Buoy: Test Strip Pad
 <hr>
+
+::: {.slide-corner}
+[Q1]{.ws-num}
+:::
 
 :::: {.columns}
 ::: {.column width="55%"}
 ![](images/buoy_diagram_modified_teststrippad.png)
 :::
 ::: {.column width="45%"}
-#### Test Strip Pad
+### Test Strip Pad
 The reactive pad on the strip changes color when exposed to nitrates in water.
 :::
 ::::
 
-## The Buoy: Rollers
+## Buoy: Rollers
 <hr>
+
+::: {.slide-corner}
+[Q1]{.ws-num}
+:::
 
 :::: {.columns}
 ::: {.column width="55%"}
 ![](images/buoy_diagram_modified_rollers.png)
 :::
 ::: {.column width="45%"}
-#### Rollers
+### Rollers
 The rollers grip the test strip and advance it.
 :::
 ::::
 
-## The Buoy: Motor
+## Buoy: Motor
 <hr>
+
+::: {.slide-corner}
+[Q1]{.ws-num}
+:::
 
 :::: {.columns}
 ::: {.column width="55%"}
 ![](images/buoy_diagram_modified_motor.png)
 :::
 ::: {.column width="45%"}
-#### Motor
+### Motor
 The motor drives the rollers, which grip and advance the test strip.
 :::
 ::::
 
-## The Buoy: Camera
+## Buoy: Camera
 <hr>
+
+::: {.slide-corner}
+[Q1]{.ws-num}
+:::
 
 :::: {.columns}
 ::: {.column width="55%"}
 ![](images/buoy_diagram_modified_camera.png)
 :::
 ::: {.column width="45%"}
-#### Camera
+### Camera
 The camera acts like the "eyes" of the buoy. It watches for a pad to come into frame and, when it does, also takes a photo.
 :::
 ::::
@@ -320,9 +305,9 @@ The camera acts like the "eyes" of the buoy. It watches for a pad to come into f
 :::{.fourtyeightpt-font}
 Thinking back to the nitrates activity from last week...  
 
-  - What are the **benefits** to using a computerized buoy to conduct water quality tests?  
+  - What could be the **benefits** of using a computerized buoy to conduct water quality tests?  
 
-  - What are the **drawbacks**?  
+  - What could be the **drawbacks**?  
 :::
 
 # Intro to Classification
@@ -330,8 +315,8 @@ Thinking back to the nitrates activity from last week...
 ## Intro to Classification
 <hr>
 
-:::{.ltblue-container .thirtyfourpt-font}
-🎯 Checkpoint 2. a: Which banana(s) would you eat?
+::: {.thirtyfourpt-font}
+**🗣️ Which banana(s) would you eat?**
 :::
 
 ![Source: [US Department of Agriculture](https://www.ams.usda.gov/sites/default/files/media/Bananas_Visual_Aid%5B1%5D.pdf)](images/banana_ripeness_scale_usda.png)
@@ -339,33 +324,82 @@ Thinking back to the nitrates activity from last week...
 ## Intro to Classification
 <hr>
 
-:::{.fourtyeightpt-font .incremental}
-- People make decisions about ripeness daily: grocery shoppers & farmers alike.
-- These decisions—judging if a fruit/vegetable is ripe—are called **classification**.
-- Classification = sorting items into groups based on appearance or behavior.
+:::{.fourtyeightpt-font}
+- **Consider:** People make decisions about ripeness daily. Who specifically might think about whether a fruit/vegetable is ripe or not?
+:::
+:::{.thirtyfourpt-font .incremental}
+  - Grocery Store Stockers
+  - Grocery Store Customers
+  - Farmers
+:::
+
+## Intro to Classification
+<hr>
+
+::: {.slide-corner}
+[Define]{.ws-num}
+:::
+
+:::{.fourtyeightpt-font}
+- Making this decision—judging if a fruit/vegetable is ripe (or not)—is called *classification*.
+:::
+
+:::{.gray-container .fourtyeightpt-font .fragment}
+***Classification*** = sorting items into groups based on appearance or behavior.
 :::
 
 ## Use of Classification in Agriculture
 <hr>
 
-- AI can help make classification decisions, saving time and labor for farmers  
-- Example: At University of Maryland, AI is used to identify ripe crops in fields
+:::: {.columns}
 
-![Source: Liu, T., Chopra, N., & Samtani, J. (2022). Information system for detecting strawberry fruit locations and ripeness conditions in a farm. Biology and Life Science Forum, 16 (1), https://doi.org/10.3390/IECHo2022-12488](images/ripe_strawberry_detection_umd_strawberriesonly.png){fig-align="center" height="450"}
+::: {.column width="45%" .thirtyfourpt-font .incremental}
+- AI can help make classification decisions, saving time and labor for farmers
+- *Example*: At University of Maryland, AI is used to identify ripe crops in fields
+:::
 
-## Use of Classification in Agriculture
+::: {.column width="55%" .fragment}
+![Source: Liu, T., Chopra, N., & Samtani, J. (2022). Information system for detecting strawberry fruit locations and ripeness conditions in a farm. Biology and Life Science Forum, 16 (1), https://doi.org/10.3390/IECHo2022-12488](images/ripe_strawberry_detection_umd_strawberriesonly.png){fig-align="center"}
+:::
+
+::::
+
+## 🗣️ Discuss: Classification in Ag
 <hr>
 
-:::{.ltblue-container .thirtyfourpt-font}
-🎯 Checkpoint 2. b: Review the figure below. In image (b), what do you think the yellow represents? The green?
+:::{.thirtyfourpt-font}
+In image (b), what do you think...  
+:::
+
+:::{.thirtyfourpt-font .incremental}
+- the **yellow** represents?   
+- the **green**?  
 :::
 
 ![](images/ripe_strawberry_detection_umd.png)
 
-## Binary Classification
+## 🎥 Classification in Ag
 <hr>
 
-#### Two possible Outcomes:
+```{=html}
+<center>
+<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%;">
+  <iframe 
+    src="https://www.voanews.com/embed/player/0/7731708.html?type=video" 
+    frameborder="0" 
+    allowfullscreen
+    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;">
+  </iframe>
+</div>
+</center>
+```
+
+## Types of Classification
+<hr>
+
+:::{.fourtyeightpt-font}
+- **Binary**: Two possible outcomes
+:::
 
 <table style="width: 75%; margin: 0 auto; border-collapse: collapse;">
   <tr>
@@ -379,30 +413,19 @@ Thinking back to the nitrates activity from last week...
   </tr>
 </table>
 
-
-## Types of Classification
-<hr>
+<div style="height: 1.5em;"></div>
 
 :::{.fourtyeightpt-font}
-**Classification of Strawberries**
-
-- **Binary Classification**: Two possible outcomes (e.g., Ripe vs. Not Ripe)
-- **Multiclass Classification**: More than two possible outcomes (e.g., Underripe, Ripe, Overripe)
+- **Multiclass**: More than two possible outcomes
 :::
-
-
-## Multiclass Classification
-<hr>
-
-#### More than Two Outcomes:
 
 <table style="width: 75%; margin: 0 auto; border-collapse: collapse;">
   <tr>
-    <td style="width: 30%; background-color: #234124; color: white; padding: 20px; text-align: center; font-weight: bold;">
+    <td style="width: 30%; background-color: #fde724; color: black; padding: 20px; text-align: center; font-weight: bold;">
       Underripe
     </td>
     <td style="width: 5%;"></td>
-    <td style="width: 30%; background-color: #f6cf13; color: black; padding: 20px; text-align: center; font-weight: bold;">
+    <td style="width: 30%; background-color: #35b878; color: black; padding: 20px; text-align: center; font-weight: bold;">
       Ripe
     </td>
     <td style="width: 5%;"></td>
@@ -412,8 +435,7 @@ Thinking back to the nitrates activity from last week...
   </tr>
 </table>
 
-
-## Multiclass Classification Example [^1]
+## Multiclass Classification Example
 <hr>
 ```{=html}
 <center>
@@ -424,7 +446,9 @@ Thinking back to the nitrates activity from last week...
 </center>
 ```
 
-[^1]: Drake, A. (2025, April 26). AI for agriculture: How Georgians use robots on the farm [Video]. WRDW. https://www.wrdw.com/2025/04/26/ai-agriculture-how-georgians-use-robots-farm/
+::: {.source-note}
+Source: Drake, A. (2025, April 26). AI for agriculture: How Georgians use robots on the farm [Video]. WRDW. [https://www.wrdw.com/2025/04/26/ai-agriculture-how-georgians-use-robots-farm/](https://www.wrdw.com/2025/04/26/ai-agriculture-how-georgians-use-robots-farm/){target="_blank"}
+:::
 
 
 
@@ -455,46 +479,60 @@ Thinking back to the nitrates activity from last week...
 
 :::
 
-## 🗣️ Discuss: In Your Group 
+## 🗣️ Discuss: Data Ownership 
 <hr>
 
-:::{.ltblue-container .thirtyfourpt-font}
-🎯 **Checkpoint 2. c:**
+:::{.ltblue-container .fourtyeightpt-font}
+If farmers use a certain company to train and decide when to pick or harvest fruits/veggies, who should get to own that data?
 
-If farmers use a certain company to train and decide when to pluck or harvest fruits/veggies, who gets to own that data?
-
+<div style="height: 1.5em;"></div>
 
 Why?
 :::
 
-## 🗣️ Discuss: In Your Group 
+## 🗣️ Discuss: Data Ownership #2 
 <hr>
 
-:::{.ltblue-container .thirtyfourpt-font}
-🎯 **Checkpoint 2. d:**
+:::{.ltblue-container .fourtyeightpt-font}
 
-Let's say the company becomes better at identifying ripe fruits because they used data from your farm. Now, they want to up their subscription fees for farmers (including you) to use their model.
+The company becomes better at identifying ripe fruits because they used data from your farm. Now, they want to up their subscription fees for farmers (including you) to use their model.
+
+<div style="height: 1.0em;"></div>
 
 Is that fair?
+
+<div style="height: 0.5em;"></div>
 
 Do you have any suggestions or solutions?
 :::
 
-# 💻 Classification: Your Turn!
+# 💻 Classification:<br>Your Turn!
 
-## Classification Activity - Train
+## 🎯 Classification - Train
 <hr>
+
+::: {.slide-corner}
+[1]{.page-num} [A]{.cp-letter}
+:::
+
+:::{.fourtyeightpt-font}
+**Materials Needed:** 
+:::
 
 :::{.gray-container .fourtyeightpt-font}
 - Fruit Assortment
   - 🍎 🍏 Apples, 🍊 Orange, 🔴 Ball
-- 💻 Device
-- Lab sheet
+- 💻 Device with webcam
 :::
 
 
-## 💻 Teachable Machine
+## 🎯 Teachable Machine
 <hr>
+
+::: {.slide-corner}
+[1]{.page-num} [A]{.cp-letter}
+:::
+
 [![](images/teachable_machine_logo.png)](https://teachablemachine.withgoogle.com){target="_blank" rel="nofollow"}
 
 :::{.gray-container .fourtyeightpt-font}
@@ -503,17 +541,26 @@ Do you have any suggestions or solutions?
 :::
 
 
-## 🚀 Let's Go
+## 🎯 Teachable Machine
 <hr>
 
-:::{.fourtyeightpt-font}
-**💻 Go to Teachable Machine at:**
-
-
-[tinyurl.com/google-tm](https://tinyurl.com/google-tm){target="_blank"}
+::: {.slide-corner}
+[1]{.page-num} [A]{.cp-letter}
 :::
 
-*** We'll walk through this together!
+:::{.fourtyeightpt-font style="text-align: center;"}
+**Go to:**
+:::
+
+:::{.gray-container .fourtyeightpt-font style="text-align: center; padding: 40px 20px; margin: 30px auto;"}
+[teachablemachine.withgoogle.com](https://teachablemachine.withgoogle.com){target="_blank"}
+:::
+
+<div style="height: 0.5em;"></div>
+
+:::{.fourtyeightpt-font style="text-align: center;"}
+Work through the steps in the student workbook.
+:::
 
 # Evaluate Your Model!
 
@@ -525,16 +572,20 @@ Do you have any suggestions or solutions?
 - Let's put your model to the test!
 :::
 
-## Evaluate Your Classifier
+## 🎯 Evaluate Your Classifier
 <hr>
+
+::: {.slide-corner}
+[Q2]{.ws-num}  [2]{.page-num} [A]{.cp-letter}
+:::
 
 :::: {.columns}
 ::: {.column width="50%"}
 **Use the "Preview" pane on the right side of the Teachable Machine screen**
 
-![](images/tm_preview.png){width="60%"}
+![](images/tm_preview.png){height="420"}
 :::
-::: {.column width="50%" .fragment}
+::: {.column width="50%" .fragment .thirtyfourpt-font}
 **📝 Now test your model!**
 
 - Hold up each of your objects on your handout to the camera
@@ -571,9 +622,8 @@ Do you have any suggestions or solutions?
 - CNNs are trained to recognize patterns in images
 :::
 
-## How Does Your Model Work?
+## 🎥 How Does Your Model Work? #1
 <hr>
-Prioritize understanding big picture over math
 
 ```{=html}
 <center>
@@ -588,7 +638,7 @@ Prioritize understanding big picture over math
 </center>
 ```
 
-## How Does Your Model Work?
+## 🎥 How Does Your Model Work? #2
 <hr>
 
 ```{=html}
@@ -604,19 +654,34 @@ Prioritize understanding big picture over math
 </center>
 ```
 
-## 🗣️ Discuss: How Does Your Model Work?
+## 🗣️ Discuss: Neural Networks #1
 <hr>
 
-:::{.ltblue-container .thirtyfourpt-font}
-🎯 **Checkpoint 5. a**
+:::{.ltblue-container .fourtyeightpt-font}
+Contrast how each layer type works in a neural net: 
 
-Contrast how each layer type works in a neural net:  
   - the input layer  
   - the hidden layers, and  
   - the output layer  
-
-What might each layer do if your model is trying to classify whether or not an image is a cow? 🐮
 :::
+
+## 🎯 Neural Nets Applied
+<hr>
+
+::: {.slide-corner}
+[Q3]{.ws-num}
+:::
+
+:::{.fourtyeightpt-font}
+Imagine the model below is trying to determine if an image is a 🐮cow🐮 or not? 
+:::
+
+:::{.thirtyfourpt-font .tight-list}
+1) What is the name of each layer?
+2) What might be the function of each layer?
+:::
+
+![](<images/neural_network_graphic organizer.png>){fig-align="center" height="325" style="margin-top: -25px;"}
 
 # Computers & Color
 
@@ -668,11 +733,11 @@ Each color is a combination of three values:
 
 # 🎨 Computers & Color Activity (Pt. 1)
 
-## Color --> RGB Values
+## 🎯 Color --> RGB Values
 <hr>
 
-:::{.ltblue-container .thirtyfourpt-font}
-🎯 **Checkpoint 6. a:** Exploring color and RGB Values
+::: {.slide-corner}
+[Q4]{.ws-num}  [3]{.page-num} [A]{.cp-letter}
 :::
 
 :::{.gray-container .thirtyfourpt-font}
@@ -681,48 +746,51 @@ Each color is a combination of three values:
 - 💻 [APPLET](../RGB-Applet-1.html){target="_blank" rel="noopener"}
 - 🍎🍊🍏 Fruit from previous activity
 - 📝 Handout
+- ✏️ Pencil
 :::
 
-## Color --> RGB Values
+## 🎯 Color --> RGB Values
 <hr>
+
+::: {.slide-corner}
+[Q4]{.ws-num}  [3]{.page-num} [A]{.cp-letter}
+:::
 
 :::{.activity-text}
 - Use the applet and follow the instructions on the handout.  
 
-- We will do the first together!
-:::
-
-## Colors --> RGB Values
-<hr>
-
-:::{.activity-text} 
-- We learned every pixel has a value for Red (R), Green (G), and Blue (B)
-- Each value can range from 0 to 255
+- Recall:
+  - We learned every pixel has a value for Red ([**R**]{style="color: #ff0000;"}), Green ([**G**]{style="color: #00ff00;"}), and Blue ([**B**]{style="color: #0000ff;"})
+  - Each value can range from 0 to 255
 :::
 
 # 🎨 Computers & Color Activity (Pt. 2)
 
-## RGB Values --> Color
+## 🎯 RGB Values --> Color
 <hr>
 
-:::{.ltblue-container .thirtyfourpt-font}
-🎯 **Checkpoint 7. a:** Using RGB Values to Create Color
+::: {.slide-corner}
+[Q4]{.ws-num}  [4]{.page-num} [A]{.cp-letter}
 :::
 
 :::{.gray-container .thirtyfourpt-font}
 **Materials Needed:**  
 
-- 💻 Slider Tool on Pg. 7
+- 💻 Slider Tool (4a)
 - 📝 Handout
+- ✏️ Pencil
 :::
 
-## Using RGB Values to Create Color
+## 🎯 RGB Values --> Color
 <hr>
 
-:::{.activity-text .line-height .incremental}
+::: {.slide-corner}
+[Q4]{.ws-num}  [4]{.page-num} [A]{.cp-letter}
+:::
+
+:::{.activity-text .line-height}
 - Use the slider tool below to convert the RGB values to colors
 - Record your answers on the handout
-- We'll do one together!
 :::
 
 :::{.gray-container}
@@ -808,18 +876,19 @@ Each color is a combination of three values:
 
 :::
 
-## Using RGB Values to Create Color
+## 🗣️ Discuss: RGB Values --> Color
 <hr>
 
-:::{.ltblue-container .thirtyfourpt-font}
+:::{.fourtyeightpt-font}
 
-🎯 **Checkpoint 7. b:** Use the slider tool!  
+- What color does this RGB value represent?
 
-What color does this RGB value represent? (110, 164, 212)  
-
-Just like the computer, predict what fruit this could be from!
+:::{.ltblue-container .sixtypt-font style="width: fit-content; margin: 20px auto; padding: 10px 40px; text-align: center;"}
+**(110, 164, 212)**
 :::
 
+- Predict what fruit this image data could be drawn from!
+:::
 
 # 🎟️ Exit Ticket
 
@@ -848,5 +917,4 @@ Want to practice what we've learned?
 
 Try the **Exercises**.
 
-(Ask Your Teacher For the Link.)
 :::

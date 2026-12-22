@@ -49,39 +49,3 @@ body-classes: gray-sides wb-page lesson-2
 ```
 
 {{< include ../_wb-cover.qmd >}}
-
-[]{#lesson-start}
-
-:::{.ltblue-container}
-**Checkpoints on this Page:**
-
-- [**Checkpoint 1.a:** Recalling Workshop #1](#lst-review)
-- [**Checkpoint 1.b:** Compare/Contrast Human vs. Buoy Water Quality Testing](#lst-computerizedtesting)
-:::
-
-## 🔬💧 Welcome Back, Scientists!
-
-:::{#lst-review}
-- Let's remember what we learned during workshop #1:
-  - Forms of nitrogen in water
-  - Roles of nitrogen in water
-  - Using Python to store, summarize, and visualize data
-  - Using statistics to summarize data
-
-Review—Looking back to Workshop #1
-:::
-
-## 🛟 Meet the Buoy!
-
-::: {.wb-lead}
-This is **Smokey Buoy**!
-:::
-
-![](images/buoy_diagram_modified.png){width="50%"}
-
-:::{#lst-computerizedtesting}
-
-🗣️ **Think Pair Share:** Thinking back to the nitrates activity from last week, What are the benefits to using a computerized buoy to conduct water quality tests? Drawbacks?
-
-Compare and Contrast Human vs. Buoy Water Quality Testing
-:::
