@@ -45,27 +45,30 @@ Give each person in your group one role. Each role has its own color, so you can
 :::
 
 ::: {.wb-role .role-3}
-[3]{.wb-role-num} [🗒️ Data Recorder]{.wb-role-name} [Sticky Notes]{.wb-role-sub}
-
-**Needs:** sticky notes (4+ sets, one per sample), Sharpie
-:::
-
-::: {.wb-role .role-4}
-[4]{.wb-role-num} [🧪 Lab Technician]{.wb-role-name} [Testing]{.wb-role-sub}
+[3]{.wb-role-num} [🧪 Lab Technician]{.wb-role-name} [Testing]{.wb-role-sub}
 
 **Needs:** water samples, test strips
 :::
 
+::: {.wb-role .role-4}
+[4]{.wb-role-num} [🗒️ Data Recorder]{.wb-role-name} [Sticky Notes]{.wb-role-sub}
+
+[*Optional: only if your class is doing the Boxplots by Hand activity.*]{.wb-role-optional}
+
+**Needs:** sticky notes (4+ sets, one per sample), Sharpie
+:::
+
+
 ::::
 
 ::: {.wb-tip}
-👥 **Only three people?** One person does both **Role 1** (Lab Report) and **Role 2** (Computer).
+👥 **Need to combine roles?** One person does both **Role 1** (Lab Report) and **Role 2** (Computer).
 :::
 
 ## 🚀 Let's Do It!
 
 ::: {.wb-steps}
-1.  [Lab Technician]{.wb-who .role-4}
+1.  [Lab Technician]{.wb-who .role-3}
 
     Take the first water sample and tell your team its **sample letter**. Then, with a **new** test strip:
 
@@ -88,7 +91,7 @@ Give each person in your group one role. Each role has its own color, so you can
 
     On the form, enter your group number, sample letter, nitrate value, and nitrite value. **Submit**, then click the link to open a **new form** for the next sample.
 
-4.  [Data Recorder (Sticky Notes)]{.wb-who .role-3}
+4.  [Data Recorder (Sticky Notes)]{.wb-who .role-4}
 
     Write the **nitrate value (ONLY)** on every note in **one set** of sticky notes. Put the set aside.
 :::

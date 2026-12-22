@@ -635,8 +635,8 @@ a.wb-link-btn.external::after {
 /* Role colors: reuse on roles, steps, anything tied to a role */
 .role-1 { --role: #006C93; --role-bg: #e8f3f7; }   /* Lab Report  – blue   */
 .role-2 { --role: #6b4fa0; --role-bg: #f1edf8; }   /* Computer    – purple */
-.role-3 { --role: #9a6400; --role-bg: #fdf4e1; }   /* Sticky notes – amber */
-.role-4 { --role: #2f7a62; --role-bg: #e9f4ef; }   /* Lab tech    – green  */
+.role-3 { --role: #9a6400; --role-bg: #fdf4e1; }   /* Lab tech    – amber  */
+.role-4 { --role: #6b7378; --role-bg: #f0f0f0; }   /* Sticky notes – gray (optional role; matches the slides) */
 
 /* Intro sentence */
 .wb-lead {
@@ -713,6 +713,12 @@ a.wb-link-btn.external::after {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--role);
+  margin-bottom: 0.2rem;
+}
+.wb-role-optional {                  /* "Optional: …" note on a role card */
+  display: block;
+  font-size: 0.8rem;
+  color: #5a6a72;
   margin-bottom: 0.2rem;
 }
 

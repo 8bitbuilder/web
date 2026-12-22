@@ -1,7 +1,7 @@
 ---
-title: "Color Activity"
+title: "Color to RGB"
 crossref:
-  lst-title: "🎯 Checkpoint 6."
+  lst-title: "🎯 Checkpoint 3."
   lst-labels: alpha a
 format: live-html
 body-classes: gray-sides wb-page lesson-2
@@ -12,7 +12,7 @@ body-classes: gray-sides wb-page lesson-2
 :::{.ltblue-container}
 **Checkpoints on this Page:**
 
-- [**Checkpoint 6.a:** Pixels & RGB](#lst-RGBPixels)
+- [**Checkpoint 3.a:** Pixels & RGB](#lst-RGBPixels)
 :::
 
 ## 🎨 Understanding RGB
@@ -29,7 +29,7 @@ Let's take a look at how this works!
 
 ::: {.wb-materials}
 - 💻 **[APPLET](../RGB-Applet-1.html){target="_blank" rel="noopener"}**: this will open in a new tab. You may need to grant access to your camera for it to work.
-- 🍎 **Apple, Orange, Lime** (from previous activity)
+- 🍎 **Red Apple, Green Apple, Orange** (from previous activity)
 - 📄 **Handout**
 - ✏️ **Pencil**
 :::
@@ -44,7 +44,7 @@ Let's take a look at how this works!
 # Fake block to make checkpoint work
 ```
 
-Use the applet and follow the instructions on the handout, which are also listed below.
+Use the applet linked above and follow the instructions on the handout, which are also listed below.
 
 Exploring pixels and RGB Values
 :::
@@ -62,5 +62,5 @@ Exploring pixels and RGB Values
 :::
 
 ::: {.wb-repeat}
-🔁 **Repeat this process for the orange, lime, and each of the purple cards.**
+🔁 **Repeat this process for the orange and green apple.**
 :::

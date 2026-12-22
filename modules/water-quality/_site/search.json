@@ -2006,7 +2006,7 @@
     "href": "2-classification/slides.html#lesson-objective",
     "title": "Workshop #2",
     "section": "Lesson Objective",
-    "text": "Lesson Objective\n\nIn this lesson, you will learn about and apply ideas around image classification, neural nets, color, as well as how they can be used to monitor water quality.  \n\nMaterials Needed:\n\n💻 A computer with a webcam\nA web browser (Chrome, Firefox, or Safari)"
+    "text": "Lesson Objective\n\nIn this lesson, you will apply ideas around image classification, neural networks, and color to monitor water quality.\n\nMaterials Needed:\n- 💻 A computer with a webcam\n- A web browser\n- Handout\n- ✏️ Pencil"
   },
   {
     "objectID": "2-classification/slides.html#workshop-structure",
@@ -2076,14 +2076,14 @@
     "href": "2-classification/slides.html#intro-to-classification-1",
     "title": "Workshop #2",
     "section": "Intro to Classification",
-    "text": "Intro to Classification\n\n\n🎯 Checkpoint 2. a: Which banana(s) would you eat?\n\n\nSource: US Department of Agriculture"
+    "text": "Intro to Classification\n\n\n🗣️ Which banana(s) would you eat?\n\n\nSource: US Department of Agriculture"
   },
   {
     "objectID": "2-classification/slides.html#use-of-classification-in-agriculture",
     "href": "2-classification/slides.html#use-of-classification-in-agriculture",
     "title": "Workshop #2",
     "section": "Use of Classification in Agriculture",
-    "text": "Use of Classification in Agriculture\n\n\nAI can help make classification decisions, saving time and labor for farmers\n\nExample: At University of Maryland, AI is used to identify ripe crops in fields"
+    "text": "Use of Classification in Agriculture\n\n\n\n\nAI can help make classification decisions, saving time and labor for farmers\nExample: At University of Maryland, AI is used to identify ripe crops in fields\n\n\n\n\n\nSource: Liu, T., Chopra, N., & Samtani, J. (2022). Information system for detecting strawberry fruit locations and ripeness conditions in a farm. Biology and Life Science Forum, 16 (1), https://doi.org/10.3390/IECHo2022-12488"
   },
   {
     "objectID": "2-classification/slides.html#use-of-classification-in-agriculture-1",
@@ -2097,7 +2097,7 @@
     "href": "2-classification/slides.html#types-of-classification",
     "title": "Workshop #2",
     "section": "Types of Classification",
-    "text": "Types of Classification\n\n\nClassification of Strawberries\n\nBinary Classification: Two possible outcomes (e.g., Ripe vs. Not Ripe)\nMulticlass Classification: More than two possible outcomes (e.g., Underripe, Ripe, Overripe)"
+    "text": "Types of Classification\n\n\n\nBinary: Two possible outcomes\n\n\n\n\n\nNot Ripe\n\n\n\n\nRipe\n\n\n\n\n\n\n\n\nMulticlass: More than two possible outcomes\n\n\n\n\n\nUnderripe\n\n\n\n\nRipe\n\n\n\n\nMolded"
   },
   {
     "objectID": "2-classification/slides.html#binary-classification",
@@ -2173,8 +2173,8 @@
     "objectID": "2-classification/slides.html#teachable-machine",
     "href": "2-classification/slides.html#teachable-machine",
     "title": "Workshop #2",
-    "section": "💻 Teachable Machine",
-    "text": "💻 Teachable Machine\n\n\n\n\nUses Python in the background\nHelps users build classification models"
+    "section": "🎯 Teachable Machine",
+    "text": "🎯 Teachable Machine\n\n\n💻1 A\n\n\n\n\nUses Python in the background\nHelps users build classification models"
   },
   {
     "objectID": "2-classification/slides.html#steps",
@@ -2264,8 +2264,8 @@
     "objectID": "2-classification/slides.html#evaluate-your-classifier-1",
     "href": "2-classification/slides.html#evaluate-your-classifier-1",
     "title": "Workshop #2",
-    "section": "Evaluate Your Classifier",
-    "text": "Evaluate Your Classifier\n\n\n\nUse the “Preview” pane on the right side of the Teachable Machine screen\n\n\n📝 Now test your model!\n\nHold up each of your objects on your handout to the camera\nRecord the results\nDoes your model correctly classify each object?\nWith what confidence?"
+    "section": "🎯 Evaluate Your Classifier",
+    "text": "🎯 Evaluate Your Classifier\n\n\n✏️Q2💻2A\n\n\n\nUse the “Preview” pane on the right side of the Teachable Machine screen\n\n\n📝 Now test your model!\n\nHold up each of your objects on your handout to the camera\nRecord the results\nDoes your model correctly classify each object?\nWith what confidence?"
   },
   {
     "objectID": "2-classification/slides.html#putting-it-to-the-test",
@@ -2355,15 +2355,15 @@
     "objectID": "2-classification/slides.html#how-does-your-model-work-1",
     "href": "2-classification/slides.html#how-does-your-model-work-1",
     "title": "Workshop #2",
-    "section": "How Does Your Model Work?",
-    "text": "How Does Your Model Work?\n\nPrioritize understanding big picture over math"
+    "section": "🎥 How Does Your Model Work? #1",
+    "text": "🎥 How Does Your Model Work? #1"
   },
   {
     "objectID": "2-classification/slides.html#how-does-your-model-work-2",
     "href": "2-classification/slides.html#how-does-your-model-work-2",
     "title": "Workshop #2",
-    "section": "How Does Your Model Work?",
-    "text": "How Does Your Model Work?"
+    "section": "🎥 How Does Your Model Work? #2",
+    "text": "🎥 How Does Your Model Work? #2"
   },
   {
     "objectID": "2-classification/slides.html#checkpoint-5.-a-neural-network-layers",
@@ -2650,7 +2650,7 @@
     "href": "2-classification/slides.html#meet-the-buoy-1",
     "title": "Workshop #2",
     "section": "Meet the Buoy!",
-    "text": "Meet the Buoy!\n\nLater this semester, we will be deploying these Smokey Buoys!"
+    "text": "Meet the Buoy!\n\nLater this semester, we will be deploying these water quality buoys!"
   },
   {
     "objectID": "2-classification/slides.html#the-buoy-test-strips-2",
@@ -2741,21 +2741,21 @@
     "href": "2-classification/slides.html#discuss-in-your-group",
     "title": "Workshop #2",
     "section": "🗣️ Discuss: In Your Group",
-    "text": "🗣️ Discuss: In Your Group\n\n\nThinking back to the nitrates activity from last week…\n - What are the benefits to using a computerized buoy to conduct water quality tests?\n - What are the drawbacks?"
+    "text": "🗣️ Discuss: In Your Group\n\n\nThinking back to the nitrates activity from last week…\n\nWhat could be the benefits of using a computerized buoy to conduct water quality tests?\nWhat could be the drawbacks?"
   },
   {
     "objectID": "2-classification/slides.html#intro-to-classification-2",
     "href": "2-classification/slides.html#intro-to-classification-2",
     "title": "Workshop #2",
     "section": "Intro to Classification",
-    "text": "Intro to Classification\n\n\n\nPeople make decisions about ripeness daily: grocery shoppers & farmers alike.\nThese decisions—judging if a fruit/vegetable is ripe—are called classification.\nClassification = sorting items into groups based on appearance or behavior."
+    "text": "Intro to Classification\n\n\n\nConsider: People make decisions about ripeness daily. Who specifically might think about whether a fruit/vegetable is ripe or not?\n\n\n\n\nGrocery Store Stockers\nGrocery Store Customers\nFarmers"
   },
   {
     "objectID": "2-classification/slides.html#multiclass-classification-example",
     "href": "2-classification/slides.html#multiclass-classification-example",
     "title": "Workshop #2",
     "section": "Multiclass Classification Example",
-    "text": "Multiclass Classification Example\n\n\nProject from University of Georgia, Athens [^2]\n\n\n\nYour browser does not support the video tag. \n\nProject from University of Georgia, Athens"
+    "text": "Multiclass Classification Example\n\n\n\n  \n  Your browser does not support the video tag.\n\n\n\nSource: Drake, A. (2025, April 26). AI for agriculture: How Georgians use robots on the farm [Video]. WRDW. https://www.wrdw.com/2025/04/26/ai-agriculture-how-georgians-use-robots-farm/"
   },
   {
     "objectID": "2-classification/slides.html#multiclass-classification-example-1",
@@ -2769,7 +2769,7 @@
     "href": "2-classification/slides.html#discuss-in-your-group-1",
     "title": "Workshop #2",
     "section": "🗣️ Discuss: In Your Group",
-    "text": "🗣️ Discuss: In Your Group\n\n\n🎯 Checkpoint 2. c: If farmers use a certain company to train and decide when to pluck or harvest fruits/veggies, who gets to own that data? Why?"
+    "text": "🗣️ Discuss: In Your Group\n\n\n\nHow did your model perform?\nWere any objects classified incorrectly?\nWere any objects classified with low confidence (&lt; 80%)?"
   },
   {
     "objectID": "2-classification/slides.html#discuss-in-your-group-2",
@@ -2797,7 +2797,7 @@
     "href": "2-classification/slides.html#classification-in-smokey-buoy",
     "title": "Workshop #2",
     "section": "Classification in Smokey Buoy",
-    "text": "Classification in Smokey Buoy\n\n\n\n  \n  Your browser does not support the video tag."
+    "text": "Classification in Smokey Buoy"
   },
   {
     "objectID": "2-classification/slides.html#how-does-your-model-work-3",
@@ -3594,15 +3594,15 @@
     "objectID": "2-classification/slides.html#color-rgb-values",
     "href": "2-classification/slides.html#color-rgb-values",
     "title": "Workshop #2",
-    "section": "Color –> RGB Values",
-    "text": "Color –&gt; RGB Values\n\n\n🎯 Checkpoint 6. a: Exploring color and RGB Values\n\n\nMaterials Needed:\n\n💻 APPLET\n🍎🍊🍏 Fruit from previous activity\n📝 Handout"
+    "section": "🎯 Color –> RGB Values",
+    "text": "🎯 Color –&gt; RGB Values\n\n\n✏️Q4💻3A\n\n\nMaterials Needed:\n\n💻 APPLET\n🍎🍊🍏 Fruit from previous activity\n📝 Handout\n✏️ Pencil"
   },
   {
     "objectID": "2-classification/slides.html#color-rgb-values-1",
     "href": "2-classification/slides.html#color-rgb-values-1",
     "title": "Workshop #2",
-    "section": "Color –> RGB Values",
-    "text": "Color –&gt; RGB Values\n\n\n\nUse the applet and follow the instructions on the handout.\n\nWe will do the first together!"
+    "section": "🎯 Color –> RGB Values",
+    "text": "🎯 Color –&gt; RGB Values\n\n\n✏️Q4💻3A\n\n\n\nUse the applet and follow the instructions on the handout.\nRecall:\n\nWe learned every pixel has a value for Red (R), Green (G), and Blue (B)\nEach value can range from 0 to 255"
   },
   {
     "objectID": "2-classification/slides.html#colors-rgb-values",
@@ -3615,22 +3615,22 @@
     "objectID": "2-classification/slides.html#rgb-values-color",
     "href": "2-classification/slides.html#rgb-values-color",
     "title": "Workshop #2",
-    "section": "RGB Values –> Color",
-    "text": "RGB Values –&gt; Color\n\n\n🎯 Checkpoint 7. a: Using RGB Values to Create Color\n\n\nMaterials Needed:\n\n💻 Slider Tool on Pg. 7\n📝 Handout"
+    "section": "🎯 RGB Values –> Color",
+    "text": "🎯 RGB Values –&gt; Color\n\n\n✏️Q4💻4A\n\n\nMaterials Needed:\n\n💻 Slider Tool (4a)\n📝 Handout\n✏️ Pencil"
   },
   {
     "objectID": "2-classification/slides.html#exit-ticket-1",
     "href": "2-classification/slides.html#exit-ticket-1",
     "title": "Workshop #2",
     "section": "🎟️ Exit Ticket",
-    "text": "🎟️ Exit Ticket\n\n  \n\n🎉 Great job! You’ve learned so much!\nShare what you’ve learned on the Exit Ticket."
+    "text": "🎟️ Exit Ticket\n\n \n\n🎉 Great job! You’ve learned so much!\nShare what you’ve learned on the Exit Ticket."
   },
   {
     "objectID": "2-classification/slides.html#exercises-1",
     "href": "2-classification/slides.html#exercises-1",
     "title": "Workshop #2",
     "section": "🧠 Exercises",
-    "text": "🧠 Exercises\n\n  \n\nWant to practice what we’ve learned?\nTry the Exercises.\n(Ask Your Teacher For the Link.)"
+    "text": "🧠 Exercises\n\n \n\nWant to practice what we’ve learned?\nTry the Exercises."
   },
   {
     "objectID": "3-regression/intro-regression.html",
@@ -5675,5 +5675,180 @@
     "title": "Facilitator’s Guide:Regression & Prediction",
     "section": "Reference Materials",
     "text": "Reference Materials\nWhole-Class Video Links:\n- Scatter Graphs: What they are and how to plot them\n- Scatter Graphs: Line of best fit"
+  },
+  {
+    "objectID": "2-classification/slides.html#where-do-i-answer",
+    "href": "2-classification/slides.html#where-do-i-answer",
+    "title": "Workshop #2",
+    "section": "Where Do I Answer?",
+    "text": "Where Do I Answer?\n\n\nLook at the top right corner of the slide:\n\n\n✏️Q1 Answer question 1 on your paper handout\n💻2 A Go to page 2, checkpoint A on your computer\n✏️Q2💻2 A Do both: paper and computer!\n\n\nStudents use two places to record work in this lesson: the paper handout and the computer workbook. The corner of each checkpoint slide shows which one to use. Yellow means paper (with the question number), blue means computer (with the page number and checkpoint letter), and slides with both show both colors side by side."
+  },
+  {
+    "objectID": "2-classification/slides.html#buoy-test-strips",
+    "href": "2-classification/slides.html#buoy-test-strips",
+    "title": "Workshop #2",
+    "section": "Buoy: Test Strips",
+    "text": "Buoy: Test Strips\n\n\n\nSmokey Buoy also uses test strips to monitor nitrate concentrations in water\n\nLike we did in the first workshop!\nThe buoy’s strips are just made a bit differently…"
+  },
+  {
+    "objectID": "2-classification/slides.html#buoy-test-strips-1",
+    "href": "2-classification/slides.html#buoy-test-strips-1",
+    "title": "Workshop #2",
+    "section": "Buoy: Test Strips",
+    "text": "Buoy: Test Strips\n\n\n\nStart with the same test strips"
+  },
+  {
+    "objectID": "2-classification/slides.html#buoy-test-strips-2",
+    "href": "2-classification/slides.html#buoy-test-strips-2",
+    "title": "Workshop #2",
+    "section": "Buoy: Test Strips",
+    "text": "Buoy: Test Strips\n\n\n\nRemove the pads and adhere onto a long strip of material"
+  },
+  {
+    "objectID": "2-classification/slides.html#buoy-test-strips-3",
+    "href": "2-classification/slides.html#buoy-test-strips-3",
+    "title": "Workshop #2",
+    "section": "Buoy: Test Strips",
+    "text": "Buoy: Test Strips\n\n\n\nRoll up strip inside canister"
+  },
+  {
+    "objectID": "2-classification/slides.html#buoy-test-strips-4",
+    "href": "2-classification/slides.html#buoy-test-strips-4",
+    "title": "Workshop #2",
+    "section": "Buoy: Test Strips",
+    "text": "Buoy: Test Strips\n\n\n\nStrip dispenses out of the canister to be fed through the roller"
+  },
+  {
+    "objectID": "2-classification/slides.html#buoy-other-parts",
+    "href": "2-classification/slides.html#buoy-other-parts",
+    "title": "Workshop #2",
+    "section": "Buoy: Other Parts!",
+    "text": "Buoy: Other Parts!\n\n\n✏️Q1"
+  },
+  {
+    "objectID": "2-classification/slides.html#buoy-test-strip-container",
+    "href": "2-classification/slides.html#buoy-test-strip-container",
+    "title": "Workshop #2",
+    "section": "Buoy: Test Strip Container",
+    "text": "Buoy: Test Strip Container\n\n\n✏️Q1\n\n\n\n\n\nContainer for Test Strip Roll\nThe canister stores the rolled-up test strip and feeds it out as the motor and rollers advances it."
+  },
+  {
+    "objectID": "2-classification/slides.html#buoy-water-contact",
+    "href": "2-classification/slides.html#buoy-water-contact",
+    "title": "Workshop #2",
+    "section": "Buoy: Water Contact",
+    "text": "Buoy: Water Contact\n\n\n✏️Q1\n\n\n\n\n\nWater Contact\nThere is an opening in a chamber of the canister, allowing the strip to contact the water."
+  },
+  {
+    "objectID": "2-classification/slides.html#buoy-test-strip",
+    "href": "2-classification/slides.html#buoy-test-strip",
+    "title": "Workshop #2",
+    "section": "Buoy: Test Strip",
+    "text": "Buoy: Test Strip\n\n\n✏️Q1\n\n\n\n\n\nTest Strip\nThe test strip feeds up from the canister and through the rollers."
+  },
+  {
+    "objectID": "2-classification/slides.html#buoy-test-strip-pad",
+    "href": "2-classification/slides.html#buoy-test-strip-pad",
+    "title": "Workshop #2",
+    "section": "Buoy: Test Strip Pad",
+    "text": "Buoy: Test Strip Pad\n\n\n✏️Q1\n\n\n\n\n\nTest Strip Pad\nThe reactive pad on the strip changes color when exposed to nitrates in water."
+  },
+  {
+    "objectID": "2-classification/slides.html#buoy-rollers",
+    "href": "2-classification/slides.html#buoy-rollers",
+    "title": "Workshop #2",
+    "section": "Buoy: Rollers",
+    "text": "Buoy: Rollers\n\n\n✏️Q1\n\n\n\n\n\nRollers\nThe rollers grip the test strip and advance it."
+  },
+  {
+    "objectID": "2-classification/slides.html#buoy-motor",
+    "href": "2-classification/slides.html#buoy-motor",
+    "title": "Workshop #2",
+    "section": "Buoy: Motor",
+    "text": "Buoy: Motor\n\n\n✏️Q1\n\n\n\n\n\nMotor\nThe motor drives the rollers, which grip and advance the test strip."
+  },
+  {
+    "objectID": "2-classification/slides.html#buoy-camera",
+    "href": "2-classification/slides.html#buoy-camera",
+    "title": "Workshop #2",
+    "section": "Buoy: Camera",
+    "text": "Buoy: Camera\n\n\n✏️Q1\n\n\n\n\n\nCamera\nThe camera acts like the “eyes” of the buoy. It watches for a pad to come into frame and, when it does, also takes a photo."
+  },
+  {
+    "objectID": "2-classification/slides.html#intro-to-classification-3",
+    "href": "2-classification/slides.html#intro-to-classification-3",
+    "title": "Workshop #2",
+    "section": "Intro to Classification",
+    "text": "Intro to Classification\n\n\n✏️Define\n\n\n\nMaking this decision—judging if a fruit/vegetable is ripe (or not)—is called classification.\n\n\n\nClassification = sorting items into groups based on appearance or behavior."
+  },
+  {
+    "objectID": "2-classification/slides.html#discuss-classification-in-ag",
+    "href": "2-classification/slides.html#discuss-classification-in-ag",
+    "title": "Workshop #2",
+    "section": "🗣️ Discuss: Classification in Ag",
+    "text": "🗣️ Discuss: Classification in Ag\n\n\nIn image (b), what do you think…\n\n\n\nthe yellow represents?\n\nthe green?"
+  },
+  {
+    "objectID": "2-classification/slides.html#discuss-data-ownership",
+    "href": "2-classification/slides.html#discuss-data-ownership",
+    "title": "Workshop #2",
+    "section": "🗣️ Discuss: Data Ownership",
+    "text": "🗣️ Discuss: Data Ownership\n\n\nIf farmers use a certain company to train and decide when to pick or harvest fruits/veggies, who should get to own that data?\n\n\n\nWhy?"
+  },
+  {
+    "objectID": "2-classification/slides.html#discuss-data-ownership-2",
+    "href": "2-classification/slides.html#discuss-data-ownership-2",
+    "title": "Workshop #2",
+    "section": "🗣️ Discuss: Data Ownership #2",
+    "text": "🗣️ Discuss: Data Ownership #2\n\n\nThe company becomes better at identifying ripe fruits because they used data from your farm. Now, they want to up their subscription fees for farmers (including you) to use their model.\n\n\n\nIs that fair?\n\n\n\nDo you have any suggestions or solutions?"
+  },
+  {
+    "objectID": "2-classification/slides.html#discuss-data-ownership-opt.",
+    "href": "2-classification/slides.html#discuss-data-ownership-opt.",
+    "title": "Workshop #2",
+    "section": "🗣️ Discuss: Data Ownership (Opt.)",
+    "text": "🗣️ Discuss: Data Ownership (Opt.)\n\n\nRead Who Really Owns Your Farm’s Data?"
+  },
+  {
+    "objectID": "2-classification/slides.html#classification---train",
+    "href": "2-classification/slides.html#classification---train",
+    "title": "Workshop #2",
+    "section": "🎯 Classification - Train",
+    "text": "🎯 Classification - Train\n\n\n💻1 A\n\n\nMaterials Needed:\n\n\n\nFruit Assortment\n\n🍎 🍏 Apples, 🍊 Orange, 🔴 Ball\n\n💻 Device with webcam"
+  },
+  {
+    "objectID": "2-classification/slides.html#teachable-machine-1",
+    "href": "2-classification/slides.html#teachable-machine-1",
+    "title": "Workshop #2",
+    "section": "🎯 Teachable Machine",
+    "text": "🎯 Teachable Machine\n\n\n💻1 A\n\n\nGo to:\n\n\nteachablemachine.withgoogle.com\n\n\n\n\n\nWork through the steps in the student workbook."
+  },
+  {
+    "objectID": "2-classification/slides.html#discuss-neural-networks-1",
+    "href": "2-classification/slides.html#discuss-neural-networks-1",
+    "title": "Workshop #2",
+    "section": "🗣️ Discuss: Neural Networks #1",
+    "text": "🗣️ Discuss: Neural Networks #1\n\n\nContrast how each layer type works in a neural net:\n\nthe input layer\n\nthe hidden layers, and\n\nthe output layer"
+  },
+  {
+    "objectID": "2-classification/slides.html#neural-nets-applied",
+    "href": "2-classification/slides.html#neural-nets-applied",
+    "title": "Workshop #2",
+    "section": "🎯 Neural Nets Applied",
+    "text": "🎯 Neural Nets Applied\n\n\n✏️Q3\n\n\nImagine the model below is trying to determine if an image is a 🐮cow🐮 or not?\n\n\n\nWhat is the name of each layer?\nWhat might be the function of each layer?"
+  },
+  {
+    "objectID": "2-classification/slides.html#rgb-values-color-1",
+    "href": "2-classification/slides.html#rgb-values-color-1",
+    "title": "Workshop #2",
+    "section": "🎯 RGB Values –> Color",
+    "text": "🎯 RGB Values –&gt; Color\n\n\n✏️Q4💻4A\n\n\n\nUse the slider tool below to convert the RGB values to colors\nRecord your answers on the handout\n\n\n\n\n  Slide the R, G, or B to see how it affects the color of the square!\n\n  \n    \n      \n        R:\n        \n        128\n      \n\n      \n        G:\n        \n        128\n      \n\n      \n        B:\n        \n        128"
+  },
+  {
+    "objectID": "2-classification/slides.html#discuss-rgb-values-color",
+    "href": "2-classification/slides.html#discuss-rgb-values-color",
+    "title": "Workshop #2",
+    "section": "🗣️ Discuss: RGB Values –> Color",
+    "text": "🗣️ Discuss: RGB Values –&gt; Color\n\n\n\nWhat color does this RGB value represent?\n\n\n(110, 164, 212)\n\n\nPredict what fruit this image data could be drawn from!"
   }
 ]

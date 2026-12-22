@@ -11,7 +11,7 @@ format:
     theme: [simple, aaic_slides_style.scss]
     mainfont: Montserrat
     slide-number: true
-    smaller: false
+    smaller: true
     transition: fade
     background-transition: fade
     highlight-style: tango
@@ -58,6 +58,8 @@ format:
         \setbeamercolor{palette quaternary}{bg=mycolor, fg=white}
         \setbeamertemplate{footline}{}
         \setbeamercolor{section title}{fg=white}
+filters:
+  - big-emoji.lua
 jupyter: python3
 execute:
   echo: true
@@ -65,201 +67,78 @@ execute:
   message: false
   fig-align: center
 ---
+
+# How can we use color, scatterplots, and linear regression to predict water quality?
+
 ## Lesson Objective
 <hr>
-In this lesson, you will learn how to use scatterplots and regression lines in Python to predict nitrate levels from RGB color values on test strips.
+In this lesson, you will use scatterplots and regression lines in Python to predict nitrate levels from [**R**]{style="color: #ff0000;"}[**G**]{style="color: #00a000;"}[**B**]{style="color: #0000ff;"} color values on test strips.
 
-
-:::{.gray-container}
-**Materials Needed:**
-
-- 💻 A computer with a webcam
-- A web browser (Chrome, Firefox, or Safari)
-
-:::
-
-## Workshop Structure
-<hr>
-
-::: {.activity-text}
-💻 **Navigate to:**
-
-<center> [**https://tinyurl.com/aaic-wq-3**](https://tinyurl.com/aaic-wq-3){target="_blank"}
-</center>
-
-:::
-
-## Review
-<hr>
-
-:::{.ltblue-container .thirtyfourpt-font}
-🎯 Checkpoint 1. a: Review—Looking back to Workshop #2
-:::
-
-:::{.gray-container .fourtyeightpt-font}
-**Last workshop we learned:**
-
-:::{.incremental}
-
-- AI: Classification
-  - Model Accuracy
-- Agricultural Uses of Classification
-- Data Ownership
-- Computers & Color
-
-:::
-:::
-
-# 🎨 Quick Catch Up: Computers & Color Activity
-
-## RGB Values --> Color
-<hr>
-
-:::{.ltblue-container .thirtyfourpt-font}
-🎯 **Checkpoint 7. a:** Using RGB Values to Create Color
-:::
 
 :::{.gray-container .thirtyfourpt-font}
 **Materials Needed:**  
-
-- 💻 Slider Tool on Pg. 0
-- 📝 Handout from last workshop
+- 💻 A computer with a webcam  
+- A web browser  
+- Handout  
+- ✏️ Pencil
 :::
 
-## Using RGB Values to Create Color
+## Where Do I Answer?
 <hr>
 
-:::{.activity-text .line-height .incremental}
-- Use the slider tool below to convert the RGB values (from last workshop) to colors
-- Record your answers on the handout
-- We'll do one together!
+:::{.thirtyfourpt-font}
+**Look at the top right corner of the slide:**
 :::
 
-:::{.gray-container}
+::: {.where-answer}
+[[[Q1]{.ws-num}]{.corner-group .corner-paper}]{.where-answer-markers}
+[Answer **question 1** on your **paper handout**]{.where-answer-text}
 
-```{=html}
-<div id="rgb-widgets-card" style="max-width:720px;margin:18px auto;font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;">
-  <h3 style="margin:0 0 8px 0;font-size:18px">Slide the R, G, or B to see how it affects the color of the square!</h3>
+[[[2]{.page-num} [A]{.cp-letter}]{.corner-group .corner-computer}]{.where-answer-markers}
+[Go to **page 2**, **checkpoint A** on your **computer**]{.where-answer-text}
 
-  <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start">
-    <div style="flex:1;min-width:260px;">
-      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
-        <div style="width:56px;font-weight:600;text-align:right">R:</div>
-        <input id="rRange" type="range" min="0" max="255" step="1" value="128" aria-label="Red" style="flex:1">
-        <div id="rVal" style="width:56px;text-align:center;font-family:monospace;font-weight:600;background:#f1f3f5;padding:6px 8px;border-radius:6px;border:1px solid #eee">128</div>
-      </div>
-
-      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
-        <div style="width:56px;font-weight:600;text-align:right">G:</div>
-        <input id="gRange" type="range" min="0" max="255" step="1" value="128" aria-label="Green" style="flex:1">
-        <div id="gVal" style="width:56px;text-align:center;font-family:monospace;font-weight:600;background:#f1f3f5;padding:6px 8px;border-radius:6px;border:1px solid #eee">128</div>
-      </div>
-
-      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
-        <div style="width:56px;font-weight:600;text-align:right">B:</div>
-        <input id="bRange" type="range" min="0" max="255" step="1" value="128" aria-label="Blue" style="flex:1">
-        <div id="bVal" style="width:56px;text-align:center;font-family:monospace;font-weight:600;background:#f1f3f5;padding:6px 8px;border-radius:6px;border:1px solid #eee">128</div>
-      </div>
-    </div>
-
-    <div style="display:flex;flex-direction:column;gap:10px;align-items:center">
-      <div id="colorPreview" role="img" aria-label="Color preview" style="width:200px;height:200px;border-radius:8px;border:1px solid #dcdcdc;background:rgb(128,128,128)"></div>
-    </div>
-  </div>
-</div>
-
-<script>
-(function () {
-  const clamp = (v, a=0, b=255) => Math.min(Math.max(Math.round(v), a), b);
-
-  const rRange = document.getElementById('rRange');
-  const gRange = document.getElementById('gRange');
-  const bRange = document.getElementById('bRange');
-  const rVal = document.getElementById('rVal');
-  const gVal = document.getElementById('gVal');
-  const bVal = document.getElementById('bVal');
-  const colorPreview = document.getElementById('colorPreview');
-
-  const state = {
-    r: clamp(parseInt(rRange.value, 10)),
-    g: clamp(parseInt(gRange.value, 10)),
-    b: clamp(parseInt(bRange.value, 10))
-  };
-
-  window.latest_widget_values = { r: state.r, g: state.g, b: state.b };
-
-  function updateFromInputs() {
-    state.r = clamp(parseInt(rRange.value, 10));
-    state.g = clamp(parseInt(gRange.value, 10));
-    state.b = clamp(parseInt(bRange.value, 10));
-
-    rVal.textContent = state.r;
-    gVal.textContent = state.g;
-    bVal.textContent = state.b;
-
-    colorPreview.style.background = `rgb(${state.r}, ${state.g}, ${state.b})`;
-
-    window.latest_widget_values.r = state.r;
-    window.latest_widget_values.g = state.g;
-    window.latest_widget_values.b = state.b;
-  }
-
-  [rRange, gRange, bRange].forEach(el => {
-    el.addEventListener('input', updateFromInputs);
-    el.addEventListener('change', updateFromInputs);
-  });
-
-  updateFromInputs();
-
-  window.getLatestWidgetValues = () => ({...window.latest_widget_values});
-})();
-</script>
-```
-
+[[[Q2]{.ws-num}]{.corner-group .corner-paper}[[2]{.page-num} [A]{.cp-letter}]{.corner-group .corner-computer}]{.where-answer-markers}
+[Do **both**: paper **and** computer!]{.where-answer-text}
 :::
 
-## Using RGB Values to Create Color
-<hr>
-
-:::{.ltblue-container .thirtyfourpt-font}
-
-🎯 **Checkpoint 7. b:** Use the slider tool!  
-
-What color does this RGB value represent? (110, 164, 212)  
-
-Just like the computer last workshop, try to classify/make a prediction about what fruit this could be!
+:::notes
+Students use two places to record work in this lesson: the paper handout and the computer workbook. The corner of each checkpoint slide shows which one to use. Yellow means paper (with the question number), blue means computer (with the page number and checkpoint letter), and slides with both show both colors side by side.
 :::
 
-# Workshop #3
+# Remember the Buoy?
 
-## Remember Me, Smokey Buoy!?
+## Remember the Buoy?
 <hr>
 
-We met Smokey Buoy last workshop and learned a bit about how it works.
+:::{.fourtyeightpt-font}
+We met the water quality buoy last workshop and learned a bit about how it works.
+:::
 
-![](images/smokey_buoy.png){fig-align="center"}
+![](images/static_buoy_image.png){fig-align="center"}
 
-## Smokey Buoy: Components
+## Buoy: Components
 <hr>
 
-Let's recall Smokey's components and how they work together
+:::{.fourtyeightpt-font}
+Let's recall the buoy's components and how they work together
+:::
 
 ![](images/buoy_diagram_modified_fullylabeled.png){fig-align="center" width="60%"}
 
-## Smokey Buoy: 🎥 Camera
+## Buoy: Camera
 <hr>
 
 :::: {.columns}
 ::: {.column width="50%"}
-Smokey Buoy's camera has two jobs:
+The buoy's camera has two jobs:
 
 :::{.incremental}
-- **Watch for a test pad**
-  - We talked about this last workshop!
-  - *Recall:* What is the process called?
-- **When pad is present, take a picture**
-  - We'll discuss what happens with the picture today!
-  - *A new process!*
+1. **Watch for a test pad**
+    - It's always checking "Test pad? No test pad?"
+    - *Recall:* What is the process called?
+2. **When pad is present, take a picture**
+    - We'll discuss what happens with the picture today!
+    - *A new process!*
 :::
 :::
 ::: {.column width="50%"}
@@ -272,10 +151,17 @@ Smokey Buoy's camera has two jobs:
 ## Introduction to Regression
 <hr>
 
+::: {.slide-corner}
+[Define]{.ws-num}
+:::
+
 :::{.fourtyeightpt-font .incremental}
 - Last workshop, we learned about **classification**.
 - In this workshop, we will learn about **regression**.
-- Regression is all about **predicting** something (a number!) from something else (other numbers).
+:::
+
+:::{.gray-container .fourtyeightpt-font .fragment .tight-above}
+***Regression*** = predicting something (a number!) from something else (other numbers) using a mathematical model.
 :::
 
 ## Scenario 1: Cube Towers
@@ -288,7 +174,7 @@ Smokey Buoy's camera has two jobs:
 
 ![](images/green-cube.png){fig-align="center" width="35%"}
 
-## 📝 Let's Predict! — 1 Cube
+## 🗣️ Let's Predict! — 1 Cube
 <hr>
 
 :::: {.columns}
@@ -302,7 +188,7 @@ Smokey Buoy's camera has two jobs:
 :::
 ::::
 
-## 📝 Let's Predict! — 2 Cubes
+## 🗣️ Let's Predict! — 2 Cubes
 <hr>
 
 :::: {.columns}
@@ -317,7 +203,7 @@ Smokey Buoy's camera has two jobs:
 :::
 ::::
 
-## 📝 Let's Predict! — 2 Cubes
+## 🗣️ Let's Predict! — 2 Cubes
 <hr>
 
 :::: {.columns}
@@ -332,7 +218,7 @@ Smokey Buoy's camera has two jobs:
 :::
 ::::
 
-## 📝 Let's Predict! — 3 Cubes
+## 🗣️ Let's Predict! — 3 Cubes
 <hr>
 
 :::: {.columns}
@@ -348,7 +234,7 @@ Smokey Buoy's camera has two jobs:
 :::
 ::::
 
-## 📝 Let's Predict! — 3 Cubes
+## 🗣️ Let's Predict! — 3 Cubes
 <hr>
 
 :::: {.columns}
@@ -364,7 +250,7 @@ Smokey Buoy's camera has two jobs:
 :::
 ::::
 
-## 📝 Let's Predict! — 4 Cubes
+## 🗣️ Let's Predict! — 4 Cubes
 <hr>
 
 :::: {.columns}
@@ -381,7 +267,7 @@ Smokey Buoy's camera has two jobs:
 :::
 ::::
 
-## 📝 Let's Predict! — 4 Cubes
+## 🗣️ Let's Predict! — 4 Cubes
 <hr>
 
 :::: {.columns}
@@ -398,7 +284,7 @@ Smokey Buoy's camera has two jobs:
 :::
 ::::
 
-## 📝 Let's Predict! — 5 Cubes
+## 🗣️ Let's Predict! — 5 Cubes
 <hr>
 
 :::: {.columns}
@@ -416,7 +302,7 @@ Smokey Buoy's camera has two jobs:
 :::
 ::::
 
-## 📝 Let's Predict! — 5 Cubes
+## 🗣️ Let's Predict! — 5 Cubes
 <hr>
 
 :::: {.columns}
@@ -434,7 +320,7 @@ Smokey Buoy's camera has two jobs:
 :::
 ::::
 
-## 📝 Let's Predict! — 10 Cubes
+## 🗣️ Let's Predict! — 10 Cubes
 <hr>
 
 :::: {.columns}
@@ -453,7 +339,7 @@ Smokey Buoy's camera has two jobs:
 :::
 ::::
 
-## 📝 Let's Predict! — 10 Cubes
+## 🗣️ Let's Predict! — 10 Cubes
 <hr>
 
 :::: {.columns}
@@ -472,15 +358,17 @@ Smokey Buoy's camera has two jobs:
 :::
 ::::
 
-## 🗣️ Discuss: In Your Group
+## 🗣️ Let's Predict! — 100 Cubes
 <hr>
 
-:::{.ltblue-container .thirtyfourpt-font}
-🎯 **Checkpoint 2. a:**
+:::{.fourtyeightpt-font}
+:::{.q-item .fragment}
+[**Q1:**]{.q-label} [How tall will our tower be if we use **100 cubes**?]{.q-text}
+:::
 
-[**Q1:** How tall will our tower be if we use **100 cubes**?]{.fragment}  
-
-[**Q2:** Your friend argues that the tower will be 99 inches tall. What would you tell him? Why?]{.fragment}
+:::{.q-item .fragment}
+[**Q2:**]{.q-label} [Your friend argues that the tower will be 99 inches tall. What would you tell him? Why?]{.q-text}
+:::
 :::
 
 ## Scenario 2: Cheap Uncle Bob
@@ -494,17 +382,17 @@ Smokey Buoy's camera has two jobs:
 ## Scenario 2: Cheap Uncle Bob
 <hr>
 
+:::{.fourtyeightpt-font}
 Oh no! Uncle Bob's cubes are all slightly different heights!
+:::
 
 ![](images/green-cubes-multsizing.png){fig-align="center" width="35%"}
 
-## 🗣️ Discuss: In Your Group
+## 🗣️ Discuss: Uncle Bob's Cubes
 <hr>
 
-:::{.ltblue-container .thirtyfourpt-font}
-🎯 **Checkpoint 2. b:**
-
-How will Uncle Bob's new cubes affect our tower height predictions?
+:::{.fourtyeightpt-font}
+- How will Uncle Bob's new cubes affect our tower height predictions?
 :::
 
 # The Case for Regression
@@ -539,7 +427,7 @@ We need a better way to predict.
 ## How Do We Fit Our Line?
 <hr>
 
-:::: {.columns}
+:::: {.columns .big-caption}
 ::: {.column}
 ![Very clear line with perfect cubes](images/cube-plot-11.png)
 :::
@@ -548,7 +436,7 @@ We need a better way to predict.
 :::
 ::::
 
-## Smokey Buoy: Regression
+## Buoy: Regression
 <hr>
 
 :::{.fourtyeightpt-font .incremental}
@@ -562,7 +450,7 @@ We need a better way to predict.
 <hr>
 
 :::{.activity-text}
-In Workshop #2, we learned how computers "see" color through RGB values. The buoy takes **all the pixels** for each test pad and finds their **mean**.
+In Workshop #2, we learned how computers "see" color through [**R**]{style="color: #ff0000;"}[**G**]{style="color: #00a000;"}[**B**]{style="color: #0000ff;"} values. The buoy takes **all the pixels** for each test pad and finds their **mean**.
 :::
 
 :::: {.columns style="display:flex; align-items:center; justify-content:center;"}
@@ -578,7 +466,7 @@ In Workshop #2, we learned how computers "see" color through RGB values. The buo
 <hr>
 
 :::{.activity-text}
-In Workshop #2, we learned how computers "see" color through RGB values. The buoy takes **all the pixels** for each test pad and finds their **mean**.
+In Workshop #2, we learned how computers "see" color through [**R**]{style="color: #ff0000;"}[**G**]{style="color: #00a000;"}[**B**]{style="color: #0000ff;"} values. The buoy takes **all the pixels** for each test pad and finds their **mean**.
 :::
 
 :::: {.columns style="display:flex; align-items:center; justify-content:center;"}
@@ -679,107 +567,131 @@ In our applet (for the next activity), we split the pixels into a grid and meane
 :::
 ::::
 
-# 👨🏽‍🤝‍👨🏿👩🏼‍🤝‍👨🏾👩🏼‍🤝‍👩🏻 Groupwork!
+# 👨🏽‍🤝‍👨🏿👩🏼‍🤝‍👨🏾👩🏼‍🤝‍👩🏻`<br>`{=html}`<a:br/>`{=openxml}Groupwork!
 
-## RGB Activity (Pt. I)
+## 🎯 Images as Data (RGB)
 <hr>
 
-:::{.gray-container .fourtyeightpt-font}
+::: {.slide-corner}
+[Q1]{.ws-num} [1]{.page-num} [A]{.cp-letter}
+:::
+
+:::{.gray-container .thirtyfourpt-font}
 **Materials Needed:**
 
 - 💻 [RGB Applet V2](https://appalachianaicorps.org/modules/water-quality/RGB-Applet-2.html){target="_blank"}
 - Deck of Purple "Nitrate Test Pad" Cards
-- Pencil / Highlighter (optional)
-- Handout / Dot Stickers
-- Large Graph Paper / Poster Markers
+- Handout
+- Dot Stickers
+- Large Graph Paper
+- Poster Markers
 :::
 
-## RGB Activity (Pt. I)
+## 🎯 Images as Data (RGB)
 <hr>
 
-:::{.ltblue-container .thirtyfourpt-font}
-🎯 Checkpoint 4. a: Read water quality test data like a computer!
+::: {.slide-corner}
+[Q1]{.ws-num} [1]{.page-num} [A]{.cp-letter}
 :::
 
-### Roles
+:::{.thirtyfourpt-font}
+**In this activity, we will read water quality test data like a computer!**
 
-:::{.activity-text}
-- *Human Buoy* (1 person): Needs the nitrate test cards and computer handy
-- *Data Recorders* (2+ people): Need handout and pencil
+&nbsp;
+
+Assign roles to each person in your group:
 :::
 
-## RGB Activity (Pt. I) — Instructions
+:::{.columns}
+:::{.column width="50%"}
+**Role 1:** *Human Buoy* (1 person)
+
+:::{.sticky-note}
+- nitrate test cards
+- computer
+:::
+:::
+
+:::{.column width="50%"}
+**Role 2:** *Data Recorders* (2+ people)
+
+:::{.sticky-note}
+- handout
+- pencil
+:::
+:::
+:::
+
+
+## 🎯 Images as Data (RGB)
 <hr>
 
-:::{.fourtyeightpt-font}
+:::{.thirtyfourpt-font}
+**Instructions**
+:::
+
+::: {.slide-corner}
+[Q1]{.ws-num} [1]{.page-num} [A]{.cp-letter}
+:::
+
+:::{.thirtyfourpt-font}
 1. **HB:** Open the [RGB Applet V2](https://appalachianaicorps.org/modules/water-quality/RGB-Applet-2.html){target="_blank"} in a new tab.
-2. **HB:** Take a deck from your water testing deck and hold it in front of your webcam.
-3. **DRs:** Using the middle square in the frame, record the RGB values on your handout.
+2. **HB:** Take a card from your nitrate test pad/water testing deck and hold it in front of your webcam.
+3. **DRs:** Using the middle square in the frame, record the [**R**]{style="color: #ff0000;"}[**G**]{style="color: #00a000;"}[**B**]{style="color: #0000ff;"} values on your handout.
 4. Repeat for all other cards in deck.
-:::
-
-## RGB Activity (Pt. I) — Instructions
-<hr>
-
-:::{.fourtyeightpt-font}
 5. When finished, make sure all group members have the data values recorded on their handouts.
 :::
 
+
 # Activity Pt. II: Scatterplots!
 
-## Activity (Pt. II) - Scatterplots
+## 🎥 Scatterplots
 <hr>
 
 ```{=html}
-<center>
-<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%;">
-  <iframe 
-    src="https://www.youtube.com/embed/b_Au4Ngm9pE?start=8&end=86" 
-    frameborder="0" 
-    allowfullscreen
-    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;">
-  </iframe>
+<div class="video-embed">
+  <iframe src="https://www.youtube.com/embed/b_Au4Ngm9pE?start=8&end=86" allowfullscreen></iframe>
 </div>
-</center>
 ```
 
-## Activity (Pt. II) — Instructions
+## 🎯 Scatterplot Activity
 <hr>
 
-:::{.ltorange-container .fourtyeightpt-font}
-For this portion, each group is assigned either **red**, **green**, or **blue**, based on the color of your stickers!
+::: {.slide-corner}
+[Q2]{.ws-num}
+:::
+
+:::{.gray-container .fourtyeightpt-font .space-above}
+For this portion, each group is assigned either [**red**]{style="color: #ff0000;"}, [**green**]{style="color: #00a000;"}, or [**blue**]{style="color: #0000ff;"}, based on the color of your stickers!
 :::
 
 
-## Activity (Pt. II) — Instructions
+## 🎯 Scatterplots Activity
 <hr>
 
-:::{.ltblue-container .thirtyfourpt-font}
-🎯 Checkpoint 4. b: Plotting R, G or B values against nitrate concentrations.
+::: {.slide-corner}
+[Q2]{.ws-num}
+:::
+
+:::{.thirtyfourpt-font}
+**Plot [R]{style="color: #ff0000;"}, [G]{style="color: #00a000;"}, or [B]{style="color: #0000ff;"} values against nitrate concentrations.**
 :::
 
 :::{.fourtyeightpt-font}
 1. Using the round stickies and graph paper, create a scatterplot.
-2. Color values (R, G, or B — per your group) go on the **x-axis**.
+2. Color values (**[R]{style="color: #ff0000;"}**, **[G]{style="color: #00a000;"}**, or **[B]{style="color: #0000ff;"}** — per your group) go on the **x-axis**.
 3. Nitrate concentrations go on the **y-axis**.
 :::
 
 # 💻 Activity — Pt. III: Regression Modeling
 
-## Regression Modeling
+## 🎥 Regression Modeling
 <hr>
 
 ```{=html}
-<center>
-<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%;">
-  <iframe 
-    src="https://www.youtube.com/embed/e18KM681cmg?start=8&end=74" 
-    frameborder="0" 
-    allowfullscreen
-    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;">
-  </iframe>
+<div class="video-embed">
+  <iframe src="https://www.youtube.com/embed/e18KM681cmg?start=8&end=74" allowfullscreen></iframe>
 </div>
-</center>
 ```
 
 ```{python}
@@ -870,19 +782,18 @@ upd();
         )
 ```
 
-## Storing Your Data
+## 🎯 Storing Your Data {.compact-code}
 <hr>
 
-:::{.ltblue-container .thirtyfourpt-font}
-🎯 Checkpoint 5. a: Storing your team’s data in lists!
+::: {.slide-corner}
+[2]{.page-num} [A]{.cp-letter}
 :::
 
-:::{.dkorange-container .twentyeightpt-font}
-Replace the `??` placeholders with your color values and nitrate concentrations.
-
-**IMPORTANT:** Values must be in the **exact same order**.
-
-Click ▶️ **Run Code** to store your data.
+:::{.dkorange-container .twentyfourpt-font}
+- Replace the `??` placeholders with your color values and nitrate concentrations.
+- **IMPORTANT:** Values must be in the **exact same corresponding order**.
+  - e.g., Values for Card #1 should be listed first in both the `color_data` and `nitrate_ppm` list.
+- Click ▶️ **Run Code** to store your data.
 :::
 
 ```python
@@ -896,15 +807,18 @@ color_data, nitrate_ppm = process_data(color_data, nitrate_ppm)
 df = process_df(color_data, nitrate_ppm)
 ```
 
-## Storing Your Data
+## 🎯 Storing Your Data {.compact-code}
 <hr>
 
-:::{.dkorange-container .twentyeightpt-font}
-Replace the `??` placeholders with your color values and nitrate concentrations.
+::: {.slide-corner}
+[2]{.page-num} [A]{.cp-letter}
+:::
 
-**IMPORTANT:** Values must be in the **exact same order**.
-
-Click ▶️ **Run Code** to store your data.
+:::{.dkorange-container .twentyfourpt-font}
+- Replace the `??` placeholders with your color values and nitrate concentrations.
+- **IMPORTANT:** Values must be in the **exact same corresponding order**.
+  - e.g., Values for Card #1 should be listed first in both the `color_data` and `nitrate_ppm` list.
+- Click ▶️ **Run Code** to store your data.
 :::
 
 ```{python}
@@ -919,18 +833,14 @@ df = process_df(color_data, nitrate_ppm)
 ```
 
 
-## Recreating Your Team's Scatterplot
+## 🎯 Python Scatterplot
 <hr>
 
-:::{.ltblue-container .thirtyfourpt-font}
-🎯 Checkpoint 5. b: Scatterplots in Python!
+::: {.slide-corner}
+[2]{.page-num} [B]{.cp-letter}
 :::
 
-## Recreating Your Team's Scatterplot
-<hr>
-
-
-:::{.dkorange-container .thirtyfourpt-font}
+:::{.dkorange-container .twentyfourpt-font}
 Replace the `??` placeholders:
 
 - First blank → x variable: `color_data`
@@ -948,10 +858,15 @@ plt.ylabel("Nitrate (ppm)")
 plt.tight_layout()
 plt.show()
 ```
-## Recreating Your Team's Scatterplot
+
+## 🎯 Python Scatterplot
 <hr>
 
-:::{.dkorange-container .thirtyfourpt-font}
+::: {.slide-corner}
+[2]{.page-num} [B]{.cp-letter}
+:::
+
+:::{.dkorange-container .twentyfourpt-font}
 Replace the `??` placeholders:
 
 - First blank → x variable: `color_data`
@@ -970,8 +885,12 @@ plt.tight_layout()
 plt.show()
 ```
 
-## Recreating Your Team's Scatterplot
+## 🎯 Python Scatterplot
 <hr>
+
+::: {.slide-corner}
+[2]{.page-num} [B]{.cp-letter}
+:::
 
 ```{python}
 #| echo: false
@@ -984,29 +903,33 @@ plt.tight_layout()
 plt.show()
 ```
 
-## 🗣️Discussion: Placing the Line of Best Fit
+# Line of Best Fit
+
+## 🗣️ Discuss: Predicting Line of Best Fit
 <hr>
+
 :::{.gray-container .twentyeightpt-font}
-**Materials Needed:** Complete Scatterplot, Yardstick
+**Materials Needed:**  
+- Completed Scatterplot  
+- Yardstick  
 :::
 
 :::{.ltblue-container .thirtyfourpt-font}
-<!-- 🎯 **Checkpoint 5. a:** -->
-<!-- <br><br> -->
-With your group, discuss where your regression line will likely fall on your scatterplot. Once your group has made a decision, place your yardstick on top of your scatterplot as if it's the line.
+- With your group, predict where your regression line will likely fall on your scatterplot.  
+- Once your group has made a decision, place your yardstick on top of your scatterplot as if it's the line.
+:::
 
 **Note:** Lines will likely vary across groups, given that you are working with different color channels!
-:::
 
 
-## Running the Linear Regression
+## 🎯 The Linear Regression
 <hr>
 
-:::{.ltblue-container .thirtyfourpt-font}
-🎯 Checkpoint 5. c: Running a regression in Python!
+::: {.slide-corner}
+[Q3]{.ws-num} [2]{.page-num} [C]{.cp-letter}
 :::
 
-:::{.dkorange-container .thirtyfourpt-font}
+:::{.dkorange-container .twentyfourpt-font}
 Replace the `??` placeholders:
 
 - First blank → x variable: `color_data`
@@ -1022,10 +945,14 @@ print("slope (m):", slope)
 print("intercept (b):", intercept)
 ```
 
-## Running the Linear Regression
+## 🎯 The Linear Regression
 <hr>
 
-:::{.dkorange-container .thirtyfourpt-font}
+::: {.slide-corner}
+[Q3]{.ws-num} [2]{.page-num} [C]{.cp-letter}
+:::
+
+:::{.dkorange-container .twentyfourpt-font}
 Replace the `??` placeholders:
 
 - First blank → x variable: `color_data`
@@ -1041,22 +968,23 @@ print("slope (m):", slope)
 print("intercept (b):", intercept)
 ```
 
-## From Regression to Equation
+## 🎯 The Regression Model
 <hr>
 
-:::{.ltblue-container .thirtyfourpt-font}
-🎯 Checkpoint 5. d: Printing the Regression Equation
+::: {.slide-corner}
+[Q3]{.ws-num} [2]{.page-num} [D]{.cp-letter}
 :::
 
 :::{.activity-text}
-The linear regression produces the equation for the **line of best fit**.
+The linear regression produces the model/equation for the **line of best fit**.
 :::
 
-:::{.fourtyeightpt-font}
-Remember ***y = mx + b***? We can just substitute!
+:::{.ltyellow-container .fourtyeightpt-font}
+Remember ***y = mx + b***?\
+We can just substitute!
 :::
 
-:::{.dkorange-container .thirtyfourpt-font}
+:::{.dkorange-container .twentyfourpt-font}
 Click ▶️ **Run Code** to see the slope-intercept equation.
 :::
 
@@ -1064,18 +992,23 @@ Click ▶️ **Run Code** to see the slope-intercept equation.
 print(f"y = {slope:.2f}x + {intercept:.2f}")
 ```
 
-## From Regression to Equation
+## 🎯 The Regression Model
 <hr>
 
+::: {.slide-corner}
+[Q3]{.ws-num} [2]{.page-num} [D]{.cp-letter}
+:::
+
 :::{.activity-text}
-The linear regression produces the equation for the **line of best fit**.
+The linear regression produces the model/equation for the **line of best fit**.
 :::
 
-:::{.fourtyeightpt-font}
-Remember ***y = mx + b***? We can just substitute!
+:::{.ltyellow-container .fourtyeightpt-font}
+Remember ***y = mx + b***?\
+We can just substitute!
 :::
 
-:::{.dkorange-container .thirtyfourpt-font}
+:::{.dkorange-container .twentyfourpt-font}
 Click ▶️ **Run Code** to see the slope-intercept equation.
 :::
 
@@ -1083,16 +1016,12 @@ Click ▶️ **Run Code** to see the slope-intercept equation.
 print(f"y = {slope:.2f}x + {intercept:.2f}")
 ```
 
-## Plotting the Regression Line
+## 🎯 Plotting the Model/Line
 <hr>
 
-:::{.ltblue-container .thirtyfourpt-font}
-🎯 Checkpoint 5. e: Plotting regression line in Python
+::: {.slide-corner}
+[Q3]{.ws-num} [2]{.page-num} [E]{.cp-letter}
 :::
-
-## Plotting the Regression Line
-<hr>
-
 
 :::{.dkorange-container .twentyeightpt-font}
 Click ▶️ **Run Code** to plot the scatterplot with the regression line.
@@ -1107,17 +1036,16 @@ plt.plot(color_data, nitrate_pred, color="black", linewidth=1)
 plt.title("Nitrate Concentration vs. Color")
 plt.xlabel("Color")
 plt.ylabel("Nitrate Concentration (ppm)")
-plt.text(
-    min(color_data), max(nitrate_ppm),
-    f"y = {slope:.2f}x + {intercept:.2f}\n",
-    ha="left", fontsize=10, color="gray"
-)
 plt.tight_layout()
 plt.show()
 ```
 
-## Plotting the Regression Line
+## 🎯 Plotting the Model/Line
 <hr>
+
+::: {.slide-corner}
+[Q3]{.ws-num} [2]{.page-num} [E]{.cp-letter}
+:::
 
 ```{python}
 #| echo: false
@@ -1129,23 +1057,15 @@ plt.plot(color_data, nitrate_pred, color="black", linewidth=1)
 plt.title("Nitrate Concentration vs. Color")
 plt.xlabel("Color")
 plt.ylabel("Nitrate Concentration (ppm)")
-plt.text(
-    min(color_data),
-    max(nitrate_ppm),
-    f"y = {slope:.2f}x + {intercept:.2f}\n",
-    ha="left",
-    fontsize=10,
-    color="gray",
-)
 plt.tight_layout()
 plt.show()
 ```
 
-## Activity Pt. IV — Draw Line of Best Fit
+## 🎯 Drawing Regression Line {.small-title}
 <hr>
 
-:::{.ltblue-container .thirtyfourpt-font}
-🎯 Checkpoint 5. f: Plotting regression line on paper
+::: {.slide-corner}
+[Q3]{.ws-num} [2]{.page-num} [E]{.cp-letter}
 :::
 
 :::{.gray-container .fourtyeightpt-font}
@@ -1154,58 +1074,38 @@ plt.show()
 - Poster Markers
 - Completed Scatterplot
 - Yardstick
+- Handout
 :::
 
-## Activity Pt. IV — Draw Line of Best Fit
+## 🎯 Drawing Regression Line {.small-title}
 <hr>
+
+::: {.slide-corner}
+[Q3]{.ws-num} [2]{.page-num} [E]{.cp-letter}
+:::
 
 :::{.activity-text}
-Using the exact positioning Python generated, **copy the regression line onto your group's scatterplot**. When finished, bring your group's plot to the front of the class.
+Using the exact positioning Python generated:
+
+1. **Copy the regression line onto your group's scatterplot**. 
+2. Bring your group's plot to the front of the class and post it.
+3. Also draw the regression line on your handout.
 :::
 
-# 🔮 Prediction & R²
+# 🔮 Prediction
 
-## Making Predictions — Reload Your Data
+## 🎯 Making Predictions
 <hr>
 
-:::{.ltblue-container .thirtyfourpt-font}
-🎯 Checkpoint 6. a: Storing your team’s data in lists (again)!
+::: {.slide-corner}
+[Q4]{.ws-num} [2]{.page-num} [F]{.cp-letter}
 :::
-
-:::{.dkorange-container .thirtyfourpt-font}
-Re-enter your color values and nitrate concentrations.
-
-**NOTE:** You can copy/paste the two lists from the previous activity.
-
-Click ▶️ **Run Code** to re-load your data.
-:::
-
-```{python}
-color_data = [188, 179, 176, 176, 172, 167, 166, 162]
-nitrate_ppm = [0, 1, 2, 3, 4, 5, 6, 7]
-
-# Do not change the code below ------------------------------------
-color_data, nitrate_ppm = process_data(color_data, nitrate_ppm)
-slope, intercept = linear_regression(color_data, nitrate_ppm)
-print(f"Slope: {slope:.2f}, Intercept: {intercept:.2f}")
-```
-
-## Using the Model to Predict
-<hr>
-
-:::{.ltblue-container .thirtyfourpt-font}
-🎯 Checkpoint 6. b: Predicting nitrate concentrations from your regression model (like the buoy)!
-:::
-
-## Using the Model to Predict
-<hr>
-
 
 :::{.activity-text}
 Now that we have our regression model, we can **predict** nitrate concentrations for new color values — even ones we didn't measure!
 :::
 
-:::{.dkorange-container .thirtyfourpt-font}
+:::{.dkorange-container .thirtyfourpt-font .space-above}
 Click ▶️ **Run Code**, then type any color value into the box to see the predicted nitrate concentration.
 :::
 
@@ -1213,58 +1113,120 @@ Click ▶️ **Run Code**, then type any color value into the box to see the pre
 show_prediction_plot(color_data, nitrate_ppm, slope, intercept)
 ```
 
-## Using the Model to Predict
+## 🎯 Making Predictions
 <hr>
+
+::: {.slide-corner}
+[Q4]{.ws-num} [2]{.page-num} [F]{.cp-letter}
+:::
 
 ```{python}
 #| echo: false
 show_prediction_plot(color_data, nitrate_ppm, slope, intercept)
 ```
 
-## Activity Pt. V: Predict New Concentrations
+## 🎯 Predict New Values {.smaller-title}
 <hr>
 
+::: {.slide-corner}
+[Q4]{.ws-num} [2]{.page-num} [F]{.cp-letter}
+:::
+
 :::{.gray-container .fourtyeightpt-font}
-**Materials Needed:**
-- 💻 [RGB Applet V2](https://appalachianaicorps.org/modules/water-quality/RGB-Applet-2.html){target="_blank"}
-- Three Additional "Nitrate Test Pad" Cards from Real Buoy Data (with RGB values printed)
+**Materials Needed:**  
+- 💻 [RGB Applet V2](https://appalachianaicorps.org/modules/water-quality/RGB-Applet-2.html){target="_blank"}  
+- Three Additional "Nitrate Test Pad" Cards (with [**R**]{style="color: #ff0000;"}[**G**]{style="color: #00a000;"}[**B**]{style="color: #0000ff;"} values printed)  
 - Handout / Pencil
 :::
 
-## Activity Pt. V: Predict New Concentrations
+## 🎯 Predict New Values {.smaller-title}
 <hr>
 
+::: {.slide-corner}
+[Q4]{.ws-num} [2]{.page-num} [F]{.cp-letter}
+:::
+
 :::{.fourtyeightpt-font}
-1. Identify R, G, or B value for the new cards (per your group color).
+1. Identify [**R**]{style="color: #ff0000;"}, [**G**]{style="color: #00a000;"}, or [**B**]{style="color: #0000ff;"} value for the new cards (per your group color).
 2. Use the graphing tool to **predict the nitrate concentration (ppm)**.
 3. Record these predictions on your handout.
 :::
 
-## 🗣️ Share Out: What Are Your Model Predictions?
+## 🗣️ Discuss: Model Predictions
 <hr>
-| Sample # | Red Model | Green Model| Blue Model |
+
+:::{.thirtyfourpt-font}
+| Sample # | [**Red**]{style="color: #ff0000;"} Model | [**Green**]{style="color: #00a000;"} Model | [**Blue**]{style="color: #0000ff;"} Model |
 |:---:|:---:|:---:|:---:|
 | Sample 1 |  |  |  |
 | Sample 2 |  |  |  |
 | Sample 3 |  |  |  |
-
-Compare with the other groups — what do you notice?
-
-**How might we improve our model and, therefore, our predictions?**
-
 :::
 
-## 🗣️ Discuss: In Your Group
+:::{.thirtyfourpt-font .incremental .space-above}
+- Compare with the other groups — what do you notice?
+- **How might we improve our model and, therefore, our predictions?**
+:::
+
+# Multiple Regression (Optional) {.optional-section}
+
+## Multiple Regression
 <hr>
 
-:::{.gray-container .twentyeightpt-font}
-**Materials Needed:** Handout, Pencil
+:::{.fourtyeightpt-font}
+- The buoy uses a bit more complicated form of regression than we used today. It uses **multiple regression**. 
+  - Instead of just using *one* color to predict the nitrate concentration, it uses all *three* colors together!
+- Watch the clip on the next slide to understand a bit more about multiple regression.
 :::
 
-:::{.ltblue-container .thirtyfourpt-font}
-🎯 Checkpoint 6. e: Stop and Jot: An agriculture scenario
+## Multiple Regression
+<hr>
 
-**Scenario:** A local strawberry farm sells berries at small stands around town. They want to sell out every day! Some days are slower than others, so they're thinking about offering discounts to sell more. What makes a day slow or busy? What clues could help them predict when to offer a discount?
+```{=html}
+<center>
+<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%;">
+  <iframe 
+    src="https://www.youtube.com/embed/lgKrup5oi_A?start=90&end=183" 
+    frameborder="0" 
+    allowfullscreen
+    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;">
+  </iframe>
+</div>
+</center>
+```
+
+## Multiple Regression
+<hr>
+
+:::{.fourtyeightpt-font}
+- Depending on the color your group was assigned, your model varied in how good its predictions were.
+
+- But, using all three color channels together, we get a better model.
+:::
+
+## Multiple Regression
+<hr>
+
+::: {.slide-corner}
+[Q5]{.ws-num} [3]{.page-num} [A]{.cp-letter}
+:::
+
+:::{.gray-container .thirtyfourpt-font}
+**Materials Needed:**
+
+- 💻 [RGB Applet V3](https://appalachianaicorps.org/modules/water-quality/RGB-Applet-3.html){target="_blank"}
+- One Blank White Card (for Calibration)
+- Three Additional "Nitrate Test Pad" Cards (with [**R**]{style="color: #ff0000;"}[**G**]{style="color: #00a000;"}[**B**]{style="color: #0000ff;"} values printed) [from Activity 4]
+- Handout
+- Pencil
+:::
+
+## 🗣️ Discuss and Reflect
+<hr>
+
+:::{.fourtyeightpt-font}
+- Compare your predictions from Activity 5 to those from your single-color model in Activity 4. How do they differ?
+- Which model would you have more confidence in?
 :::
 
 # 🎟️ Exit Ticket

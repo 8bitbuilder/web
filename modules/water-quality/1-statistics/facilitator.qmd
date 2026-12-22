@@ -55,7 +55,7 @@ format:
 ::: {.fg-hero}
 <!-- [{{SUBJECT_AREA}}]{.fg-tag .fg-tag-light} [{{GRADE_BAND}}]{.fg-tag .fg-tag-light} [{{CODING_LANGUAGE}}]{.fg-tag .fg-tag-light} -->
 
-[How can we use computational tools, summary statistics, and data visualizations to investigate water quality and determine whether nitrate and nitrite concentrations are within safe limits?]{.lead}
+[How can we use computational tools, summary statistics, and data visualizations to investigate water quality?]{.lead}
 
 :::
 
@@ -205,10 +205,6 @@ By the end of the lesson, students will be able to:
 | Standard Deviation | The average distance the data in the dataset is from the mean. |
 | Box Plot | A graph that displays how numerical data is spread out along a number line using a five-number summary. |
 | Limiting Factor | Any variable, resource, or condition that restricts the growth, rate, or size of a system or process when it runs low. |
-| Standard Deviation | The average distance the data in the dataset is from the mean. |
-| Boxplot | A graph that displays how numerical data is spread out along a number line using a five-number summary. |
-| Limiting Factor | Any variable, resource, or condition that restricts the growth, rate, or size of a system or process when it runs low. |
-
 
 [Additional Resources on These Topics](#additional-background-resources){.fg-btn}
 
@@ -457,7 +453,7 @@ Fill each cup with 1 cup (8 oz) water, then add liquid fertilizer drops with dro
 :::
 
 ::: {.fg-step}
-#### Create group tents using colored paper that matches the sticky notes. {.unnumbered}
+#### Create Group Tents Using Colored Paper that Matches the Sticky Notes {.unnumbered}
 
 Hand-Folded Paper Name Tent
 
@@ -469,14 +465,14 @@ Hand-Folded Paper Name Tent
 :::
 
 ::: {.fg-step}
-#### Create copy of exit ticket for end-of-lesson implementation. {.unnumbered}
+#### Create Copy of Exit Ticket for End-of-Lesson Implementation {.unnumbered}
 
 - We have drafted a three-question exit ticket that aligns with the three major content areas of this lesson (Water Quality, Python, and Statistics). We are providing the [Google Form here](#exit-ticket) if you would like to use it or modify it for your own needs. 
 
 :::
 
 ::: {.fg-step}
-#### Create copy of the exercise for after-lesson practice. {.unnumbered}
+#### Create Copy of the Exercise for After-Lesson Practice {.unnumbered}
 
 - We have also created a Google Colab exercise that you can use with students to practice the concepts covered in this lesson. It is available [here](#practice-exercise).
 

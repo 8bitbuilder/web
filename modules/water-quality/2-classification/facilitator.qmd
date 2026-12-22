@@ -55,7 +55,7 @@ format:
 ::: {.fg-hero}
 <!-- [{{SUBJECT_AREA}}]{.fg-tag .fg-tag-light} [{{GRADE_BAND}}]{.fg-tag .fg-tag-light} [{{CODING_LANGUAGE}}]{.fg-tag .fg-tag-light} -->
 
-[Learn and apply ideas around image classification, neural networks, and color, as well as how they can be used to monitor water quality.]{.lead}
+[How can we monitor water quality using image classification, neural networks, and color?]{.lead}
 
 <!-- [▶ Open Slide Deck](https://appalachianaicorps.org/modules/water-quality/2-classification/slides.html#/title-slide){.fg-btn}
 [📄 Student Handout](https://docs.google.com/document/d/1YlHKArDan-SWoDWpHBdIyw4bPZv3ZG8LF711mCvDTAk/copy){.fg-btn-outline} -->
@@ -398,14 +398,14 @@ Each student will need one copy of the student handout. You can make a copy of t
 :::
 
 ::: {.fg-step}
-#### Create copy of exit ticket for end-of-lesson implementation. {.unnumbered}
+#### Create Copy of Exit Ticket for End-Of-Lesson Implementation {.unnumbered}
 
 We have drafted an exit ticket that aligns with this lesson. We are providing the [Google Form here](#exit-ticket) if you would like to use it or modify it for your own needs.
 
 :::
 
 ::: {.fg-step}
-#### Create copy of the exercise for after-lesson practice. {.unnumbered}
+#### Create Copy of the Exercise for After-Lesson Practice {.unnumbered}
 
 We have also created an exercise that you can use with students to practice the concepts covered in this lesson. It is available [here](#practice-exercise).
 
@@ -708,6 +708,8 @@ document.addEventListener("DOMContentLoaded", () => {
 [Whole-Class Videos]{.fg-card-header}
 
 - [PBS Convolutional Neural Networks](http://youtube.com/watch?si=ur273VN6VpnoqXoZ&v=oV3ZY6tJiA0&feature=youtu.be) [YouTube]{.fg-tag .fg-tag-torch}
+- [Robots Cut Strawberries at Exact Ripeness](https://www.voanews.com/a/robots-cut-strawberries-at-exact-ripeness/7731708.html)[VOA]{.fg-tag .fg-tag-globe}
+
 :::
 
 ::: {.fg-card .fg-linklist #additional-background-resources}

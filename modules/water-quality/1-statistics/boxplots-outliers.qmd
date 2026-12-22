@@ -1,7 +1,7 @@
 ---
 title: "Boxplots and Outliers"
 crossref:
-  lst-title: "🎯 Checkpoint 8."
+  lst-title: "🎯 Checkpoint 6."
   lst-labels: alpha a
 format: live-html
 body-classes: gray-sides wb-page
@@ -12,9 +12,9 @@ body-classes: gray-sides wb-page
 :::{.ltblue-container}
 **Checkpoints on this Page:**
 
-- [**Checkpoint 8.a:** Import Class Data](#lst-getcsv)
-- [**Checkpoint 8.b:** Create Boxplot for Class Nitrate Data](#lst-classnitrateboxplot)
-- [**Checkpoint 8.c:** Create Boxplot for Class Nitrite Data](#lst-classnitriteboxplot)
+- [**Checkpoint 6.a:** Import Class Data](#lst-getcsv)
+- [**Checkpoint 6.b:** Create Boxplot for Class Nitrate Data](#lst-classnitrateboxplot)
+- [**Checkpoint 6.c:** Create Boxplot for Class Nitrite Data](#lst-classnitriteboxplot)
 :::
 <hr>
 

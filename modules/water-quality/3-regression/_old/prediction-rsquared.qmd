@@ -1,22 +1,20 @@
 ---
 title: "Prediction & R²"
 crossref:
-  lst-title: "🎯 Checkpoint 6."
+  lst-title: "🎯 Checkpoint 5."
   lst-labels: alpha a
 format: live-html
 body-classes: gray-sides wb-page lesson-3
 ---
 
-{{< include _lesson-nav.qmd >}}
-
 :::{.ltblue-container}
 **Checkpoints on this Page:**
 
-- [**Checkpoint 6.a:** Putting Data in Lists (Again)](#lst-lists)
-- [**Checkpoint 6.b:** Making Predictions from Regression Model](#lst-predictions)
-- [**Checkpoint 6.c:** Calculating Model Fit](#lst-r-squared)
-- [**Checkpoint 6.d:** Adding R² to Paper Scatterplot](#lst-r-squared-paper)
-- [**Checkpoint 6.e:** Agriculture Scenario](#lst-ag-mult-reg)
+- [**Checkpoint 5.a:** Putting Data in Lists (Again)](#lst-lists)
+- [**Checkpoint 5.b:** Making Predictions from Regression Model](#lst-predictions)
+- [**Checkpoint 5.c:** Calculating Model Fit](#lst-r-squared)
+- [**Checkpoint 5.d:** Adding R² to Paper Scatterplot](#lst-r-squared-paper)
+- [**Checkpoint 5.e:** Agriculture Scenario](#lst-ag-mult-reg)
 :::
 
 ## 🔮 Making Predictions

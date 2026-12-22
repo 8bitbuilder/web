@@ -1,6 +1,7 @@
 /*-- scss:defaults --*/
 
 //Import fonts
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap');
 
 
@@ -43,8 +44,8 @@ $eureka: #EBEA64;
 $energy: #EE3E80;
 
 .reveal pre.sourceCode code {
-  font-size: 1.5rem !important;
-  line-height: 1.3;
+  font-size: 1.6rem !important;
+  line-height: 1.4;
 }
 
 .reveal pre.sourceCode code span {
@@ -52,7 +53,7 @@ $energy: #EE3E80;
 }
 
 .reveal .cell-output pre {
-  font-size: 1.5rem !important;
+  font-size: 1.6rem !important;
   line-height: 1.4;
 }
 
@@ -147,11 +148,11 @@ hr {
 };
 
 .sixtypt-font{
-  font-size: 60px;
+  font-size: 60px !important;
 }
 
 .fourtyeightpt-font{
-  font-size: 48px;
+  font-size: 48px !important;
 }
 
 .thirtyfourpt-font{
@@ -159,23 +160,23 @@ hr {
 }
 
 .twentyeightpt-font{
-  font-size: 28px;
+  font-size: 28px !important;
 }
 
 .twentyfourpt-font{
-  font-size: 24px;
+  font-size: 24px !important;
 }
 
 .eighteenpt-font{
-  font-size: 18px;
+  font-size: 18px !important;
 }
 
 .twelvept-font{
-  font-size: 12px;
+  font-size: 12px !important;
 }
 
 .tenpt-font{
-  font-size: 10px;
+  font-size: 10px !important;
 }
 
 .date {
@@ -200,12 +201,23 @@ figcaption {
   width: 100%;
   margin: 10px auto;
   background-color: #f1f9f9;
-  padding: 5px 10px 5px 10px;
+  padding: 2px 10px 2px 10px;
   border-radius: 5px;
   border-width: 1px;
   border-color: #dcdcdc;
   border-style: solid;
   font-size: 0.6em;
+}
+
+// Tighten the paragraph spacing inside the box (most of the vertical space came from <p> margins)
+.reveal .ltblue-container p {
+  margin-top: 0.25em;
+  margin-bottom: 0.25em;
+  line-height: 1.2;
+}
+.reveal .big-emoji {
+  line-height: 1;
+  vertical-align: -0.05em;
 }
 
 .ltorange-container {
@@ -218,6 +230,21 @@ figcaption {
   border-color: #dcdcdc;
   border-style: solid;
   text-align: center;
+}
+
+.ltyellow-container {
+  width: 75%;
+  margin: 30px auto;
+  background-color: #fffbd6;          // same faint yellow as the sticky notes
+  padding: 10px 10px 10px 10px;
+  border-radius: 5px;
+  border-width: 1px;
+  border-color: #e8dfa0;
+  border-style: solid;
+  text-align: center;
+}
+.reveal .ltyellow-container p {
+  margin: 0;
 }
 
 .dkorange-container {
@@ -240,4 +267,270 @@ figcaption {
 
 .line-height {
   line-height: 1.0;
+}
+
+.reveal .spaced-lines,
+.reveal .spaced-lines p,
+.reveal .spaced-lines li {
+  line-height: 1.8 !important;
+}
+
+.reveal .slides {
+  font-size: 35px; /* Adjust as needed */
+}
+/*-- scss:rules --*/
+
+// Slides with tall code: tighter, slightly smaller code and output  (## Title {.compact-code})
+.reveal .compact-code pre.sourceCode code,
+.reveal .compact-code .cell-output pre {
+  font-size: 1.45rem !important;   // deck default is 1.6rem
+  line-height: 1.2 !important;     // deck default is 1.4
+}
+.reveal .compact-code div.sourceCode {
+  margin-bottom: 0.2em !important;
+}
+
+// Push a block down, away from the content above it (e.g. the slide title)
+.reveal .space-above {
+  margin-top: 60px !important;
+}
+
+// Centered 16:9 video that fits below the slide title  (<div class="video-embed"><iframe …></iframe></div>)
+.reveal .video-embed {
+  width: 80%;
+  aspect-ratio: 16 / 9;
+  margin: 0 auto;
+}
+.reveal .video-embed iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+// Larger image captions in the regular text color
+.reveal .big-caption figure > figcaption {
+  font-size: 0.9em !important;
+  color: var(--r-main-color) !important;
+}
+
+// Pull a block up closer to the content above it
+.reveal .tight-above {
+  margin-top: -0.5em !important;
+}
+
+// Question with hanging indent: label on the left, wrapped text aligned to the right of it
+.reveal .q-item p {
+  display: flex;
+  gap: 0.4em;
+  margin-bottom: 1.2em;
+}
+.reveal .q-item .q-label {
+  flex-shrink: 0;
+}
+
+
+// Worksheet yellow: the title band on worksheet-only slides and the paper panel on
+// slides with both markers. Match it to the printed worksheet paper if it is coloured.
+$ws-band: #FFF6D6;
+
+// Computer-workbook page marker: 💻 with the page number on its screen  ([3]{.page-num})
+.page-num {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  margin-right: 0.35em;
+  line-height: 1;
+}
+.page-num-icon { font-size: 2.5em; }
+.page-num-n {
+  position: absolute;
+  top: 42%;   // sits on the laptop's screen
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Press Start 2P', ui-monospace, monospace;
+  font-size: 1.1em;
+  color: #1f3a44;
+  text-shadow: -2px 0 #fff, 2px 0 #fff, 0 -2px #fff, 0 2px #fff;
+}
+
+// Checkpoint letter badge, matching .wb-cp-badge on the student pages  ([A]{.cp-letter})
+.cp-letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  width: 1.9em;
+  height: 1.9em;
+  margin-right: 0.45em;
+  padding-top: 0.1em;
+  font-family: 'Press Start 2P', ui-monospace, monospace;
+  font-size: 1em;
+  line-height: 1;
+  color: #FFFFFF;
+  background: #e8542e;
+  border: 2px solid #1f3a44;
+  box-shadow: 3px 3px 0 #1f3a44;
+}
+
+// Paper-worksheet marker: a dashed "paper tag" with a pencil  ([3]{.ws-num}, [Q3]{.ws-num})
+// Deliberately unlike the orange pixel badge, so screen vs. paper reads at a glance.
+.ws-num {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  vertical-align: middle;
+  margin-right: 0.45em;
+  padding: 0.15em 0.5em;
+  line-height: 1;
+  background: #FFFFFF;
+  border: 2px dashed #00746F;
+  border-radius: 4px;
+}
+.ws-num-icon { font-size: 1.3em; }
+.ws-num-n {
+  font-family: 'Press Start 2P', ui-monospace, monospace;
+  font-size: 1em;
+  color: #00746F;
+}
+
+// Small grey source line under a video or other non-image media, styled like an
+// image caption  (::: {.source-note})
+.reveal .source-note {
+  width: 80%;
+  margin: 0.3em auto 0;
+  font-size: 18px;
+  line-height: 1.3;
+  color: #666666;
+  text-align: center;
+}
+.reveal .source-note p { margin: 0; }
+
+// Corner with both a worksheet tag and computer markers (grouped by big-emoji.lua):
+// the title band turns grey and its right end becomes two full-height panels,
+// yellow for the paper worksheet and blue for the computer workbook.
+.reveal .slides section.checkpoint-slide:has(.corner-group) > h2 {
+  background-color: #f5f5f5;
+  padding-right: 275px;   // keep the title clear of the two panels
+}
+.reveal .slides section.checkpoint-slide .slide-corner:has(.corner-group) {
+  top: 0;
+  right: 0;
+  height: 103px;   // = the title band's height
+}
+.reveal .slides section .slide-corner:has(.corner-group) p {
+  height: 100%;
+  align-items: stretch;
+}
+.corner-group {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 8px 0 14px;
+  font-size: 0.85em;   // markers are em-sized: shrink them to fit the panels
+}
+.corner-paper    { background: $ws-band; }
+.corner-computer { background: #CFE8F3; border-radius: 0 5px 5px 0; }
+
+// Compact list: less space above the list and between its items  (:::{.tight-list})
+.reveal .tight-list { margin-top: -0.4em; }
+.reveal .tight-list ol, .reveal .tight-list ul { margin-top: 0; margin-bottom: 0; }
+.reveal .tight-list li { margin: 0; line-height: 1.25; }
+
+// "Where do I answer?" key: one row per marker type, the coloured panel on the
+// left and what it means on the right  (::: {.where-answer})
+.reveal .where-answer p {
+  display: grid;
+  grid-template-columns: 302px 1fr;
+  align-items: center;
+  column-gap: 14px;
+  margin: 0 0 34px;
+}
+.reveal .where-answer { margin-top: 30px; }
+.where-answer-markers {
+  display: flex;
+  justify-content: flex-end;
+}
+.reveal .where-answer .corner-group {
+  height: 84px;
+  font-size: 1em;
+}
+.where-answer-markers .corner-group:first-child { border-radius: 5px 0 0 5px; }
+.where-answer-markers .corner-group:last-child  { border-radius: 0 5px 5px 0; }
+.where-answer-markers .corner-group:only-child  { border-radius: 5px; }
+.where-answer-text { font-size: 30px; line-height: 1.3; }
+
+// Pin markers to the slide's upper-right corner  (::: {.slide-corner})
+.reveal .slides section .slide-corner {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 10;
+  margin: 0;
+}
+.reveal .slides section .slide-corner p {
+  margin: 0;
+  display: flex;
+  align-items: center;
+}
+
+// Checkpoint slides (any slide with a .slide-corner block; class added by big-emoji.lua):
+// light-blue band behind the title, with the page/letter markers inside it.
+.reveal .slides section.checkpoint-slide > h2 {
+  background-color: #f1f9f9;
+  border: 1px solid #dcdcdc;
+  border-radius: 5px;
+  padding: 0.2em 4.5em 0.2em 0.4em;   // right padding leaves room for the markers
+}
+// Worksheet-only checkpoint slides (corner holds just a .ws-num): yellow "paper" band
+// ($ws-band, defined at the top of the rules).
+.reveal .slides section.worksheet-slide > h2 {
+  background-color: $ws-band;
+  border-color: #E8D58A;
+}
+.reveal .slides section.checkpoint-slide.worksheet-slide .slide-corner {
+  top: 27px;   // the lone tag is shorter than the 💻 icon: centre it in the band
+}
+.reveal .slides section.checkpoint-slide .slide-corner {
+  top: 0.35em;
+  right: 0.6em;
+}
+
+// Smaller slide title, for titles that would wrap  (## Title {.small-title})
+.reveal .slides section.small-title > h2 {
+  font-size: 59.5px;   // = 1.7 x 35px; px, not em: smaller: true shrinks the section font, so em would come out much smaller (normal titles are 63px)
+}
+
+// Sticky note box  (:::{.sticky-note}  or  :::{.sticky-note .gray})
+.sticky-note {
+  width: 90%;
+  margin: 10px auto 18px;
+  padding: 15px 14px 5px 14px;
+  background-color: #fffbd6;          // faint sticky-note yellow
+  border-radius: 2px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.10);
+}
+.sticky-note.gray {
+  background-color: #f0f0f0;
+}
+
+// Handout shown as a picture of the sheet, not for reading  (![](…){.nostretch .handout-thumb})
+.reveal img.handout-thumb {
+  width: 100%;
+  border: 1px solid #dcdcdc;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  background: #fff;
+}
+
+// Optional sections (# Title {.optional-section}, ivory background set by big-emoji.lua).
+// reveal.js recolours headings on slides with a custom light background; keep the deck's blue.
+.reveal .slides section.has-light-background h1,
+.reveal .slides section.has-light-background h2,
+.reveal .slides section.has-light-background h3 {
+  color: #006C93;
+}
+// White image backgrounds take on the slide's ivory (multiply: white -> background colour)
+.reveal .slides section.optional-bg img {
+  mix-blend-mode: multiply;
 }

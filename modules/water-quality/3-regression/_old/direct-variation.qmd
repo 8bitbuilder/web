@@ -1,18 +1,17 @@
 ---
 title: "Direct Variation"
 crossref:
-  lst-title: "🎯 Checkpoint 2."
+  lst-title: "🎯 Checkpoint 1."
   lst-labels: alpha a
 format: live-html
 body-classes: gray-sides wb-page lesson-3
 ---
 
-{{< include _lesson-nav.qmd >}}
 :::{.ltblue-container}
 **Checkpoints on this Page:**
 
-- [**Checkpoint 2.a:** Making a Prediction](#lst-predict100)
-- [**Checkpoint 2.b:** Making a More Difficult Prediction](#lst-prediction-unclebob)
+- [**Checkpoint 1.a:** Making a Prediction](#lst-predict100)
+- [**Checkpoint 1.b:** Making a More Difficult Prediction](#lst-prediction-unclebob)
 
 :::
 
